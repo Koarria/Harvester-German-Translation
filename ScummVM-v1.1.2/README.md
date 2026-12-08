@@ -22,9 +22,7 @@ Die veröffentlichte EXE ist **byteidentisch** mit dem C#-RC1 aus [Windows-Build
 - Projektinhaber bestätigte am 08.12.2026: Ordnerwahl, Konvertierung, ScummVM-Spielstart, Speichern/Laden, Videos und Grafiken funktionieren. Kein vollständiger Spieldurchlauf oder separater Ingame-Test aller Modi wird behauptet.
 - Beide eingebetteten XML-Manifeste sind unverändert gegenüber GOG/ScummVM v1.1.1.
 
-## Antivirus-Status
-
-Der [VirusTotal-Bericht der exakten EXE](https://www.virustotal.com/gui/file/680e354c11f8f84ac7c796d3781689ef3cd95efa38f46186de233e24f9456e73) zeigte am 08.12.2026 laut Prüfung des Projektinhabers 2/69 Erkennungen: Microsoft `Trojan:Win32/Wacatac.B!ml` und SecureAge `Malicious`. Die Erkennungen sind nicht als Fehlalarm bestätigt; dies ist keine unabhängige Sicherheitsfreigabe. Die EXE ist trotz dieser offenen Bewertung auf ausdrückliche Freigabe des Projektinhabers veröffentlicht. Sicherheitssoftware nicht deaktivieren. Bei einer Erkennung nicht ausführen und die zuständige Sicherheitssoftware bzw. den Hersteller zur Prüfung verwenden. [Microsoft-Dateieinreichung](https://www.microsoft.com/en-us/wdsi/filesubmission).
+Der aktuelle Stand der Sicherheitsprüfung einschließlich der Microsoft-Rückmeldung ist im [technischen Prüfnachweis](https://github.com/Koarria/Harvester-German-Translation/blob/main/docs/QUELLCODE_PRUEFUNG_NEXUS.md) dokumentiert. Der maschinenlesbare Buildnachweis befindet sich ausschließlich im Source-ZIP.
 
 ## Quellcode und lokaler Nachbau
 

@@ -12,9 +12,16 @@ Die aktuelle Kombination ist **GOG/DOSBox v1.1.1 + ScummVM-Konverter v1.1.2 (C#)
 - Beide eingebetteten XML-Dateien entsprechen bytegleich GOG v1.1.1. Kein Netzwerkzugriff oder Start fremder Programme im Konverter-Kern. .NET Framework/Windows Forms; kein PyInstaller im C#-Programm. Keine vollständigen Originalspielmedien.
 - [Nachbau und Installation](../ScummVM-v1.1.2/README.md). Der lokale Nachbau kann andere EXE-Bytes ergeben; die veröffentlichte EXE stammt vom exakten obigen Build. SHA-256 der neuen Downloadarchive steht im Release.
 
-### Unabhängige Antivirus-Bewertung offen
+### Microsoft-Analyse und aktueller Prüfstand (08.12.2026)
 
-[VirusTotal-Bericht](https://www.virustotal.com/gui/file/680e354c11f8f84ac7c796d3781689ef3cd95efa38f46186de233e24f9456e73): laut Prüfung des Projektinhabers am 08.12.2026 2/69 Erkennungen (Microsoft `Trojan:Win32/Wacatac.B!ml`, SecureAge `Malicious`). Eine Fehlalarm- oder Antivirus-Freigabe ist nicht bestätigt. Die Veröffentlichung erfolgt auf ausdrückliche Freigabe des Projektinhabers vor Abschluss der Anbieterprüfung. Sicherheitssoftware nicht deaktivieren; bei einer Erkennung nicht ausführen. [Dateieinreichung bei Microsoft](https://www.microsoft.com/en-us/wdsi/filesubmission).
+Die unveränderte ScummVM-v1.1.2-EXE wurde Microsoft Security Intelligence zur Prüfung der ursprünglich über VirusTotal gemeldeten Erkennung `Trojan:Win32/Wacatac.B!ml` eingereicht. Laut der dem Projektinhaber am 08.12.2026 vorliegenden Analysten-Rückmeldung ergaben Microsofts Scanner keinen positiven Befund; auch lagen keine Telemetrie-Hinweise für die eingereichte Datei vor. Microsoft kündigte an, den Vorgang ohne weitere Maßnahmen zu schließen. Der zugehörige Portalstatus lautete zum Zeitpunkt der Rückmeldung noch „In progress“; ein abschließendes Statusetikett „Not malware“ ist damit nicht belegt.
+
+Die spätere VirusTotal-Neuanalyse zeigte keine Microsoft-Erkennung mehr. Zwei andere Scanner meldeten die EXE weiterhin (2/67); der aktuelle Bericht ist unter [VirusTotal – EXE-SHA-256](https://www.virustotal.com/gui/file/680e354c11f8f84ac7c796d3781689ef3cd95efa38f46186de233e24f9456e73) einsehbar. Das Ergebnis ist keine allgemeine Antivirus-Freigabe. Bei einer Erkennung Sicherheitssoftware nicht deaktivieren und die Datei unabhängig prüfen lassen.
+
+### Paketaufteilung
+
+Spieler-ZIP: unveränderte Konverter-EXE, kurze Installationsanleitung, ScummVM-Einstellungen und SHA-256-Prüfsumme der EXE. Der maschinenlesbare Buildnachweis `BUILD_NACHWEIS.json` verbleibt im vollständigen Source-ZIP. Die Quellen, Referenztests und der ursprüngliche CI-Buildnachweis werden unverändert archiviert. Zeitgebundene Antivirus-Angaben im ursprünglichen Source-ZIP dokumentieren den damaligen Veröffentlichungsstand; diese Seite enthält die spätere Microsoft-Rückmeldung.
+
 
 ## SHA-256 der ScummVM-v1.1.2-Archive
 

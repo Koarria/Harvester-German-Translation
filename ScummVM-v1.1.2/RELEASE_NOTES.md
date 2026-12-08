@@ -19,9 +19,7 @@ Die veröffentlichte EXE ist exakt der in GOG/ScummVM praktisch geprüfte C#-RC1
 - EXE-SHA-256: `680e354c11f8f84ac7c796d3781689ef3cd95efa38f46186de233e24f9456e73`.
 - Praktischer Test des Projektinhabers am 08.12.2026: Ordnerauswahl, Konvertierung, Spielstart, Speichern/Laden, Videos und Grafiken erfolgreich. Kein vollständiger Spieldurchlauf oder separater Test aller Untertitelmodi behauptet.
 
-## Offene Antivirus-Bewertung
-
-[VirusTotal-Bericht](https://www.virustotal.com/gui/file/680e354c11f8f84ac7c796d3781689ef3cd95efa38f46186de233e24f9456e73) der veröffentlichten EXE: laut Prüfung des Projektinhabers am 08.12.2026 **2 von 69** Erkennungen (Microsoft `Trojan:Win32/Wacatac.B!ml`, SecureAge `Malicious`). Eine Fehlalarm- oder Antivirus-Freigabe ist nicht bestätigt. Veröffentlichung auf ausdrückliche Freigabe des Projektinhabers vor Abschluss der Anbieterprüfung. Sicherheitssoftware nicht deaktivieren; bei einer Erkennung nicht ausführen und die Datei zur unabhängigen Prüfung beim Anbieter einreichen.
+[Technische Prüfdokumentation einschließlich Sicherheitsprüfung und Microsoft-Rückmeldung](https://github.com/Koarria/Harvester-German-Translation/blob/main/docs/QUELLCODE_PRUEFUNG_NEXUS.md).
 
 ## Installation und Quellen
 

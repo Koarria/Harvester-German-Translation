@@ -23,7 +23,7 @@ Der ScummVM-Konverter v1.1.2 verwendet die **aktuelle deutsche GOG-Fassung v1.1.
 
 Für [ScummVM](https://www.scummvm.org/downloads/): Zunächst die deutsche GOG-Fassung v1.1.1 installieren. Im Konverter die englische Originalinstallation, die neue deutsche Installation und einen neuen Ausgabe-Oberordner wählen. Den Untertitelmodus wählen (11 px vorausgewählt) und anschließend den erzeugten Ordner in ScummVM hinzufügen. DOSBox-Spielstände werden nicht automatisch übernommen.
 
-Der neue C#-Konverter v1.1.2 ist byteidentisch mit dem am 08.12.2026 praktisch getesteten C#-RC1. Ordnerauswahl, Konvertierung, Spielstart, Speichern/Laden, Videos und Grafiken wurden erfolgreich geprüft. Die interne Anzeige bleibt deshalb C#-RC1 (v1.1.1). [VirusTotal-Bericht](https://www.virustotal.com/gui/file/680e354c11f8f84ac7c796d3781689ef3cd95efa38f46186de233e24f9456e73): 2/69 Erkennungen (Microsoft und SecureAge) am 08.12.2026; keine bestätigte Fehlalarm- oder Antivirus-Freigabe. Sicherheitssoftware nicht deaktivieren, bei Erkennung nicht ausführen. Die frühere Python-Version bleibt im Release v1.1.1 erhalten.
+Der neue C#-Konverter v1.1.2 ist byteidentisch mit dem am 08.12.2026 praktisch getesteten C#-RC1. Ordnerauswahl, Konvertierung, Spielstart, Speichern/Laden, Videos und Grafiken wurden erfolgreich geprüft. Die interne Anzeige bleibt deshalb C#-RC1 (v1.1.1). Die frühere Python-Version bleibt im Release v1.1.1 erhalten. Der aktuelle Stand der Sicherheitsprüfung ist im [technischen Prüfnachweis](docs/QUELLCODE_PRUEFUNG_NEXUS.md) dokumentiert.
 
 [Empfohlene ScummVM-Einstellungen](docs/SCUMMVM_EINSTELLUNGEN.md)
 
