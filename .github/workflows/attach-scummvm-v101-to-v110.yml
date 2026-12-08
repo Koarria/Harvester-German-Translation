@@ -1,0 +1,109 @@
+name: Include unchanged ScummVM converter in current release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/attach-scummvm-v101-to-v110.yml'
+permissions:
+  contents: write
+concurrency:
+  group: harvester-gog-v110
+  cancel-in-progress: false
+
+jobs:
+  attach:
+    if: github.repository == 'Koarria/Harvester-German-Translation' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FILE: Harvester_ScummVM_Deutsch_Konverter_v1.0.1.zip
+      SHA: d94f8c87cd7b13ffcee66ff0c95decf118dde87d1a0ad60611b8b84f3c5901c2
+    steps:
+      - name: Confirm the existing published releases and original asset
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/old" "$RUNNER_TEMP/new"
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/v1.0.0" > "$RUNNER_TEMP/old.json"
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/v1.1.0" > "$RUNNER_TEMP/new.json"
+          python - <<'PY'
+          import json, os, pathlib
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])
+          old=json.loads((p/"old.json").read_text())
+          new=json.loads((p/"new.json").read_text())
+          assert old["id"]==451998614 and new["id"]==473047148
+          assert not old["draft"] and not new["draft"]
+          a={x["name"]:x for x in old["assets"]}
+          assert a[os.environ["FILE"]]["id"]==771187335
+          assert a[os.environ["FILE"]]["digest"]=="sha256:"+os.environ["SHA"]
+          assert a[os.environ["FILE"]]["size"]==12458285
+          expected={"Harvester_GOG_Deutsch_v1.1.0.zip":"9ed3d4eecd9a0cc3bdafa8b810dbdf05b22b520dd55c819790b782fb2806d5f9","Harvester_GOG_Deutsch_Source_v1.1.0.zip":"787741d4c5dfe120e9274efe90b1c7ca9e3bbcfda02fd0f8205d9c0f323eeec4","Harvester_GOG_Deutsch_Resources_v1.1.0.zip":"568f28197b9af6f02c75104ff4ca764d1693046ab97522c53d403bf19d42e92d"}
+          actual={x["name"]:x["digest"] for x in new["assets"]}
+          if os.environ["FILE"] in actual:
+              assert actual.pop(os.environ["FILE"])=="sha256:"+os.environ["SHA"]
+          assert actual=={k:"sha256:"+v for k,v in expected.items()}
+          PY
+          gh release download v1.0.0 --repo "$GITHUB_REPOSITORY" --pattern "$FILE" --dir "$RUNNER_TEMP/old"
+          printf '%s  %s\n' "$SHA" "$RUNNER_TEMP/old/$FILE" | sha256sum --check
+      - name: Attach the unchanged converter and verify its bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! jq -e --arg f "$FILE" 'any(.assets[]; .name==$f)' "$RUNNER_TEMP/new.json" >/dev/null; then
+            gh release upload v1.1.0 "$RUNNER_TEMP/old/$FILE" --repo "$GITHUB_REPOSITORY"
+          fi
+          gh release download v1.1.0 --repo "$GITHUB_REPOSITORY" --pattern "$FILE" --dir "$RUNNER_TEMP/new"
+          printf '%s  %s\n' "$SHA" "$RUNNER_TEMP/new/$FILE" | sha256sum --check
+          cmp "$RUNNER_TEMP/old/$FILE" "$RUNNER_TEMP/new/$FILE"
+      - name: Clarify the joint download area and version requirements
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os, pathlib, json
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])
+          r=json.loads((p/"new.json").read_text())
+          body=r["body"]
+          old="- Der bisherige öffentliche ScummVM-Konverter v1.0.1 bleibt unverändert. Er ist mit dem bisherigen GOG-Installer v1.0.0 zu verwenden. Eine aktualisierte ScummVM-Version ist nicht Teil dieses Releases."
+          new="- Der bisherige öffentliche ScummVM-Konverter v1.0.1 ist **unverändert als vierter Download in diesem Release enthalten**. Für diesen Konverter wird weiterhin der [GOG-Installer v1.0.0](https://github.com/Koarria/Harvester-German-Translation/releases/download/v1.0.0/Harvester_GOG_Deutsch_v1.0.0.zip) benötigt, nicht GOG v1.1.0. Die zwei fest in der ScummVM-Engine hinterlegten Antwortoptionen von Steves Vater bleiben englisch."
+          if old in body:
+              assert body.count(old)==1
+              body=body.replace(old,new)
+          else:
+              assert new in body
+          body=body.replace("# Harvester – Deutsche Fanübersetzung v1.1.0 (GOG/DOSBox)","# Harvester – Deutsche Fanübersetzung (GOG v1.1.0 und ScummVM v1.0.1)",1)
+          body=body.replace("### SHA-256 der drei Downloads","### SHA-256 der vier Downloads",1)
+          line="- `"+os.environ["FILE"]+"`: `"+os.environ["SHA"]+"` (unverändert aus v1.0.0)"
+          if line not in body:
+              assert "\n### Bauumgebung" in body
+              body=body.replace("\n### Bauumgebung","\n"+line+"\n\n### Bauumgebung",1)
+          (p/"notes.md").write_text(body,encoding="utf-8")
+          PY
+          gh release edit v1.1.0 --repo "$GITHUB_REPOSITORY" --title "Harvester - Deutsche Fanübersetzung (GOG v1.1.0 + ScummVM v1.0.1)" --notes-file "$RUNNER_TEMP/notes.md"
+      - name: Verify the final release and preserve the original release
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/v1.0.0" > "$RUNNER_TEMP/old-after.json"
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/v1.1.0" > "$RUNNER_TEMP/new-after.json"
+          python - <<'PY'
+          import os, pathlib, json
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])
+          load=lambda f:json.loads((p/f).read_text())
+          snapshot=lambda r:{a["name"]:(a["id"],a["size"],a["digest"]) for a in r["assets"]}
+          before=load("old.json"); after=load("old-after.json")
+          assert snapshot(before)==snapshot(after)
+          assert before["body"]==after["body"] and before["name"]==after["name"]
+          before=load("new.json"); after=load("new-after.json")
+          a=snapshot(after); converter=a.pop(os.environ["FILE"])
+          assert converter[1:]==(12458285,"sha256:"+os.environ["SHA"])
+          b=snapshot(before); b.pop(os.environ["FILE"],None)
+          assert a==b
+          assert not after["draft"]
+          assert "SHA-256 der vier Downloads" in after["body"]
+          assert "c936978229e7d62551f3adc14ad2a3342769b8fe" in after["body"]
+          assert "47951190895" in after["body"]
+          assert "GOG v1.1.0 + ScummVM v1.0.1" in after["name"]
+          print("PASS: four public downloads; all original assets and GOG build provenance preserved")
+          PY
