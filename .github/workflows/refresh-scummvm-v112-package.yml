@@ -1,0 +1,188 @@
+name: ScummVM v1.1.2 - simplify player documentation and ZIP
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh-scummvm-v112-package.yml'
+permissions:
+  contents: write
+concurrency:
+  group: harvester-v112-doc-package
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.repository == 'Koarria/Harvester-German-Translation' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_COMMIT: ${{ github.sha }}
+      PLAYER: Harvester_ScummVM_Deutsch_Konverter_v1.1.2.zip
+      OLD_HASH: a1c92287f92274533bfee55a3f7e679ddbd74428a79fea79d98e628f9ef4fa3d
+      EXE_HASH: 680e354c11f8f84ac7c796d3781689ef3cd95efa38f46186de233e24f9456e73
+      SOURCE_HASH: 221857768123f2fcfaa4c5b89be87de46d4b136798b29067df70ce991ccdc17c
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify originals and create a documentation-only player package
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$SOURCE_COMMIT"
+          git diff --exit-code 157569f9a4210d31a229a42755e9139e20fb3021 "$SOURCE_COMMIT" -- GOG-v1.1.0 GOG-v1.1.1 ScummVM-v1.1.0 ScummVM-v1.1.1 ScummVM-CSharp-Candidate
+          mkdir -p "$RUNNER_TEMP/original" "$RUNNER_TEMP/new" "$RUNNER_TEMP/readback"
+          for tag in v1.0.0 v1.1.0 v1.1.1 v1.1.2; do
+            gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" > "$RUNNER_TEMP/$tag.before.json"
+            git ls-remote origin "refs/tags/$tag" "refs/tags/$tag^{}" > "$RUNNER_TEMP/$tag.refs"
+          done
+          gh release download v1.1.2 --repo "$GITHUB_REPOSITORY" --pattern "$PLAYER" --pattern Harvester_ScummVM_Deutsch_Source_v1.1.2.zip --dir "$RUNNER_TEMP/original"
+          python - <<'PY'
+          import hashlib,json,os,pathlib,zipfile
+          t=pathlib.Path(os.environ["RUNNER_TEMP"])
+          player=os.environ["PLAYER"]
+          before=json.loads((t/"v1.1.2.before.json").read_text())
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          assert before["id"]==473643014 and not before["draft"]
+          expected={
+            "Harvester_GOG_Deutsch_Resources_v1.1.1.zip":"3d46b31d04bdbbb98c628d9dddc9b75abecaf08609a3f437922416d33f58d11e",
+            "Harvester_GOG_Deutsch_Source_v1.1.1.zip":"00ac864fa265f899d4a8bbf7eba051cc8f27a1c0ce6b61b03ae1ed927e4f1f72",
+            "Harvester_GOG_Deutsch_v1.1.1.zip":"63185efb94cd33a062ad5308ef994bf1c0fdfb97c6e5847a9b70dd465e2f7fef",
+            player:os.environ["OLD_HASH"],
+            "Harvester_ScummVM_Deutsch_Source_v1.1.2.zip":os.environ["SOURCE_HASH"]}
+          assert {a["name"]:a["digest"] for a in before["assets"]}=={n:"sha256:"+h for n,h in expected.items()}
+          p=t/"original"/player
+          src=t/"original/Harvester_ScummVM_Deutsch_Source_v1.1.2.zip"
+          assert sha(p.read_bytes())==expected[player] and sha(src.read_bytes())==os.environ["SOURCE_HASH"]
+          with zipfile.ZipFile(p) as z, zipfile.ZipFile(src) as s:
+              exe="Harvester_ScummVM_Deutsch_Konverter.exe"
+              assert z.testzip() is None and s.testzip() is None
+              assert set(z.namelist())=={exe,"LIES_MICH.md","SCUMMVM_EINSTELLUNGEN.txt","SHA256SUMS.txt","BUILD_NACHWEIS.json"}
+              assert z.read("BUILD_NACHWEIS.json")==s.read("BUILD_NACHWEIS.json")
+              assert sha(z.read(exe))==os.environ["EXE_HASH"]
+              assert z.read("SHA256SUMS.txt").decode().split()[0]==os.environ["EXE_HASH"]
+              data={n:z.read(n) for n in z.namelist() if n!="BUILD_NACHWEIS.json"}
+              data["LIES_MICH.md"]=pathlib.Path("ScummVM-v1.1.2/LIES_MICH.md").read_bytes()
+          dest=t/"new"/player
+          with zipfile.ZipFile(dest,"x",compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+              for n,b in sorted(data.items()):
+                  i=zipfile.ZipInfo(n,date_time=(2026,12,8,0,0,0))
+                  i.compress_type=zipfile.ZIP_DEFLATED
+                  z.writestr(i,b,compresslevel=9)
+          with zipfile.ZipFile(dest) as z:
+              assert z.testzip() is None and set(z.namelist())==set(data)
+              assert all(z.read(n)==b for n,b in data.items())
+              assert sha(z.read(exe))==os.environ["EXE_HASH"]
+          new_hash=sha(dest.read_bytes())
+          (t/"new-hash.txt").write_text(new_hash)
+          (t/"new-size.txt").write_text(str(dest.stat().st_size))
+          (t/"expected.json").write_text(json.dumps(expected))
+          body=before["body"]
+          start=body.index("## Offene Antivirus-Bewertung\n")
+          end=body.index("## Installation und Quellen\n",start)
+          body=body[:start]+"[Technische Prüfdokumentation einschließlich aktueller Sicherheitsprüfung und Microsoft-Rückmeldung](https://github.com/"+os.environ["GITHUB_REPOSITORY"]+"/blob/main/docs/QUELLCODE_PRUEFUNG_NEXUS.md).\n\n"+body[end:]
+          body=body.replace(" Für den Konverter ist die Antivirus-Bewertung weiterhin offen (siehe unten).","")
+          body=body.replace("(70 KB)","("+str(round(dest.stat().st_size/1000))+" KB)",1)
+          assert body.count(os.environ["OLD_HASH"])==1
+          body=body.replace(os.environ["OLD_HASH"],new_hash)
+          body=body.replace("## SHA-256 der Downloadarchive\n","## SHA-256 der Downloadarchive\n\nDas Spieler-ZIP wurde am 08.12.2026 ausschließlich zur Vereinfachung der Dokumentation neu gepackt. Die EXE ist unverändert. Der ursprüngliche Buildnachweis bleibt im unveränderten Source-ZIP.\n",1)
+          (t/"notes.md").write_text(body)
+          print("PASS: original build proof retained in source; only player README and ZIP changed")
+          print("EXE SHA-256:",os.environ["EXE_HASH"])
+          print("New player ZIP:",new_hash,dest.stat().st_size)
+          PY
+      - name: Replace player package with rollback protection and verify the release
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$SOURCE_COMMIT"
+          old_id=$(jq -er --arg n "$PLAYER" '.assets[] | select(.name==$n) | .id' "$RUNNER_TEMP/v1.1.2.before.json")
+          backup="original-build-package-backup.zip"
+          renamed=0
+          committed=0
+          rollback() {
+            if [ "$renamed" = 1 ] && [ "$committed" = 0 ]; then
+              echo "Restoring original player package after failed update"
+              new_id=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/v1.1.2" --jq ".assets[] | select(.name==\"$PLAYER\") | .id" || true)
+              if [ -n "$new_id" ] && [ "$new_id" != "$old_id" ]; then
+                gh api --method DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$new_id" || true
+              fi
+              gh api --method PATCH "repos/$GITHUB_REPOSITORY/releases/assets/$old_id" -f name="$PLAYER" >/dev/null || true
+              jq -r .body "$RUNNER_TEMP/v1.1.2.before.json" > "$RUNNER_TEMP/old-notes.md"
+              gh release edit v1.1.2 --repo "$GITHUB_REPOSITORY" --notes-file "$RUNNER_TEMP/old-notes.md" || true
+            fi
+          }
+          trap rollback EXIT
+          gh api --method PATCH "repos/$GITHUB_REPOSITORY/releases/assets/$old_id" -f name="$backup" >/dev/null
+          renamed=1
+          gh release upload v1.1.2 "$RUNNER_TEMP/new/$PLAYER" --repo "$GITHUB_REPOSITORY"
+          gh release download v1.1.2 --repo "$GITHUB_REPOSITORY" --pattern "$PLAYER" --dir "$RUNNER_TEMP/readback"
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/v1.1.2" > "$RUNNER_TEMP/check.json"
+          python - <<'PY'
+          import hashlib,json,os,pathlib,zipfile
+          t=pathlib.Path(os.environ["RUNNER_TEMP"])
+          name=os.environ["PLAYER"]; new=(t/"new-hash.txt").read_text()
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          p=t/"readback"/name
+          assert sha(p.read_bytes())==new
+          assert p.read_bytes()==(t/"new"/name).read_bytes()
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None and "BUILD_NACHWEIS.json" not in z.namelist()
+              assert sha(z.read("Harvester_ScummVM_Deutsch_Konverter.exe"))==os.environ["EXE_HASH"]
+          expected=json.loads((t/"expected.json").read_text())
+          expected["original-build-package-backup.zip"]=expected[name]
+          expected[name]=new
+          r=json.loads((t/"check.json").read_text())
+          assert r["id"]==473643014
+          assert {a["name"]:a["digest"] for a in r["assets"]}=={n:"sha256:"+h for n,h in expected.items()}
+          old=json.loads((t/"v1.1.2.before.json").read_text())
+          oldids={a["name"]:a["id"] for a in old["assets"] if a["name"]!=name}
+          assert all(oldids.get(a["name"],a["id"])==a["id"] for a in r["assets"])
+          PY
+          gh release edit v1.1.2 --repo "$GITHUB_REPOSITORY" --notes-file "$RUNNER_TEMP/notes.md"
+          gh api --method DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$old_id"
+          committed=1
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/v1.1.2" > "$RUNNER_TEMP/v1.1.2.after.json"
+          for tag in v1.0.0 v1.1.0 v1.1.1 v1.1.2; do
+            git ls-remote origin "refs/tags/$tag" "refs/tags/$tag^{}" > "$RUNNER_TEMP/$tag.after.refs"
+            cmp "$RUNNER_TEMP/$tag.refs" "$RUNNER_TEMP/$tag.after.refs"
+            gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" > "$RUNNER_TEMP/$tag.after.json"
+          done
+          python - <<'PY'
+          import json,os,pathlib
+          t=pathlib.Path(os.environ["RUNNER_TEMP"])
+          def read(tag,when): return json.loads((t/(tag+"."+when+".json")).read_text())
+          def protected(r):
+              return ([r[k] for k in ("id","tag_name","name","body","draft","prerelease")],sorted((a["id"],a["name"],a["size"],a["digest"]) for a in r["assets"]))
+          for tag in ("v1.0.0","v1.1.0","v1.1.1"):
+              assert protected(read(tag,"before"))==protected(read(tag,"after")),tag
+          r=read("v1.1.2","after")
+          expected=json.loads((t/"expected.json").read_text())
+          expected[os.environ["PLAYER"]]=(t/"new-hash.txt").read_text()
+          assert {a["name"]:a["digest"] for a in r["assets"]}=={n:"sha256:"+h for n,h in expected.items()}
+          assert r["body"]==(t/"notes.md").read_text()
+          print("PASS: release readback, old releases and tags protected; four other packages unchanged")
+          PY
+      - name: Record new archive hash and preserve original hash as historical evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$SOURCE_COMMIT"
+          python - <<'PY'
+          import os,pathlib
+          t=pathlib.Path(os.environ["RUNNER_TEMP"])
+          p=pathlib.Path("docs/QUELLCODE_PRUEFUNG_NEXUS.md")
+          s=p.read_text()
+          old=os.environ["OLD_HASH"]; new=(t/"new-hash.txt").read_text()
+          assert s.count(old)==1
+          s=s.replace(old,new)
+          marker="## GOG v1.1.1 und bisheriger Python-Konverter"
+          assert marker in s
+          s=s.replace(marker,"Ursprüngliches Spieler-ZIP (vor der reinen Dokumentationsbereinigung am 08.12.2026): "+chr(96)+old+chr(96)+". Die EXE, der Source-ZIP und die GOG-Archive sind unverändert.\n\n"+marker)
+          p.write_text(s)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/QUELLCODE_PRUEFUNG_NEXUS.md
+          git commit -m "Record updated player archive checksum; executable and original source proof unchanged"
+          git push origin HEAD:main
