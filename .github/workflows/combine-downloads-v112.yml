@@ -86,30 +86,10 @@ jobs:
           before=json.loads((t/"v1.1.2.before.json").read_text())
           body=before["body"]
           base="https://github.com/"+os.environ["GITHUB_REPOSITORY"]
-          prefix="""## Downloads – aktuelle deutsche Fanübersetzung
-
-| Spielvariante | Download | Benötigt |
-| --- | --- | --- |
-| **GOG / DOSBox v1.1.1 (Hauptversion)** | **[GOG-Installer herunterladen](BASE/releases/download/v1.1.2/Harvester_GOG_Deutsch_v1.1.1.zip)** (34,2 MB) | Eigene englische GOG-Version |
-| **ScummVM-Konverter v1.1.2 (C#)** | **[ScummVM-Konverter herunterladen](BASE/releases/download/v1.1.2/Harvester_ScummVM_Deutsch_Konverter_v1.1.2.zip)** (70 KB) | Englische GOG-Version und installierte deutsche GOG-Fassung v1.1.1 |
-
-Wer in DOSBox spielt, benötigt **nur den GOG-Installer**. Für ScummVM zuerst GOG v1.1.1 installieren und anschließend den Konverter verwenden.
-
-### Quellcode und Ressourcen
-
-- [GOG v1.1.1 – Quellcode](BASE/releases/download/v1.1.2/Harvester_GOG_Deutsch_Source_v1.1.1.zip) · [Übersetzungsressourcen](BASE/releases/download/v1.1.2/Harvester_GOG_Deutsch_Resources_v1.1.1.zip)
-- [ScummVM v1.1.2 – C#-Quellcode und Tests](BASE/releases/download/v1.1.2/Harvester_ScummVM_Deutsch_Source_v1.1.2.zip)
-- [Technische Quellcodeprüfung für Nexus Mods](BASE/blob/main/docs/QUELLCODE_PRUEFUNG_NEXUS.md)
-
-### Versionshinweise
-
-**GOG bleibt v1.1.1.** Alle drei GOG-Archive wurden unverändert aus dem [ursprünglichen Release v1.1.1](BASE/releases/tag/v1.1.1) übernommen; kein Neubau. Dort sind auch die bisherigen Buildnachweise verfügbar. Nur der ScummVM-Konverter wurde auf v1.1.2 aktualisiert. Für den Konverter ist die Antivirus-Bewertung weiterhin offen (siehe unten).
-
-""".replace("BASE",base)
+          prefix="## Downloads – aktuelle deutsche Fanübersetzung\n\n| Spielvariante | Download | Benötigt |\n| --- | --- | --- |\n| **GOG / DOSBox v1.1.1 (Hauptversion)** | **[GOG-Installer herunterladen](BASE/releases/download/v1.1.2/Harvester_GOG_Deutsch_v1.1.1.zip)** (34,2 MB) | Eigene englische GOG-Version |\n| **ScummVM-Konverter v1.1.2 (C#)** | **[ScummVM-Konverter herunterladen](BASE/releases/download/v1.1.2/Harvester_ScummVM_Deutsch_Konverter_v1.1.2.zip)** (70 KB) | Englische GOG-Version und installierte deutsche GOG-Fassung v1.1.1 |\n\nWer in DOSBox spielt, benötigt **nur den GOG-Installer**. Für ScummVM zuerst GOG v1.1.1 installieren und anschließend den Konverter verwenden.\n\n### Quellcode und Ressourcen\n\n- [GOG v1.1.1 – Quellcode](BASE/releases/download/v1.1.2/Harvester_GOG_Deutsch_Source_v1.1.1.zip) · [Übersetzungsressourcen](BASE/releases/download/v1.1.2/Harvester_GOG_Deutsch_Resources_v1.1.1.zip)\n- [ScummVM v1.1.2 – C#-Quellcode und Tests](BASE/releases/download/v1.1.2/Harvester_ScummVM_Deutsch_Source_v1.1.2.zip)\n- [Technische Quellcodeprüfung für Nexus Mods](BASE/blob/main/docs/QUELLCODE_PRUEFUNG_NEXUS.md)\n\n### Versionshinweise\n\n**GOG bleibt v1.1.1.** Alle drei GOG-Archive wurden unverändert aus dem [ursprünglichen Release v1.1.1](BASE/releases/tag/v1.1.1) übernommen; kein Neubau. Dort sind auch die bisherigen Buildnachweise verfügbar. Nur der ScummVM-Konverter wurde auf v1.1.2 aktualisiert. Für den Konverter ist die Antivirus-Bewertung weiterhin offen (siehe unten).\n\n".replace("BASE",base)
           if body.startswith("## Downloads – aktuelle deutsche Fanübersetzung"):
               body=body[body.index("# ScummVM-Konverter v1.1.2 – C#-Version"):]
           assert body.startswith("# ScummVM-Konverter v1.1.2 – C#-Version")
-          body=body.replace("# ScummVM-Konverter v1.1.2 – C#-Version","# ScummVM-Konverter v1.1.2 – C#-Version",1)
           expected=json.loads((t/"expected.json").read_text())
           gog_hashes="\n## SHA-256 der unverändert übernommenen GOG-Archive\n\n"+"\n".join("- "+chr(96)+n+chr(96)+": "+chr(96)+h+chr(96) for n,h in expected.items() if n.startswith("Harvester_GOG_"))+"\n"
           marker="\n## SHA-256 der unverändert übernommenen GOG-Archive\n"
