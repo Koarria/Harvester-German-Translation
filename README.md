@@ -9,17 +9,17 @@ Diese Fanübersetzung bietet deutsche Spieltexte und deutsche Untertitel für di
 | Variante | Download | Verwendung |
 | --- | --- | --- |
 | **GOG / DOSBox v1.1.0 (Hauptversion)** | [Harvester_GOG_Deutsch_v1.1.0.zip](../../releases/download/v1.1.0/Harvester_GOG_Deutsch_v1.1.0.zip) | Überarbeitete deutsche Spieltexte, Grafiken und Videountertitel; Originalspielfehler bei Mr. Pottsdam behoben |
-| **ScummVM v1.0.1 (bisherige Version)** | [Harvester_ScummVM_Deutsch_Konverter_v1.0.1.zip](../../releases/download/v1.0.0/Harvester_ScummVM_Deutsch_Konverter_v1.0.1.zip) | Separater Konverter für die ältere GOG-Fassung v1.0.0 |
+| **ScummVM v1.0.1 (unverändert)** | [Harvester_ScummVM_Deutsch_Konverter_v1.0.1.zip](../../releases/download/v1.1.0/Harvester_ScummVM_Deutsch_Konverter_v1.0.1.zip) | Separater Konverter für die ältere GOG-Fassung v1.0.0 |
 
 Beide Spieler-Installer sind eigenständige Windows-EXEs ohne Python-Voraussetzung.
 Für GOG v1.1.0 eine neue deutsche Kopie aus der unterstützten englischen GOG-Installation erstellen.
 Das öffentliche GOG-Setup wird unter Windows in GitHub Actions aus den freigegebenen Produktionsressourcen gebaut.
 
-[**Änderungen in GOG v1.1.0**](GOG-v1.1.0/RELEASE_NOTES_v1.1.0.md) · [**GOG-Release**](../../releases/tag/v1.1.0) · [Bisheriges kombiniertes Release](../../releases/tag/v1.0.0)
+[**Änderungen in GOG v1.1.0**](GOG-v1.1.0/RELEASE_NOTES_v1.1.0.md) · [**Gemeinsamer Downloadbereich (GOG und ScummVM)**](../../releases/tag/v1.1.0) · [Bisheriges kombiniertes Release](../../releases/tag/v1.0.0)
 
 ## Harvester Deutsch unter ScummVM
 
-Die bisherige öffentliche ScummVM-Version v1.0.1 bleibt verfügbar. **Sie benötigt weiterhin den [GOG-Installer v1.0.0](../../releases/download/v1.0.0/Harvester_GOG_Deutsch_v1.0.0.zip)**, da ihre Ressourcenprüfungen an diese Version gebunden sind. Eine aktualisierte ScummVM-Version ist nicht Bestandteil des GOG-Updates.
+Die bisherige öffentliche ScummVM-Version v1.0.1 ist auch im [aktuellen gemeinsamen Release](../../releases/tag/v1.1.0) enthalten. **Sie benötigt weiterhin den [GOG-Installer v1.0.0](../../releases/download/v1.0.0/Harvester_GOG_Deutsch_v1.0.0.zip)**, da ihre Ressourcenprüfungen an diese Version gebunden sind. Der mitgelieferte Konverter wurde nicht neu gebaut und ist nicht für die GOG-Fassung v1.1.0 freigegeben. Die zwei fest in der ScummVM-Engine hinterlegten Antwortoptionen von Steves Vater bleiben englisch.
 
 Für [ScummVM](https://www.scummvm.org/downloads/): Zunächst die ältere deutsche GOG-Fassung v1.0.0 installieren. Im Konverter die englische Originalinstallation, die ältere deutsche Installation und einen neuen Ausgabe-Oberordner wählen. Den Untertitelmodus wählen (11 px vorausgewählt) und anschließend den erzeugten Ordner in ScummVM hinzufügen. Vorhandene ScummVM-Spielstände konnten in der bisherigen Version weiterverwendet werden. Eine automatische Übernahme von DOSBox-Spielständen ist nicht vorgesehen.
 
