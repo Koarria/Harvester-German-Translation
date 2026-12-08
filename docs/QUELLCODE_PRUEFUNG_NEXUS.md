@@ -1,8 +1,31 @@
 # Harvester Deutsch – Technische Quellcodeprüfung für Nexus Mods
 
-Dieses Dokument ermöglicht externen Prüfern die Nachvollziehbarkeit der beiden veröffentlichten Windows-EXEs. Es ist keine Zusage einer Freigabe durch Nexus Mods oder die Rechteinhaber.
+Die aktuelle Kombination ist **GOG/DOSBox v1.1.1 + ScummVM-Konverter v1.1.2 (C#)**. Dieses Dokument dient der technischen Nachvollziehbarkeit, nicht als Zusage einer Antivirus-, Nexus- oder Rechtefreigabe.
 
-## Aktueller Prüfstand: GOG und ScummVM v1.1.1 (G038b)
+## ScummVM v1.1.2: exakter veröffentlichter Build
+
+- [ScummVM-Release v1.1.2](https://github.com/Koarria/Harvester-German-Translation/releases/tag/v1.1.2), [Spieler-ZIP](https://github.com/Koarria/Harvester-German-Translation/releases/download/v1.1.2/Harvester_ScummVM_Deutsch_Konverter_v1.1.2.zip), [vollständiger Source-ZIP](https://github.com/Koarria/Harvester-German-Translation/releases/download/v1.1.2/Harvester_ScummVM_Deutsch_Source_v1.1.2.zip).
+- [C#-Quellcode des exakten Buildcommits](https://github.com/Koarria/Harvester-German-Translation/tree/b8dcf0ac30220135528ed301668166e6f821a716/ScummVM-CSharp-Candidate), [Windows-Build- und Testworkflow](https://github.com/Koarria/Harvester-German-Translation/blob/b8dcf0ac30220135528ed301668166e6f821a716/.github/workflows/test-scummvm-csharp.yml), [erfolgreicher Buildlauf](https://github.com/Koarria/Harvester-German-Translation/actions/runs/48049783006).
+- EXE-SHA-256: `680e354c11f8f84ac7c796d3781689ef3cd95efa38f46186de233e24f9456e73`.
+- Der Release verwendet den unveränderten C#-RC1 aus dem Buildartefakt; es erfolgte kein erneutes Kompilieren. Der externe Name wurde zu `Harvester_ScummVM_Deutsch_Konverter.exe` geändert; die interne Versionsanzeige bleibt C#-RC1 (v1.1.1).
+- 24 Python-Referenztests, 37 zusätzliche C#-Prüffälle und EXE-Selbsttest bestanden. Synthetische ISO-Differenztests für alle drei Untertitelmodi. Am 08.12.2026 vom Projektinhaber praktisch bestätigt: Konvertierung, Spielstart, Speichern/Laden, Videos, Grafiken. Kein vollständiger Spieldurchlauf oder separater Ingame-Test aller Modi behauptet.
+- Beide eingebetteten XML-Dateien entsprechen bytegleich GOG v1.1.1. Kein Netzwerkzugriff oder Start fremder Programme im Konverter-Kern. .NET Framework/Windows Forms; kein PyInstaller im C#-Programm. Keine vollständigen Originalspielmedien.
+- [Nachbau und Installation](../ScummVM-v1.1.2/README.md). Der lokale Nachbau kann andere EXE-Bytes ergeben; die veröffentlichte EXE stammt vom exakten obigen Build. SHA-256 der neuen Downloadarchive steht im Release.
+
+### Unabhängige Antivirus-Bewertung offen
+
+[VirusTotal-Bericht](https://www.virustotal.com/gui/file/680e354c11f8f84ac7c796d3781689ef3cd95efa38f46186de233e24f9456e73): laut Prüfung des Projektinhabers am 08.12.2026 2/69 Erkennungen (Microsoft `Trojan:Win32/Wacatac.B!ml`, SecureAge `Malicious`). Eine Fehlalarm- oder Antivirus-Freigabe ist nicht bestätigt. Die Veröffentlichung erfolgt auf ausdrückliche Freigabe des Projektinhabers vor Abschluss der Anbieterprüfung. Sicherheitssoftware nicht deaktivieren; bei einer Erkennung nicht ausführen. [Dateieinreichung bei Microsoft](https://www.microsoft.com/en-us/wdsi/filesubmission).
+
+## SHA-256 der ScummVM-v1.1.2-Archive
+
+- `Harvester_ScummVM_Deutsch_Konverter_v1.1.2.zip`: `a1c92287f92274533bfee55a3f7e679ddbd74428a79fea79d98e628f9ef4fa3d`
+- `Harvester_ScummVM_Deutsch_Source_v1.1.2.zip`: `221857768123f2fcfaa4c5b89be87de46d4b136798b29067df70ce991ccdc17c`
+
+## GOG v1.1.1 und bisheriger Python-Konverter
+
+GOG v1.1.1 bleibt unverändert. Der bisherige ScummVM-Python-Konverter v1.1.1 ist historisch und nicht mehr die empfohlene aktuelle Version. Der folgende Prüfstand dokumentiert die unveränderten Artefakte des gemeinsamen Releases v1.1.1.
+
+### Ursprünglicher Prüfstand: GOG und ScummVM v1.1.1 (G038b)
 
 - [Gemeinsamer Release v1.1.1 mit Buildnachweis und Prüfsummen](https://github.com/Koarria/Harvester-German-Translation/releases/tag/v1.1.1)
 - [Unveränderlicher Buildcommit](https://github.com/Koarria/Harvester-German-Translation/tree/b241de2f5d56897a4b2f0c235f0dca77884fc411)
@@ -11,7 +34,7 @@ Dieses Dokument ermöglicht externen Prüfern die Nachvollziehbarkeit der beiden
 - [ScummVM: vollständiger Quellcode und Nachbau](https://github.com/Koarria/Harvester-German-Translation/tree/b241de2f5d56897a4b2f0c235f0dca77884fc411/ScummVM-v1.1.1)
 - [GOG-Quellarchiv](https://github.com/Koarria/Harvester-German-Translation/releases/download/v1.1.1/Harvester_GOG_Deutsch_Source_v1.1.1.zip), [GOG-Ressourcenarchiv](https://github.com/Koarria/Harvester-German-Translation/releases/download/v1.1.1/Harvester_GOG_Deutsch_Resources_v1.1.1.zip), [ScummVM-Quellarchiv](https://github.com/Koarria/Harvester-German-Translation/releases/download/v1.1.1/Harvester_ScummVM_Deutsch_Source_v1.1.1.zip)
 
-Die versionierten Source-ZIPs enthalten die 383 GOG- bzw. 17 ScummVM-Dateien des exakten Buildcommits. Für die aktuelle Prüfung diese Archive oder die entsprechenden versionierten Quellordner verwenden, nicht die historischen Verzeichnisse `source/` und `resources/` aus v1.0.0/v1.0.1.
+Die versionierten Source-ZIPs enthalten die 383 GOG- bzw. 17 ScummVM-Dateien des exakten Buildcommits. Für die Prüfung der jeweiligen v1.1.1-EXEs diese Archive oder die entsprechenden versionierten Quellordner verwenden, nicht die historischen Verzeichnisse `source/` und `resources/` aus v1.0.0/v1.0.1.
 
 ## Zuordnung der Spieler-EXEs und Nachbau
 
@@ -26,7 +49,7 @@ Zum lokalen Nachbau die jeweiligen vollständigen Source-ZIPs in separate neue O
 
 ## Freigabeumfang
 
-G038b korrigiert die Untertitel von C044 und OVERNITE in 10 und 11 px. Die übrigen 64 Videos sowie die bisherige Übersetzung, Delta-Ressourcen und EXE-Korrekturen bleiben erhalten. Alle 66 Videos wurden vom Projektinhaber manuell angehört; beide korrigierten Videos wurden mit dem G038/G038b-Testpatch in GOG freigegeben. Die neu gebauten EXEs sind automatisch geprüft, jedoch nicht separat ingame-getestet. Ein gesonderter ScummVM- oder 10-px-Ingame-Test und eine Antivirus-Freigabe werden nicht behauptet.
+G038b korrigiert die Untertitel von C044 und OVERNITE in 10 und 11 px. Die übrigen 64 Videos sowie die bisherige Übersetzung, Delta-Ressourcen und EXE-Korrekturen bleiben erhalten. Alle 66 Videos wurden vom Projektinhaber manuell angehört; beide korrigierten Videos wurden mit dem G038/G038b-Testpatch in GOG freigegeben. Die neu gebauten EXEs sind automatisch geprüft, jedoch nicht separat ingame-getestet. Ein gesonderter Ingame-Test des Python-Konverters v1.1.1 oder des 10-px-Modus und eine Antivirus-Freigabe werden nicht behauptet.
 
 ## SHA-256 der veröffentlichten Downloadarchive
 
