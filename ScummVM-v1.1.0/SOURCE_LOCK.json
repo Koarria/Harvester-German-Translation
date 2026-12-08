@@ -1,0 +1,65 @@
+{
+  "version": "1.1.0",
+  "files": {
+    "README.md": {
+      "bytes": 1984,
+      "sha256": "8924432d49ac4106016346a0fce1cc8c959b5e7c072ccdf649675f398f8d21cb"
+    },
+    "build.ps1": {
+      "bytes": 1150,
+      "sha256": "23386adcbbe8dc86b5beb6ea8705d77868bc238815797b913cfb5840dd6f3b22"
+    },
+    "source/installer.py": {
+      "bytes": 27160,
+      "sha256": "8b9fb17d951a9a5b79c445ecf388ee612f6eacc1e68c5c04d8429c1e2c1072c8"
+    },
+    "source/payload/Regeln.xml": {
+      "bytes": 29440,
+      "sha256": "9b4262f270ab65e1e3dd346f6809ad52b95b135c1aca89bd9008b72f87d5cb1c"
+    },
+    "source/payload/VideoManifest.xml": {
+      "bytes": 138287,
+      "sha256": "b903201065b79bd57e6df5327f7a4d203b6955d59942c7029dc54dc24312804f"
+    },
+    "source/release/LIES_MICH_SCUMMVM.txt": {
+      "bytes": 3731,
+      "sha256": "707fe7ce67a727001692e79040b421f87c284f01aa54c4de8aecb63594d76031"
+    },
+    "source/release/SCUMMVM_EINSTELLUNGEN.txt": {
+      "bytes": 2891,
+      "sha256": "762831b51a97d88dd9d1779032a8d70dbfba1c5f183c093df0f6f9ccdea169c4"
+    },
+    "source/requirements-build.txt": {
+      "bytes": 20,
+      "sha256": "4439c693c19271e4b0bdc56c641c36b3b06010b1b22eae6733cd244d752e85d5"
+    },
+    "source/runtime/__init__.py": {
+      "bytes": 77,
+      "sha256": "64f88b7c87935ebf82e06749ca6de77eec94f570c220bc6792ee92203d7b3dcc"
+    },
+    "source/runtime/harvester_iso.py": {
+      "bytes": 8753,
+      "sha256": "da03d10dfc1cc1105e243051cd0fde7de3619b2abb78556ec68354a401d2a725"
+    },
+    "source/tools/developer/originalvergleich_gog.py": {
+      "bytes": 22596,
+      "sha256": "500c8e264c2dea1e43a1850f266dbc03fcdcb3320c5cc99f4dc5e66d28cf736f"
+    },
+    "source/tools/developer/scummvm_converter.py": {
+      "bytes": 23251,
+      "sha256": "0bc56b2280be151b85b1713835271195000f1f274aca06cdf6b1359584dc0074"
+    },
+    "source/tools/developer/scummvm_converter_gui.py": {
+      "bytes": 8197,
+      "sha256": "2b265320d5655657d7bb9f0a2d052d8c6692e8c097a4b8d8902c102cfacc5df4"
+    },
+    "source/tools/developer/test_scummvm_converter.py": {
+      "bytes": 23996,
+      "sha256": "ab56cff7af89e886dba354950e51c5d7c6dde2bcae6a1d384800c6cc537b3913"
+    },
+    "verify_package.py": {
+      "bytes": 2430,
+      "sha256": "7426ee19a41eee81367cbbf82ff0e6536377107f264fb4ef7971c38ef442403a"
+    }
+  }
+}
