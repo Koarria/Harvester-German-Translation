@@ -74,7 +74,7 @@ internal sealed class Core {
     internal static string Hash(byte[] b) { using(var h=SHA256.Create()) return Hex(h.ComputeHash(b)); }
     internal static string HashSpan(Stream s,long pos,long len) {
         Require(pos>=0 && len>=0 && pos<=s.Length && len<=s.Length-pos,"Ungültige Ressourcengrenze");
-        s.Position=pos; var buf=new byte[Chunk];
+        s.Position=pos; var buf=new byte[(int)Math.Min(Chunk,Math.Max(1L,len))];
         using(var h=SHA256.Create()) {
             while(len>0) {
                 int n=s.Read(buf,0,(int)Math.Min(buf.Length,len));
@@ -116,10 +116,11 @@ internal sealed class Core {
         Require(Directory.Exists(p),label+" ist kein Ordner");
         CheckAncestors(p);
         // Keep canonical names (including expanded long names where available).
-        return new DirectoryInfo(p).FullName.TrimEnd(Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar);
+        string full=new DirectoryInfo(p).FullName;
+        return full.Equals(Path.GetPathRoot(full),StringComparison.OrdinalIgnoreCase)?full:full.TrimEnd(Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar);
     }
     static bool Within(string a,string b) {
-        return a.Equals(b,StringComparison.OrdinalIgnoreCase) || a.StartsWith(b+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase);
+        return a.Equals(b,StringComparison.OrdinalIgnoreCase) || a.StartsWith(b.EndsWith(Path.DirectorySeparatorChar.ToString())?b:b+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase);
     }
     static void Separate(string a,string b,string msg) { Require(!Within(a,b)&&!Within(b,a),msg+" dürfen nicht ineinander liegen"); }
     static bool Exists(string path) {
@@ -185,7 +186,7 @@ internal sealed class Core {
         var bytes=ReadSpan(disc.Stream,idx.Offset,(int)idx.Size);
         var found=new Dictionary<string,Extent>(StringComparer.Ordinal); long cursor=0;
         for(int at=0;at<bytes.Length;at+=XRecord) {
-            var rec=bytes.Skip(at).Take(XRecord).ToArray();
+            var rec=new byte[XRecord]; Buffer.BlockCopy(bytes,at,rec,0,XRecord);
             Require(rec.Take(4).SequenceEqual(new byte[]{88,70,76,69}),"Unbekannter XFILE-Indexmarker");
             long offset=BitConverter.ToUInt32(rec,132),size=BitConverter.ToUInt32(rec,136);
             Require(offset==cursor+XRecord && offset<=inner.Size && size<=inner.Size-offset,"Unsichere XFILE-Indexgrenze");
@@ -329,7 +330,7 @@ internal sealed class Core {
     static long CopySpan(Stream s,long pos,long len,string path) {
         Require(pos>=0 && len>=0 && pos<=s.Length && len<=s.Length-pos,"Ungültiger Kopierbereich");
         Directory.CreateDirectory(Path.GetDirectoryName(path)); CheckAncestors(Path.GetDirectoryName(path));
-        var buf=new byte[Chunk]; s.Position=pos; long remaining=len;
+        var buf=new byte[(int)Math.Min(Chunk,Math.Max(1L,len))]; s.Position=pos; long remaining=len;
         string digest;
         using(var h=SHA256.Create()) {
             using(var output=new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.None,Chunk)) {
@@ -343,6 +344,11 @@ internal sealed class Core {
         }
         using(var read=OpenRead(path)) Require(read.Length==len && HashAll(read)==digest,"Kopierte Datei fehlerhaft: "+path);
         return len;
+    }
+    static void WriteNew(string path,string text) {
+        CheckAncestors(Path.GetDirectoryName(path));
+        using(var s=new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.None))
+        using(var w=new StreamWriter(s,Utf8)) w.Write(text);
     }
     static void SafeCleanup(string directory) {
         // Only clean our own staging directory. Never traverse reparse points.
@@ -404,8 +410,8 @@ internal sealed class Core {
                         Require(File.Exists(Path.Combine(root,Pairs[i,0])) && File.Exists(Path.Combine(root,Pairs[i,1])),"Archivpaar nach Extraktion unvollständig");
                 }
                 summary["bytes_copied"]=copied;
-                File.WriteAllText(Path.Combine(staged,"SCUMMVM_DEUTSCH_HINWEISE.txt"),Readme,Utf8);
-                File.WriteAllText(Path.Combine(staged,"ScummVM_Deutsch_Pruefbericht.json"),new JavaScriptSerializer().Serialize(summary)+"\n",Utf8);
+                WriteNew(Path.Combine(staged,"SCUMMVM_DEUTSCH_HINWEISE.txt"),Readme);
+                WriteNew(Path.Combine(staged,"ScummVM_Deutsch_Pruefbericht.json"),new JavaScriptSerializer().Serialize(summary)+"\n");
                 CheckAncestors(parent); Require(!Exists(target),"Ziel entstand während der Kopie; niemals überschreiben");
                 Directory.Move(staged,target); staged=null; note("Datenkopie erfolgreich erstellt: "+target); return summary;
             }
