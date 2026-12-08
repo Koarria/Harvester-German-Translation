@@ -1,0 +1,209 @@
+name: ScummVM v1.1.2 - publish exact tested C# RC1
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-scummvm-v112.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: harvester-scummvm-v112
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'Koarria/Harvester-German-Translation' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_COMMIT: ${{ github.sha }}
+      BUILD_COMMIT: b8dcf0ac30220135528ed301668166e6f821a716
+      BUILD_RUN: '48049783006'
+      ARTIFACT_ID: '16162558940'
+      TAG: v1.1.2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Confirm protected releases and download the successful original build
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_COMMIT"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$SOURCE_COMMIT"
+          git diff --exit-code 1b6ba227fbd1b49f26bd23f4e776328df0f3bafd "$SOURCE_COMMIT" -- GOG-v1.1.0 GOG-v1.1.1 ScummVM-v1.1.0 ScummVM-v1.1.1
+          git diff --exit-code "$BUILD_COMMIT" "$SOURCE_COMMIT" -- ScummVM-CSharp-Candidate .github/workflows/test-scummvm-csharp.yml ScummVM-v1.1.1 GOG-v1.1.1/source/payload/Regeln.xml GOG-v1.1.1/source/payload/VideoManifest.xml
+          for v in v1.0.0 v1.1.0 v1.1.1; do
+            gh api "repos/$GITHUB_REPOSITORY/releases/tags/$v" | jq -c '{id,tag_name,name,body,draft,prerelease,assets:([.assets[]|{id,name,size,digest,state}]|sort_by(.name))}'
+            git ls-remote origin "refs/tags/$v" "refs/tags/$v^{}"
+          done > "$RUNNER_TEMP/history-before.txt"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BUILD_RUN" > "$RUNNER_TEMP/run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID" > "$RUNNER_TEMP/artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > "$RUNNER_TEMP/original-artifact.zip"
+      - name: Verify the original executable and package exact source (no compilation)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, io, json, os, pathlib, subprocess, zipfile
+          t=pathlib.Path(os.environ["RUNNER_TEMP"])
+          build=os.environ["BUILD_COMMIT"]
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          exe_sha="680e354c11f8f84ac7c796d3781689ef3cd95efa38f46186de233e24f9456e73"
+          artifact_sha="b74e93e11ff279452443ad9b06b7bf287c0a8409e6b7b3d9f36b5393348249af"
+          original_zip_sha="2dc4a54f1f76dbf3d1402d4f927545969d316640a41aebc24900a1a3ed541d57"
+          run=json.loads((t/"run.json").read_text())
+          art=json.loads((t/"artifact.json").read_text())
+          assert str(run["id"])==os.environ["BUILD_RUN"] and run["head_sha"]==build
+          assert run["status"]=="completed" and run["conclusion"]=="success"
+          assert str(art["id"])==os.environ["ARTIFACT_ID"] and not art["expired"]
+          assert art["name"]=="scummvm-csharp-rc1-testcandidate" and art["digest"]=="sha256:"+artifact_sha
+          assert art["workflow_run"]["head_sha"]==build and str(art["workflow_run"]["id"])==os.environ["BUILD_RUN"]
+          raw=(t/"original-artifact.zip").read_bytes()
+          assert sha(raw)==artifact_sha,"original artifact SHA-256"
+          with zipfile.ZipFile(io.BytesIO(raw)) as z:
+              assert set(z.namelist())=={"CI_BUILD.json","Harvester_ScummVM_CSharp_RC1_Testkandidat.zip"} and z.testzip() is None
+              receipt=json.loads(z.read("CI_BUILD.json"))
+              inner=z.read("Harvester_ScummVM_CSharp_RC1_Testkandidat.zip")
+          assert sha(inner)==original_zip_sha==receipt["package_sha256"]
+          assert receipt["source_commit"]==build and str(receipt["github_run_id"])==os.environ["BUILD_RUN"]
+          assert receipt["exe_sha256"]==exe_sha
+          for k in ("production_selftest_pass","python_reference_tests_pass","synthetic_differential_tests_pass"):
+              assert receipt[k] is True,k
+          assert receipt["ingame_test"] is False and receipt["antivirus_clearance"] is False and receipt["published_release"] is False
+          original_name="Harvester_ScummVM_Deutsch_Konverter_CSharp_RC1.exe"
+          final_name="Harvester_ScummVM_Deutsch_Konverter.exe"
+          with zipfile.ZipFile(io.BytesIO(inner)) as z:
+              assert set(z.namelist())=={original_name,"LIES_MICH_TESTKANDIDAT.md","SCUMMVM_EINSTELLUNGEN.txt","SHA256SUMS.txt","BUILD_NACHWEIS.json"}
+              assert z.testzip() is None
+              exe=z.read(original_name)
+              assert exe[:2]==b"MZ" and sha(exe)==exe_sha and z.read("SHA256SUMS.txt").decode().split()[0]==exe_sha
+              embedded_receipt=json.loads(z.read("BUILD_NACHWEIS.json"))
+              assert embedded_receipt=={k:v for k,v in receipt.items() if k!="package_sha256"}
+              original_settings=z.read("SCUMMVM_EINSTELLUNGEN.txt")
+          assert original_settings==pathlib.Path("ScummVM-v1.1.1/source/release/SCUMMVM_EINSTELLUNGEN.txt").read_bytes()
+          root=pathlib.Path("ScummVM-v1.1.2")
+          out=pathlib.Path("release-output")
+          out.mkdir()
+          provenance={
+            "release_version":"1.1.2","gog_version":"1.1.1","source_commit":build,
+            "original_build_run_id":int(os.environ["BUILD_RUN"]),"original_artifact_id":int(os.environ["ARTIFACT_ID"]),
+            "original_artifact_sha256":artifact_sha,"original_test_package_sha256":original_zip_sha,
+            "original_exe_name":original_name,"published_exe_name":final_name,"exe_sha256":exe_sha,
+            "recompiled":False,"original_ci_receipt":receipt,"python_reference_tests":24,"csharp_additional_cases":37,
+            "owner_ingame_test":{"date":"2026-12-08","passed":["folder selection","conversion","ScummVM game launch","saving/loading","videos","graphics"],"all_modes_separately_tested":False},
+            "antivirus_review":{"date":"2026-12-08","reported_by":"project owner","detections":2,"engines":69,
+              "microsoft":"Trojan:Win32/Wacatac.B!ml","secureage":"Malicious","false_positive_confirmed":False},
+            "publication_authorized_by_project_owner":True,"publication_commit":os.environ["SOURCE_COMMIT"]}
+          pb=(json.dumps(provenance,indent=2,ensure_ascii=False)+"\n").encode()
+          files={final_name:exe,"LIES_MICH.md":(root/"README.md").read_bytes(),
+             "SCUMMVM_EINSTELLUNGEN.txt":original_settings,"SHA256SUMS.txt":(exe_sha+"  "+final_name+"\n").encode(),"BUILD_NACHWEIS.json":pb}
+          player=out/"Harvester_ScummVM_Deutsch_Konverter_v1.1.2.zip"
+          def makezip(path,files):
+              with zipfile.ZipFile(path,"x",zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+                  for n,b in sorted(files.items()): z.writestr(n,b)
+              with zipfile.ZipFile(path) as z:
+                  assert set(z.namelist())==set(files) and z.testzip() is None
+                  assert all(z.read(n)==b for n,b in files.items())
+          makezip(player,files)
+          with zipfile.ZipFile(player) as z:
+              assert sha(z.read(final_name))==exe_sha
+          selected=subprocess.check_output(["git","ls-tree","-r","--name-only",build,"--",
+              "ScummVM-CSharp-Candidate","ScummVM-v1.1.1",".github/workflows/test-scummvm-csharp.yml",
+              "GOG-v1.1.1/source/payload/Regeln.xml","GOG-v1.1.1/source/payload/VideoManifest.xml"],text=True).splitlines()
+          assert len(selected)==25 and len(set(selected))==25,selected
+          source={}
+          for n in selected:
+              b=subprocess.check_output(["git","show",build+":"+n])
+              assert b==pathlib.Path(n).read_bytes(),n
+              source[n]=b
+          lock=json.loads(source["ScummVM-v1.1.1/SOURCE_LOCK.json"])
+          for n,v in lock["files"].items():
+              b=source["ScummVM-v1.1.1/"+n]
+              assert len(b)==v["bytes"] and sha(b)==v["sha256"],n
+          for n in ("Regeln.xml","VideoManifest.xml"):
+              assert source["ScummVM-v1.1.1/source/payload/"+n]==source["GOG-v1.1.1/source/payload/"+n]
+          for n in ("README.md","RELEASE_NOTES.md","build.ps1"):
+              source["ScummVM-v1.1.2/"+n]=(root/n).read_bytes()
+          source["BUILD_NACHWEIS.json"]=pb
+          source["SOURCE_SHA256SUMS.txt"]="".join(sha(b)+"  "+n+"\n" for n,b in sorted(source.items())).encode()
+          makezip(out/"Harvester_ScummVM_Deutsch_Source_v1.1.2.zip",source)
+          checks={p.name:sha(p.read_bytes()) for p in sorted(out.glob("*.zip"))}
+          assert len(checks)==2
+          (out/"ASSET_SHA256.json").write_text(json.dumps(checks,indent=2)+"\n")
+          notes=(root/"RELEASE_NOTES.md").read_text()
+          notes+="\n## SHA-256 der Downloadarchive\n\n"+"\n".join("- "+chr(96)+n+chr(96)+": "+chr(96)+d+chr(96) for n,d in checks.items())+"\n"
+          notes+="\n[Veröffentlichungsprüfung ohne Neubau](https://github.com/"+os.environ["GITHUB_REPOSITORY"]+"/actions/runs/"+os.environ["GITHUB_RUN_ID"]+")\n"
+          (out/"RELEASE_NOTES_FINAL.md").write_text(notes)
+          print("PASS: original tested EXE byte-identical; exact source and both ZIPs verified")
+          print("EXE SHA-256:",exe_sha)
+          print(json.dumps(checks,indent=2))
+          PY
+      - name: Upload draft, verify downloads, publish without modifying former releases
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$SOURCE_COMMIT"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Refusing to overwrite an existing v1.1.2 release."
+            exit 1
+          fi
+          oldtag=$(git ls-remote origin "refs/tags/$TAG" | cut -f1)
+          if [ -z "$oldtag" ]; then
+            git push origin "$SOURCE_COMMIT:refs/tags/$TAG"
+          else
+            test "$oldtag" = "$SOURCE_COMMIT"
+          fi
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --draft --title "Harvester - ScummVM-Konverter v1.1.2 (C#; GOG bleibt v1.1.1)" --notes-file release-output/RELEASE_NOTES_FINAL.md release-output/*.zip
+          mkdir "$RUNNER_TEMP/readback"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*.zip' --dir "$RUNNER_TEMP/readback"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.tag_name == "v1.1.2")' > "$RUNNER_TEMP/new-release.json"
+          python - <<'PY'
+          import hashlib,json,os,pathlib,zipfile
+          t=pathlib.Path(os.environ["RUNNER_TEMP"])
+          out=t/"readback"
+          checks=json.loads(pathlib.Path("release-output/ASSET_SHA256.json").read_text())
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          assert {p.name for p in out.iterdir()}==set(checks)
+          for n,d in checks.items(): assert sha((out/n).read_bytes())==d,n
+          with zipfile.ZipFile(out/"Harvester_ScummVM_Deutsch_Konverter_v1.1.2.zip") as z:
+              assert sha(z.read("Harvester_ScummVM_Deutsch_Konverter.exe"))=="680e354c11f8f84ac7c796d3781689ef3cd95efa38f46186de233e24f9456e73"
+          r=json.loads((t/"new-release.json").read_text())
+          assert r["draft"] and r["tag_name"]=="v1.1.2"
+          assert {a["name"]:a["digest"] for a in r["assets"]}=={n:"sha256:"+d for n,d in checks.items()}
+          print("PASS: both uploaded archives and identical EXE read back")
+          PY
+          for v in v1.0.0 v1.1.0 v1.1.1; do
+            gh api "repos/$GITHUB_REPOSITORY/releases/tags/$v" | jq -c '{id,tag_name,name,body,draft,prerelease,assets:([.assets[]|{id,name,size,digest,state}]|sort_by(.name))}'
+            git ls-remote origin "refs/tags/$v" "refs/tags/$v^{}"
+          done > "$RUNNER_TEMP/history-after.txt"
+          cmp "$RUNNER_TEMP/history-before.txt" "$RUNNER_TEMP/history-after.txt"
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url,isDraft,tagName,assets
+      - name: Update current README and Nexus source review guide
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$SOURCE_COMMIT"
+          cp ScummVM-v1.1.2/release-docs/README.main.md README.md
+          cp ScummVM-v1.1.2/release-docs/NEXUS.main.md docs/QUELLCODE_PRUEFUNG_NEXUS.md
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path("docs/QUELLCODE_PRUEFUNG_NEXUS.md")
+          s=p.read_text()
+          h=json.loads(pathlib.Path("release-output/ASSET_SHA256.json").read_text())
+          marker="## GOG v1.1.1 und bisheriger Python-Konverter"
+          assert marker in s
+          s=s.replace(marker,"## SHA-256 der ScummVM-v1.1.2-Archive\n\n"+"\n".join("- "+chr(96)+n+chr(96)+": "+chr(96)+d+chr(96) for n,d in h.items())+"\n\n"+marker)
+          p.write_text(s)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md docs/QUELLCODE_PRUEFUNG_NEXUS.md
+          git commit -m "Document current ScummVM v1.1.2 and unchanged GOG v1.1.1 downloads"
+          git push origin HEAD:main
