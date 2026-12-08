@@ -8,14 +8,14 @@ Diese Fanübersetzung bietet deutsche Spieltexte und deutsche Untertitel für di
 
 | Variante | Download | Verwendung |
 | --- | --- | --- |
-| **GOG / DOSBox v1.1.1 (Hauptversion)** | [Harvester_GOG_Deutsch_v1.1.1.zip](../../releases/download/v1.1.1/Harvester_GOG_Deutsch_v1.1.1.zip) | Korrigierte Untertitel in C044 und OVERNITE; alle bisherigen Verbesserungen enthalten |
+| **GOG / DOSBox v1.1.1 (Hauptversion)** | [Harvester_GOG_Deutsch_v1.1.1.zip](../../releases/download/v1.1.2/Harvester_GOG_Deutsch_v1.1.1.zip) | Korrigierte Untertitel in C044 und OVERNITE; alle bisherigen Verbesserungen enthalten |
 | **ScummVM v1.1.2** | [Harvester_ScummVM_Deutsch_Konverter_v1.1.2.zip](../../releases/download/v1.1.2/Harvester_ScummVM_Deutsch_Konverter_v1.1.2.zip) | C#-Konverter für GOG v1.1.1 |
 
 Beide Spieler-Installer sind eigenständige Windows-EXEs ohne Python-Voraussetzung. Der ScummVM-Konverter v1.1.2 benötigt das reguläre .NET Framework.
 Für GOG v1.1.1 eine neue deutsche Kopie aus der unterstützten englischen GOG-Installation erstellen.
 Das öffentliche GOG-Setup wird unter Windows in GitHub Actions aus den freigegebenen Produktionsressourcen gebaut.
 
-[**Änderungen in GOG v1.1.1**](GOG-v1.1.1/RELEASE_NOTES_v1.1.1.md) · [**GOG-Release v1.1.1**](../../releases/tag/v1.1.1) · [**ScummVM-Release v1.1.2**](../../releases/tag/v1.1.2) · [Vorherige Version v1.1.0](../../releases/tag/v1.1.0) · [Historisches Release](../../releases/tag/v1.0.0)
+[**Änderungen in GOG v1.1.1**](GOG-v1.1.1/RELEASE_NOTES_v1.1.1.md) · [**Gemeinsamer Downloadbereich (GOG und ScummVM)**](../../releases/tag/v1.1.2) · [Ursprünglicher GOG-Release v1.1.1](../../releases/tag/v1.1.1) · [Vorherige Version v1.1.0](../../releases/tag/v1.1.0) · [Historisches Release](../../releases/tag/v1.0.0)
 
 ## Harvester Deutsch unter ScummVM
 
@@ -32,7 +32,7 @@ Der neue C#-Konverter v1.1.2 ist byteidentisch mit dem am 08.12.2026 praktisch g
 **[Technische Quellcodeprüfung für Nexus Mods (GOG v1.1.1 / ScummVM v1.1.2)](docs/QUELLCODE_PRUEFUNG_NEXUS.md)** – beide Windows-EXEs, exakter Buildcommit, Nachbau, Tests und Prüfsummen. Die nicht versionierten Ordner `source/`, `resources/` und ältere Dokumente in `release/` dokumentieren historische Releases; für die aktuellen Fassungen gelten die unten verlinkten versionierten Quellordner.
 
 - **[GOG v1.1.1 – Quellcode, Delta, Ressourcen und lokaler Nachbau](GOG-v1.1.1/README.md)** – kompletter neuer GOG-Stand, einschließlich Python-, C#- und Go-Quellcode.
-- [GOG v1.1.1 – vollständiges Quellarchiv](../../releases/download/v1.1.1/Harvester_GOG_Deutsch_Source_v1.1.1.zip) und [Übersetzungsressourcen](../../releases/download/v1.1.1/Harvester_GOG_Deutsch_Resources_v1.1.1.zip).
+- [GOG v1.1.1 – vollständiges Quellarchiv](../../releases/download/v1.1.2/Harvester_GOG_Deutsch_Source_v1.1.1.zip) und [Übersetzungsressourcen](../../releases/download/v1.1.2/Harvester_GOG_Deutsch_Resources_v1.1.1.zip).
 - [ScummVM v1.1.2 – C#-Quellcode, Nachbau, Freigabe und Sicherheitsstatus](ScummVM-v1.1.2/README.md) und [Source-ZIP](../../releases/download/v1.1.2/Harvester_ScummVM_Deutsch_Source_v1.1.2.zip).
 - Der bisherige Python-Konverter v1.1.1 und sein [versionierter v1.1.1-Quellstand](ScummVM-v1.1.1/README.md) bleiben erhalten.
 - [Historischer GOG-v1.0.0-/ScummVM-v1.0.1-Quellstand](https://github.com/Koarria/Harvester-German-Translation/tree/v1.0.1) bleibt getrennt erhalten.
