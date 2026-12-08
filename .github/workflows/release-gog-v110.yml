@@ -1,185 +1,255 @@
-name: Harvester GOG v1.1.0 - verified release
+name: Harvester GOG v1.1.0 - Windows build and release
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - '.github/workflows/release-gog-v110.yml'
-      - 'release/GOG_v1.1.0_IMPORT_TRIGGER.txt'
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: harvester-gog-v110
   cancel-in-progress: false
 
+env:
+  TAG: v1.1.0
+  BASE: f4dc49bda935ff1763679a4bcaf67b20803d8228
+  IMPORT_COMMIT: ecc602f2040b9acf4f59421e5a943651afcae457
+  IMPORT_SHA: 2b2051498c4bae4f4bb78e355f91643f6476e2fd255eaf803efb325cdb79e928
+
 jobs:
-  release:
+  import:
     if: github.repository == 'Koarria/Harvester-German-Translation' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    env:
-      GH_TOKEN: ${{ github.token }}
-      TAG: v1.1.0
-      BASE: f4dc49bda935ff1763679a4bcaf67b20803d8228
-      STAGING: Harvester_GOG_v1.1.0_GitHub_Releasepaket.zip
-      STAGING_SHA: 555cb6c1a8abbaef0d7a882029b838fdacac6599e61417c1dd6706f4a26baa3f
+    permissions:
+      contents: write
+    outputs:
+      source_commit: ${{ steps.import.outputs.source_commit }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
-      - name: Prepare or locate the exact draft release
-        id: draft
+      - name: Import exactly the approved source archive
+        id: import
         shell: bash
         run: |
           set -euo pipefail
-          ids=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.tag_name == "v1.1.0") | .id')
-          if [ -z "$ids" ]; then
-            test -z "$(git ls-remote --tags origin "refs/tags/$TAG")"
-            rid=$(gh api --method POST "repos/$GITHUB_REPOSITORY/releases" -f tag_name="$TAG" -f target_commitish="$(git rev-parse HEAD)" -f name="Harvester - Deutsche Fanübersetzung v1.1.0 (GOG/DOSBox)" -F draft=true -F prerelease=false -f body="Interner Upload-Entwurf. Nicht manuell veröffentlichen. Das geprüfte GOG-Releasepaket anhängen; der Workflow prüft und veröffentlicht die drei endgültigen Assets." --jq '.id')
-          else
-            [[ "$ids" =~ ^[0-9]+$ ]]
-            rid="$ids"
-          fi
-          gh api "repos/$GITHUB_REPOSITORY/releases/$rid" > "$RUNNER_TEMP/gog-release.json"
-          python - "$RUNNER_TEMP/gog-release.json" <<'PY'
-          import json, sys
-          r=json.load(open(sys.argv[1]))
-          assert r["tag_name"]=="v1.1.0"
-          print("Release:",r["html_url"],"draft:",r["draft"])
-          PY
-          echo "id=$rid" >> "$GITHUB_OUTPUT"
-          if ! jq -e '.draft == true' "$RUNNER_TEMP/gog-release.json" >/dev/null; then
-            echo "Already published; no modification."
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          aid=$(jq -r --arg name "$STAGING" '.assets[] | select(.name==$name and .state=="uploaded") | .id' "$RUNNER_TEMP/gog-release.json")
-          if [ -z "$aid" ]; then
-            echo "Draft prepared; waiting for the approved staging ZIP."
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          [[ "$aid" =~ ^[0-9]+$ ]]
-          echo "asset=$aid" >> "$GITHUB_OUTPUT"
-          echo "ready=true" >> "$GITHUB_OUTPUT"
-      - name: Verify the exact tested release bundle
-        if: steps.draft.outputs.ready == 'true'
-        shell: bash
-        env:
-          AID: ${{ steps.draft.outputs.asset }}
-        run: |
-          set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/gog-import"
-          gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$AID" > "$RUNNER_TEMP/$STAGING"
-          printf '%s  %s\n' "$STAGING_SHA" "$RUNNER_TEMP/$STAGING" | sha256sum --check
+          git fetch origin refs/heads/gog-v1.1.0-source-import
+          test "$(git rev-parse FETCH_HEAD)" = "$IMPORT_COMMIT"
+          archive="$RUNNER_TEMP/gog-approved.zip"
+          : > "$archive"
+          for i in $(seq -w 0 13); do
+            git show "$IMPORT_COMMIT:gog-v110-import/part-0$i.bin" >> "$archive"
+          done
+          printf '%s  %s\n' "$IMPORT_SHA" "$archive" | sha256sum --check
           python - <<'PY'
-          import hashlib, io, json, os, pathlib, stat, zipfile
+          import os, pathlib, stat, zipfile
           t=pathlib.Path(os.environ["RUNNER_TEMP"])
-          out=t/"gog-import"
-          h=lambda b:hashlib.sha256(b).hexdigest()
-          assets={
-              "Harvester_GOG_Deutsch_v1.1.0.zip":"ecc191491b573c71ee7b2e6da899ce20ae8efc987e2ecdde8d10df62dce4e83e",
-              "Harvester_GOG_Deutsch_Source_v1.1.0.zip":"6ba2597a8a43e61e5df6c2fb045fd313a452b1b2aee20d0b1613b597edd3bfd1",
-              "Harvester_GOG_Deutsch_Resources_v1.1.0.zip":"d1cd09eb060bbfd103f9daff5002aab464c436b83c718a400de2574732f8de6b"}
-          exe="598c5c8bcb76cfe1151f9d7d7de360bea8610538c5a7e3f95c6b675e30ad9117"
-          with zipfile.ZipFile(t/os.environ["STAGING"]) as z:
+          out=t/"approved"
+          with zipfile.ZipFile(t/"gog-approved.zip") as z:
               infos=z.infolist()
               names=[x.filename for x in infos]
-              assert len(names)==len(set(names))==392
+              assert len(names)==len(set(names))==384
               assert all(not x.is_dir() and not stat.S_ISLNK(x.external_attr>>16) and not x.filename.startswith("/") and "\\" not in x.filename and ".." not in pathlib.PurePosixPath(x.filename).parts for x in infos)
-              lock=json.loads(z.read("RELEASE_LOCK.json"))
-              assert lock["version"]=="v1.1.0" and lock["baseline_commit"]==os.environ["BASE"] and lock["setup_exe_sha256"]==exe
-              files=lock["files"]
-              assert len(files)==388 and set(names)-set(files)=={"00_START_HIER.txt","GitHub_Release_v1.1.0.cmd","GitHub_Release_v1.1.0.ps1","RELEASE_LOCK.json"}
-              for name,v in files.items():
-                  b=z.read(name)
-                  assert len(b)==v["bytes"] and h(b)==v["sha256"],name
-                  assert name.startswith("Repository/GOG-v1.1.0/") or name in {"Repository/README.md","RELEASE_NOTES_v1.1.0.md"} or name in {"Release-Dateien/"+x for x in assets},name
-                  dest=out/name
-                  dest.parent.mkdir(parents=True,exist_ok=True)
-                  dest.write_bytes(b)
-              for name,digest in assets.items():
-                  assert h(z.read("Release-Dateien/"+name))==digest,name
-              assert h(z.read("Repository/README.md"))=="759f069090323c67485d797dd9accd4d9d725274a589b0e479c928a06556e102"
-              assert h(z.read("RELEASE_NOTES_v1.1.0.md"))=="e18ee0eb6bb63f917b8e30690e82b9df7d9bfcc36d74c38d983464a362e5310d"
-              with zipfile.ZipFile(io.BytesIO(z.read("Release-Dateien/Harvester_GOG_Deutsch_v1.1.0.zip"))) as a:
-                  assert set(a.namelist())=={"Harvester_GOG_Deutsch_Setup.exe","LIES_MICH.txt","SHA256SUMS.txt"}
-                  assert h(a.read("Harvester_GOG_Deutsch_Setup.exe"))==exe
-                  assert a.read("SHA256SUMS.txt").decode().split()[0]==exe
-              with zipfile.ZipFile(io.BytesIO(z.read("Release-Dateien/Harvester_GOG_Deutsch_Source_v1.1.0.zip"))) as a:
-                  prefix="Repository/GOG-v1.1.0/"
-                  expected={n[len(prefix):] for n in files if n.startswith(prefix)}
-                  assert len(expected)==383 and set(a.namelist())==expected
-                  assert all(a.read(n)==z.read(prefix+n) for n in expected)
-          print("PASS: locked files, three release assets, exact tested EXE and source mirror")
+              assert all(n=="README.md" or n.startswith("GOG-v1.1.0/") for n in names)
+              z.extractall(out)
           PY
-      - name: Import versioned sources without touching the old release
-        if: steps.draft.outputs.ready == 'true'
-        shell: bash
-        run: |
-          set -euo pipefail
+          python "$RUNNER_TEMP/approved/GOG-v1.1.0/build/audit_G033.py" "$RUNNER_TEMP/approved/GOG-v1.1.0"
           git merge-base --is-ancestor "$BASE" HEAD
           python - <<'PY'
           import subprocess
           paths=subprocess.check_output(["git","diff","--name-only","f4dc49bda935ff1763679a4bcaf67b20803d8228","HEAD"],text=True).splitlines()
-          assert all(p.startswith("GOG-v1.1.0/") or p in {"README.md",".github/workflows/release-gog-v110.yml","release/GOG_v1.1.0_IMPORT_TRIGGER.txt"} for p in paths),paths
+          assert all(p.startswith("GOG-v1.1.0/") or p in {"README.md",".github/workflows/release-gog-v110.yml"} for p in paths),paths
           PY
-          src="$RUNNER_TEMP/gog-import/Repository"
           if [ -e GOG-v1.1.0 ]; then
-            diff -qr "$src/GOG-v1.1.0" GOG-v1.1.0
-            cmp "$src/README.md" README.md
+            diff -qr "$RUNNER_TEMP/approved/GOG-v1.1.0" GOG-v1.1.0
+            cmp "$RUNNER_TEMP/approved/README.md" README.md
           else
             git diff --quiet "$BASE" HEAD -- README.md
-            cp -a "$src/GOG-v1.1.0" .
-            cp "$src/README.md" README.md
+            cp -a "$RUNNER_TEMP/approved/GOG-v1.1.0" .
+            cp "$RUNNER_TEMP/approved/README.md" README.md
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git -c core.autocrlf=false add -f -- README.md GOG-v1.1.0
             python - <<'PY'
-          import hashlib, json, os, pathlib, subprocess
-          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"gog-import/Repository"
+          import os,pathlib,subprocess
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"approved"
           expected={str(p.relative_to(root)):p for p in root.rglob("*") if p.is_file()}
           actual=subprocess.check_output(["git","diff","--cached","--name-only"],text=True).splitlines()
           assert set(actual)==set(expected),(len(actual),len(expected))
           for path,p in expected.items():
               assert subprocess.check_output(["git","show",":"+path])==p.read_bytes(),path
-          print("PASS: 384 staged repository files byte-identical")
+          print("PASS: 384 source/documentation files imported byte-identically")
           PY
-            git commit -m "Release GOG German translation v1.1.0 - verified G033 production"
+            git commit -m "GOG v1.1.0: approved production sources and Nexus verification documentation"
             git push origin HEAD:refs/heads/main
           fi
-          echo "RELEASE_COMMIT=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
-      - name: Verify and attach only the three public assets
-        if: steps.draft.outputs.ready == 'true'
+          echo "source_commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  windows-build:
+    needs: import
+    runs-on: windows-latest
+    env:
+      SOURCE_COMMIT: ${{ needs.import.outputs.source_commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.import.outputs.source_commit }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          architecture: x64
+      - name: Install existing build dependencies
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          python -m pip install -r GOG-v1.1.0/source/requirements-build.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Compile native patcher, run tests, build and self-test Windows setup
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & ./GOG-v1.1.0/build/Harvester_aus_Quellcode_bauen.ps1 -CI
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify the embedded resources against the committed source
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          @'
+          import hashlib, json, os, pathlib, subprocess, sys, zipfile
+          from PyInstaller.archive.readers import CArchiveReader
+          root=pathlib.Path("GOG-v1.1.0")
+          stage=root/"G033_build_stage/source"
+          out=root/"GOG_v1.1.0_build_output"
+          package=out/"Harvester_GOG_Deutsch_v1.1.0.zip"
+          exe=stage/"private_release_dist/Harvester_GOG_Deutsch_Setup.exe"
+          native=stage/"payload/Harvester_Deutsch_Patcher.exe"
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          receipt=json.loads((out/"GOG_v1.1.0_REBUILD.json").read_text(encoding="utf-8-sig"))
+          assert receipt["native_sha256"]==sha(native.read_bytes())
+          assert receipt["package_sha256"]==sha(package.read_bytes())
+          with zipfile.ZipFile(package) as z:
+              assert set(z.namelist())=={"Harvester_GOG_Deutsch_Setup.exe","LIES_MICH.txt","SHA256SUMS.txt"}
+              assert z.testzip() is None
+              assert z.read(exe.name)==exe.read_bytes()
+              assert z.read("SHA256SUMS.txt").decode().split()[0]==sha(exe.read_bytes())
+              assert z.read("LIES_MICH.txt")== (root/"source/release/LIES_MICH.txt").read_bytes()
+          reader=CArchiveReader(str(exe))
+          keys={k.replace(chr(92),"/"):k for k in reader.toc}
+          expected={str(p.relative_to(root/"source")).replace(chr(92),"/"):p for p in (root/"source/payload").rglob("*") if p.is_file()}
+          expected["payload/Harvester_Deutsch_Patcher.exe"]=native
+          assert set(k for k in keys if k.startswith("payload/"))==set(expected)
+          for name,p in expected.items():
+              assert sha(reader.extract(keys[name]))==sha(p.read_bytes()),name
+          delta=(root/"resources/delta/Harvester_G033_Delta_PRIVAT.zip").read_bytes()
+          assert reader.extract(keys["private_embedded/delta.bundle.zip"])==delta
+          assert reader.extract(keys["private_embedded/delta.bundle.sha256"]).decode().strip()==sha(delta)
+          assert not any(k.startswith("payload/Daten/") for k in keys)
+          assert subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()==os.environ["SOURCE_COMMIT"]
+          proof={"source_commit":os.environ["SOURCE_COMMIT"],"github_run_id":os.environ["GITHUB_RUN_ID"],"setup_exe_sha256":sha(exe.read_bytes()),"native_sha256":sha(native.read_bytes()),"package_sha256":sha(package.read_bytes()),"delta_sha256":sha(delta),"payload_files_verified":len(expected),"python":sys.version,"pip_freeze":subprocess.check_output([sys.executable,"-m","pip","freeze"],text=True).splitlines(),"runner":os.environ.get("ImageOS","Windows"),"windows_build_pass":True,"frozen_preflights_pass":True,"ingame_test_of_this_binary":False,"original_game_files_used":False}
+          (out/"GOG_v1.1.0_CI_BUILD.json").write_text(json.dumps(proof,indent=2)+"\n",encoding="utf-8")
+          print("PASS:",len(expected),"embedded payload files and delta byte-verified")
+          print("Setup SHA-256:",proof["setup_exe_sha256"])
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gog-v1.1.0-verified-windows-build
+          path: |
+            GOG-v1.1.0/GOG_v1.1.0_build_output/Harvester_GOG_Deutsch_v1.1.0.zip
+            GOG-v1.1.0/GOG_v1.1.0_build_output/GOG_v1.1.0_CI_BUILD.json
+          if-no-files-found: error
+
+  publish:
+    needs: [import, windows-build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_COMMIT: ${{ needs.import.outputs.source_commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.import.outputs.source_commit }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: gog-v1.1.0-verified-windows-build
+          path: release-output
+      - name: Create Nexus-reviewable source and resource archives from the exact build commit
         shell: bash
-        env:
-          RID: ${{ steps.draft.outputs.id }}
-          AID: ${{ steps.draft.outputs.asset }}
         run: |
           set -euo pipefail
-          cd "$RUNNER_TEMP/gog-import/Release-Dateien"
-          gh api "repos/$GITHUB_REPOSITORY/releases/$RID" > "$RUNNER_TEMP/gog-release.json"
-          jq -e --arg staging "$STAGING" '.draft == true and all(.assets[]; .name == $staging or .name == "Harvester_GOG_Deutsch_v1.1.0.zip" or .name == "Harvester_GOG_Deutsch_Source_v1.1.0.zip" or .name == "Harvester_GOG_Deutsch_Resources_v1.1.0.zip")' "$RUNNER_TEMP/gog-release.json" >/dev/null
+          python GOG-v1.1.0/build/audit_G033.py GOG-v1.1.0
+          python - <<'PY'
+          import hashlib, json, os, pathlib, subprocess, zipfile
+          root=pathlib.Path("GOG-v1.1.0")
+          out=pathlib.Path("release-output")
+          proof=json.loads((out/"GOG_v1.1.0_CI_BUILD.json").read_text())
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          setup=out/"Harvester_GOG_Deutsch_v1.1.0.zip"
+          assert proof["source_commit"]==os.environ["SOURCE_COMMIT"]==subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
+          assert proof["github_run_id"]==os.environ["GITHUB_RUN_ID"]
+          assert proof["windows_build_pass"] and proof["frozen_preflights_pass"]
+          assert not proof["original_game_files_used"]
+          assert proof["package_sha256"]==sha(setup.read_bytes())
+          with zipfile.ZipFile(setup) as z:
+              assert set(z.namelist())=={"Harvester_GOG_Deutsch_Setup.exe","LIES_MICH.txt","SHA256SUMS.txt"}
+              assert proof["setup_exe_sha256"]==sha(z.read("Harvester_GOG_Deutsch_Setup.exe"))
+          assert proof["delta_sha256"]==sha((root/"resources/delta/Harvester_G033_Delta_PRIVAT.zip").read_bytes())
+          names=sorted(str(p.relative_to(root)) for p in root.rglob("*") if p.is_file())
+          assert len(names)==383
+          resources=[n for n in names if n.startswith(("source/payload/","resources/delta/")) or n in {"README.md","RELEASE_NOTES_v1.1.0.md","build/RESOURCE_LOCKS_G033.json"}]
+          assert len(resources)==333
+          for label,selected in (("Source",names),("Resources",resources)):
+              dest=out/("Harvester_GOG_Deutsch_"+label+"_v1.1.0.zip")
+              with zipfile.ZipFile(dest,"w",zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+                  for n in selected:
+                      z.write(root/n,n)
+              with zipfile.ZipFile(dest) as z:
+                  assert set(z.namelist())==set(selected) and z.testzip() is None
+                  assert all(z.read(n)==(root/n).read_bytes() for n in selected)
+          assets=sorted(out.glob("Harvester_GOG_Deutsch_*v1.1.0.zip"))
+          assert len(assets)==3
+          lines=["","## Buildnachweis und Quellcodeprüfung (Nexus Mods)","",f"- Unveränderlicher Quellcommit: [{proof['source_commit']}](https://github.com/"+os.environ["GITHUB_REPOSITORY"]+"/tree/"+proof["source_commit"]+"/GOG-v1.1.0)",f"- [Windows-Build, Regressionstests und Paketprüfung](https://github.com/"+os.environ["GITHUB_REPOSITORY"]+"/actions/runs/"+os.environ["GITHUB_RUN_ID"]+")",f"- Setup-EXE SHA-256: `{proof['setup_exe_sha256']}`",f"- Eingebetteter nativer Patcher SHA-256: `{proof['native_sha256']}`",f"- Eingebettetes Delta SHA-256: `{proof['delta_sha256']}`",f"- Bytegeprüfte eingebettete Payload-Dateien: {proof['payload_files_verified']}", "", "### SHA-256 der drei Downloads", ""]
+          lines += ["- `"+p.name+"`: `"+sha(p.read_bytes())+"`" for p in assets]
+          lines += ["","### Bauumgebung","","```text",proof["python"],proof["runner"],*proof["pip_freeze"],"```","","Der öffentliche CI-Build ist technisch geprüft. Die Ingame-Freigabe bezieht sich auf den lokal getesteten G033b1-Referenzkandidaten mit identischen Übersetzungsressourcen; ein byteidentischer EXE-Neubau wird nicht behauptet."]
+          (out/"RELEASE_NOTES_FINAL.md").write_text((root/"RELEASE_NOTES_v1.1.0.md").read_text()+"\n"+"\n".join(lines)+"\n",encoding="utf-8")
+          print("PASS: public setup, full source archive, resource archive, provenance")
+          PY
+      - name: Publish only after all checks pass
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$SOURCE_COMMIT"
+          rid=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.tag_name == "v1.1.0") | .id')
+          [[ "$rid" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/releases/$rid" > "$RUNNER_TEMP/release.json"
+          jq -e '.tag_name=="v1.1.0" and all(.assets[]; .name=="Harvester_GOG_Deutsch_v1.1.0.zip" or .name=="Harvester_GOG_Deutsch_Source_v1.1.0.zip" or .name=="Harvester_GOG_Deutsch_Resources_v1.1.0.zip")' "$RUNNER_TEMP/release.json" >/dev/null
+          if ! jq -e '.draft == true' "$RUNNER_TEMP/release.json" >/dev/null; then
+            echo "Release already published; no modification."
+            exit 0
+          fi
+          cd release-output
           for name in Harvester_GOG_Deutsch_v1.1.0.zip Harvester_GOG_Deutsch_Source_v1.1.0.zip Harvester_GOG_Deutsch_Resources_v1.1.0.zip; do
-            aid=$(gh api "repos/$GITHUB_REPOSITORY/releases/$RID" --jq ".assets[] | select(.name==\"$name\") | .id")
+            aid=$(gh api "repos/$GITHUB_REPOSITORY/releases/$rid" --jq ".assets[] | select(.name==\"$name\") | .id")
             if [ -z "$aid" ]; then
-              aid=$(curl --fail-with-body --silent --show-error -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/zip" --data-binary "@$name" "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$RID/assets?name=$name" | jq -r '.id')
+              aid=$(curl --fail-with-body --silent --show-error -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/zip" --data-binary "@$name" "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$rid/assets?name=$name" | jq -r '.id')
             fi
             [[ "$aid" =~ ^[0-9]+$ ]]
-            gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$aid" > "$RUNNER_TEMP/verify-$name"
-            cmp "$name" "$RUNNER_TEMP/verify-$name"
+            gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$aid" > "$RUNNER_TEMP/verified-$name"
+            cmp "$name" "$RUNNER_TEMP/verified-$name"
             echo "PASS: $name"
           done
-          cd "$GITHUB_WORKSPACE"
-          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$RELEASE_COMMIT"
+          gh api "repos/$GITHUB_REPOSITORY/releases/$rid" --jq '.assets[].name' | sort > "$RUNNER_TEMP/final-assets.txt"
+          printf '%s\n' Harvester_GOG_Deutsch_Resources_v1.1.0.zip Harvester_GOG_Deutsch_Source_v1.1.0.zip Harvester_GOG_Deutsch_v1.1.0.zip | sort | cmp - "$RUNNER_TEMP/final-assets.txt"
           tagsha=$(git ls-remote origin "refs/tags/$TAG" | cut -f1)
           if [ -z "$tagsha" ]; then
-            git push origin "$RELEASE_COMMIT:refs/tags/$TAG"
+            git push origin "$SOURCE_COMMIT:refs/tags/$TAG"
           else
-            test "$tagsha" = "$RELEASE_COMMIT"
+            test "$tagsha" = "$SOURCE_COMMIT"
           fi
-          gh api --method DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$AID"
-          gh api "repos/$GITHUB_REPOSITORY/releases/$RID" --jq '.assets[].name' | sort > "$RUNNER_TEMP/gog-final-assets.txt"
-          printf '%s\n' Harvester_GOG_Deutsch_Resources_v1.1.0.zip Harvester_GOG_Deutsch_Source_v1.1.0.zip Harvester_GOG_Deutsch_v1.1.0.zip | sort | cmp - "$RUNNER_TEMP/gog-final-assets.txt"
-          gh api --method PATCH "repos/$GITHUB_REPOSITORY/releases/$RID" -f target_commitish="$RELEASE_COMMIT" -f name="Harvester - Deutsche Fanübersetzung v1.1.0 (GOG/DOSBox)" -f body="$(cat "$RUNNER_TEMP/gog-import/RELEASE_NOTES_v1.1.0.md")" -F draft=false -F prerelease=false -f make_latest=true --jq '{tag_name,draft,html_url,assets:[.assets[].name]}'
+          gh api --method PATCH "repos/$GITHUB_REPOSITORY/releases/$rid" -f target_commitish="$SOURCE_COMMIT" -f name="Harvester - Deutsche Fanübersetzung v1.1.0 (GOG/DOSBox)" -f body="$(cat RELEASE_NOTES_FINAL.md)" -F draft=false -F prerelease=false -f make_latest=true --jq '{tag_name,draft,html_url,assets:[.assets[].name]}'
