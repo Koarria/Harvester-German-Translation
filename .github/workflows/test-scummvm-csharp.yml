@@ -1,0 +1,101 @@
+name: ScummVM C#-RC1 - Windows test candidate
+on:
+  workflow_dispatch:
+  push:
+    branches: [scummvm-csharp-candidate]
+    paths:
+      - 'ScummVM-CSharp-Candidate/**'
+      - '.github/workflows/test-scummvm-csharp.yml'
+permissions:
+  contents: read
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          architecture: x64
+      - name: Verify the original source and embedded manifests
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          @'
+          import hashlib,json,pathlib
+          p=pathlib.Path("ScummVM-v1.1.1")
+          lock=json.loads((p/"SOURCE_LOCK.json").read_text())
+          for n,v in lock["files"].items():
+              b=(p/n).read_bytes()
+              assert len(b)==v["bytes"] and hashlib.sha256(b).hexdigest()==v["sha256"],n
+          for n in ("Regeln.xml","VideoManifest.xml"):
+              assert (p/"source/payload"/n).read_bytes()==(pathlib.Path("GOG-v1.1.1/source/payload")/n).read_bytes()
+          print("PASS: original locked Python source and exact G038b XML")
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run existing Python reference tests
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          python -m unittest discover -s ScummVM-v1.1.1/source/tools/developer -p test_scummvm_converter.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Compile C# WinForms candidate and separate synthetic test driver
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+          if (-not (Test-Path $csc)) { throw 'Expected .NET Framework compiler not found' }
+          $dir = 'ScummVM-CSharp-Candidate'
+          $payload = 'ScummVM-v1.1.1/source/payload'
+          $out = Join-Path $env:RUNNER_TEMP 'native-output'
+          New-Item -ItemType Directory -Path $out | Out-Null
+          $exe = Join-Path $out 'Harvester_ScummVM_Deutsch_Konverter_CSharp_RC1.exe'
+          $test = Join-Path $env:RUNNER_TEMP 'HarvesterFixtureTest.exe'
+          $refs = @('/reference:System.Core.dll','/reference:System.Xml.dll','/reference:System.Xml.Linq.dll','/reference:System.Web.Extensions.dll')
+          & $csc /nologo /target:winexe /platform:anycpu /optimize+ /codepage:65001 @refs /reference:System.Windows.Forms.dll /reference:System.Drawing.dll ("/out:$exe") ("/resource:$payload/Regeln.xml,Regeln.xml") ("/resource:$payload/VideoManifest.xml,VideoManifest.xml") "$dir/Core.cs" "$dir/Program.cs"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $csc /nologo /target:exe /platform:anycpu /optimize+ /codepage:65001 @refs ("/out:$test") "$dir/Core.cs" "$dir/TestDriver.cs"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $selftest = Start-Process -FilePath $exe -ArgumentList '--selftest' -Wait -PassThru
+          if ($selftest.ExitCode -ne 0) { throw "Production EXE selftest failed: $($selftest.ExitCode)" }
+          Write-Host "PASS: production EXE embedded-resource selftest"
+          python "$dir/test_candidate.py" $test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Package the tested candidate only (no release, no fixture executable)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          @'
+          import hashlib,json,os,pathlib,zipfile
+          root=pathlib.Path("ScummVM-CSharp-Candidate")
+          tmp=pathlib.Path(os.environ["RUNNER_TEMP"])
+          exe=tmp/"native-output/Harvester_ScummVM_Deutsch_Konverter_CSharp_RC1.exe"
+          assert exe.read_bytes()[:2]==b"MZ"
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          receipt={"source_commit":os.environ["GITHUB_SHA"],"github_run_id":os.environ["GITHUB_RUN_ID"],
+            "exe_sha256":sha(exe.read_bytes()),"production_selftest_pass":True,"python_reference_tests_pass":True,
+            "synthetic_differential_tests_pass":True,"ingame_test":False,"antivirus_clearance":False,"published_release":False}
+          output=pathlib.Path("csharp-rc1-artifact")
+          output.mkdir()
+          pkg=output/"Harvester_ScummVM_CSharp_RC1_Testkandidat.zip"
+          files={exe.name:exe.read_bytes(),"LIES_MICH_TESTKANDIDAT.md":(root/"README.md").read_bytes(),
+            "SCUMMVM_EINSTELLUNGEN.txt":pathlib.Path("ScummVM-v1.1.1/source/release/SCUMMVM_EINSTELLUNGEN.txt").read_bytes(),
+            "SHA256SUMS.txt":(receipt["exe_sha256"]+"  "+exe.name+"\n").encode(),
+            "BUILD_NACHWEIS.json":(json.dumps(receipt,indent=2)+"\n").encode()}
+          with zipfile.ZipFile(pkg,"x",zipfile.ZIP_DEFLATED) as z:
+              for n,b in files.items(): z.writestr(n,b)
+          with zipfile.ZipFile(pkg) as z:
+              assert set(z.namelist())==set(files) and z.testzip() is None
+              assert all(z.read(n)==b for n,b in files.items())
+          receipt["package_sha256"]=sha(pkg.read_bytes())
+          (output/"CI_BUILD.json").write_text(json.dumps(receipt,indent=2)+"\n")
+          print(json.dumps(receipt,indent=2))
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scummvm-csharp-rc1-testcandidate
+          path: csharp-rc1-artifact/*
+          if-no-files-found: error
