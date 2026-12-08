@@ -25,8 +25,10 @@ Spieler-ZIP: unveränderte Konverter-EXE, kurze Installationsanleitung, ScummVM-
 
 ## SHA-256 der ScummVM-v1.1.2-Archive
 
-- `Harvester_ScummVM_Deutsch_Konverter_v1.1.2.zip`: `a1c92287f92274533bfee55a3f7e679ddbd74428a79fea79d98e628f9ef4fa3d`
+- `Harvester_ScummVM_Deutsch_Konverter_v1.1.2.zip`: `1d7c714f8e168917f277f76e221860529e917bf7a666c214dbc1d6e6a18ab361`
 - `Harvester_ScummVM_Deutsch_Source_v1.1.2.zip`: `221857768123f2fcfaa4c5b89be87de46d4b136798b29067df70ce991ccdc17c`
+
+Ursprüngliches Spieler-ZIP (vor der reinen Dokumentationsbereinigung am 08.12.2026): `a1c92287f92274533bfee55a3f7e679ddbd74428a79fea79d98e628f9ef4fa3d`. Die EXE, der Source-ZIP und die GOG-Archive sind unverändert.
 
 ## GOG v1.1.1 und bisheriger Python-Konverter
 
