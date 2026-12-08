@@ -1,0 +1,298 @@
+name: Harvester v1.1.1 - verified Windows builds and release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-v111.yml'
+permissions:
+  contents: read
+concurrency:
+  group: harvester-v111
+  cancel-in-progress: false
+jobs:
+  gog-windows:
+    runs-on: windows-latest
+    env:
+      SOURCE_COMMIT: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          architecture: x64
+      - name: Install existing build dependencies
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          python -m pip install -r GOG-v1.1.1/source/requirements-build.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Compile native patcher, run tests, build and self-test Windows setup
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & ./GOG-v1.1.1/build/Harvester_aus_Quellcode_bauen.ps1 -CI
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify the embedded resources against the committed source
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          @'
+          import hashlib, json, os, pathlib, subprocess, sys, zipfile
+          from PyInstaller.archive.readers import CArchiveReader
+          root=pathlib.Path("GOG-v1.1.1")
+          stage=root/"G033_build_stage/source"
+          out=root/"GOG_v1.1.1_build_output"
+          package=out/"Harvester_GOG_Deutsch_v1.1.1.zip"
+          exe=stage/"private_release_dist/Harvester_GOG_Deutsch_Setup.exe"
+          native=stage/"payload/Harvester_Deutsch_Patcher.exe"
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          receipt=json.loads((out/"GOG_v1.1.1_REBUILD.json").read_text(encoding="utf-8-sig"))
+          assert receipt["native_sha256"]==sha(native.read_bytes())
+          assert receipt["package_sha256"]==sha(package.read_bytes())
+          with zipfile.ZipFile(package) as z:
+              assert set(z.namelist())=={"Harvester_GOG_Deutsch_Setup.exe","LIES_MICH.txt","SHA256SUMS.txt"}
+              assert z.testzip() is None
+              assert z.read(exe.name)==exe.read_bytes()
+              assert z.read("SHA256SUMS.txt").decode().split()[0]==sha(exe.read_bytes())
+              assert z.read("LIES_MICH.txt")== (root/"source/release/LIES_MICH.txt").read_bytes()
+          reader=CArchiveReader(str(exe))
+          keys={k.replace(chr(92),"/"):k for k in reader.toc}
+          expected={str(p.relative_to(root/"source")).replace(chr(92),"/"):p for p in (root/"source/payload").rglob("*") if p.is_file()}
+          expected["payload/Harvester_Deutsch_Patcher.exe"]=native
+          assert set(k for k in keys if k.startswith("payload/"))==set(expected)
+          for name,p in expected.items():
+              assert sha(reader.extract(keys[name]))==sha(p.read_bytes()),name
+          delta=(root/"resources/delta/Harvester_G033_Delta_PRIVAT.zip").read_bytes()
+          assert reader.extract(keys["private_embedded/delta.bundle.zip"])==delta
+          assert reader.extract(keys["private_embedded/delta.bundle.sha256"]).decode().strip()==sha(delta)
+          assert not any(k.startswith("payload/Daten/") for k in keys)
+          assert subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()==os.environ["SOURCE_COMMIT"]
+          proof={"source_commit":os.environ["SOURCE_COMMIT"],"github_run_id":os.environ["GITHUB_RUN_ID"],"setup_exe_sha256":sha(exe.read_bytes()),"native_sha256":sha(native.read_bytes()),"package_sha256":sha(package.read_bytes()),"delta_sha256":sha(delta),"payload_files_verified":len(expected),"python":sys.version,"pip_freeze":subprocess.check_output([sys.executable,"-m","pip","freeze"],text=True).splitlines(),"runner":os.environ.get("ImageOS","Windows"),"windows_build_pass":True,"frozen_preflights_pass":True,"ingame_test_of_this_binary":False,"original_game_files_used":False}
+          (out/"GOG_v1.1.1_CI_BUILD.json").write_text(json.dumps(proof,indent=2)+"\n",encoding="utf-8")
+          print("PASS:",len(expected),"embedded payload files and delta byte-verified")
+          print("Setup SHA-256:",proof["setup_exe_sha256"])
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gog-v1.1.1-verified-windows-build
+          path: |
+            GOG-v1.1.1/GOG_v1.1.1_build_output/Harvester_GOG_Deutsch_v1.1.1.zip
+            GOG-v1.1.1/GOG_v1.1.1_build_output/GOG_v1.1.1_CI_BUILD.json
+          if-no-files-found: error
+
+  scummvm-windows:
+    runs-on: windows-latest
+    env:
+      SOURCE_COMMIT: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          architecture: x64
+      - name: Verify the byte-exact Windows checkout and unfrozen selftest
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          @'
+          import hashlib, json, pathlib
+          root=pathlib.Path("ScummVM-v1.1.1")
+          lock=json.loads((root/"SOURCE_LOCK.json").read_text(encoding="utf-8"))
+          assert (root/".gitattributes").read_bytes()==b"* -text\n"
+          for n,v in lock["files"].items():
+              b=(root/n).read_bytes()
+              assert len(b)==v["bytes"] and hashlib.sha256(b).hexdigest()==v["sha256"],n
+          print("PASS: all locked source and XML bytes on Windows checkout")
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python ScummVM-v1.1.1/source/tools/developer/scummvm_converter_gui.py --selftest
+          if ($LASTEXITCODE -ne 0) { throw "Unfrozen selftest failed: $LASTEXITCODE" }
+      - name: Run existing regression tests, compile and self-test the converter
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & ./ScummVM-v1.1.1/build.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scummvm-v1.1.1-verified-windows-build
+          path: |
+            ScummVM-v1.1.1/output/Harvester_ScummVM_Deutsch_Konverter_v1.1.1.zip
+            ScummVM-v1.1.1/output/SCUMMVM_CI_BUILD.json
+          if-no-files-found: error
+
+  publish:
+    needs: [gog-windows, scummvm-windows]
+    if: github.repository == 'Koarria/Harvester-German-Translation' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_COMMIT: ${{ github.sha }}
+      TAG: v1.1.1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: gog-v1.1.1-verified-windows-build
+          path: release-output
+      - uses: actions/download-artifact@v4
+        with:
+          name: scummvm-v1.1.1-verified-windows-build
+          path: release-output
+      - name: Verify the exact sources, Windows receipts and all five ZIPs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_COMMIT"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$SOURCE_COMMIT"
+          git diff --exit-code 3287383e8179f38167974d35e156d123e862440e "$SOURCE_COMMIT" -- GOG-v1.1.0 ScummVM-v1.1.0
+          python GOG-v1.1.1/build/audit_G033.py GOG-v1.1.1
+          python - <<'PY'
+          import hashlib, json, os, pathlib, subprocess, zipfile
+          gog=pathlib.Path("GOG-v1.1.1")
+          sc=pathlib.Path("ScummVM-v1.1.1")
+          out=pathlib.Path("release-output")
+          h=lambda b:hashlib.sha256(b).hexdigest()
+          g=json.loads((out/"GOG_v1.1.1_CI_BUILD.json").read_text())
+          s=json.loads((out/"SCUMMVM_CI_BUILD.json").read_text())
+          for p in (g,s):
+              assert p["source_commit"]==os.environ["SOURCE_COMMIT"]==subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
+              assert str(p["github_run_id"])==os.environ["GITHUB_RUN_ID"]
+              assert not p["ingame_test_of_this_binary"]
+          assert g["windows_build_pass"] and g["frozen_preflights_pass"] and not g["original_game_files_used"]
+          assert s["regression_tests_pass"] and s["frozen_selftest_pass"] and not s["antivirus_clearance"]
+          assert g["delta_sha256"]==h((gog/"resources/delta/Harvester_G033_Delta_PRIVAT.zip").read_bytes())
+          for p,root,n,exe,readme,extra in (
+              (g,gog,"Harvester_GOG_Deutsch_v1.1.1.zip","Harvester_GOG_Deutsch_Setup.exe","LIES_MICH.txt",set()),
+              (s,sc,"Harvester_ScummVM_Deutsch_Konverter_v1.1.1.zip","Harvester_ScummVM_Deutsch_Konverter.exe","LIES_MICH_SCUMMVM.txt",{"SCUMMVM_EINSTELLUNGEN.txt"})):
+              f=out/n
+              assert p["package_sha256"]==h(f.read_bytes())
+              with zipfile.ZipFile(f) as z:
+                  assert set(z.namelist())=={exe,readme,"SHA256SUMS.txt"}|extra
+                  assert z.testzip() is None
+                  assert h(z.read(exe))==p["setup_exe_sha256"]==z.read("SHA256SUMS.txt").decode().split()[0]
+                  for name in {readme}|extra:
+                      assert z.read(name)==(root/"source/release"/name).read_bytes()
+          lock=json.loads((sc/"SOURCE_LOCK.json").read_text())
+          sn=sorted(str(p.relative_to(sc)) for p in sc.rglob("*") if p.is_file())
+          assert len(sn)==17 and set(sn)==set(lock["files"])|{"SOURCE_LOCK.json",".gitattributes"}
+          assert (sc/".gitattributes").read_bytes()==b"* -text\n"
+          for n,v in lock["files"].items():
+              b=(sc/n).read_bytes()
+              assert len(b)==v["bytes"] and h(b)==v["sha256"],n
+          for n in ("Regeln.xml","VideoManifest.xml"):
+              assert (gog/"source/payload"/n).read_bytes()==(sc/"source/payload"/n).read_bytes()
+              assert s["verified_payload_sha256"]["payload/"+n]==h((sc/"source/payload"/n).read_bytes())
+          gn=sorted(str(p.relative_to(gog)) for p in gog.rglob("*") if p.is_file())
+          assert len(gn)==383
+          resources=[n for n in gn if n.startswith(("source/payload/","resources/delta/")) or n in {"README.md","RELEASE_NOTES_v1.1.1.md","build/RESOURCE_LOCKS_G033.json"}]
+          assert len(resources)==333
+          for root,n,selected in (
+              (gog,"Harvester_GOG_Deutsch_Source_v1.1.1.zip",gn),
+              (gog,"Harvester_GOG_Deutsch_Resources_v1.1.1.zip",resources),
+              (sc,"Harvester_ScummVM_Deutsch_Source_v1.1.1.zip",sn)):
+              with zipfile.ZipFile(out/n,"x",zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+                  for rel in selected: z.write(root/rel,rel)
+              with zipfile.ZipFile(out/n) as z:
+                  assert set(z.namelist())==set(selected) and z.testzip() is None
+                  assert all(z.read(rel)==(root/rel).read_bytes() for rel in selected)
+          assets=sorted(out.glob("*.zip"))
+          assert len(assets)==5
+          checks={p.name:h(p.read_bytes()) for p in assets}
+          (out/"ASSET_SHA256.json").write_text(json.dumps(checks,indent=2)+"\n")
+          base="https://github.com/"+os.environ["GITHUB_REPOSITORY"]
+          sha=os.environ["SOURCE_COMMIT"]
+          tick=chr(96)
+          lines=["","## Buildnachweis und Quellcodeprüfung","",
+              f"- [Exakter GOG-Quellstand]({base}/tree/{sha}/GOG-v1.1.1)",
+              f"- [Exakter ScummVM-Quellstand]({base}/tree/{sha}/ScummVM-v1.1.1)",
+              f"- [Windows-Builds, Regressionstests und Paketprüfung]({base}/actions/runs/{os.environ['GITHUB_RUN_ID']})",
+              f"- GOG Setup SHA-256: {tick}{g['setup_exe_sha256']}{tick}",
+              f"- GOG nativer Patcher SHA-256: {tick}{g['native_sha256']}{tick}",
+              f"- GOG Delta SHA-256: {tick}{g['delta_sha256']}{tick}",
+              f"- ScummVM Konverter SHA-256: {tick}{s['setup_exe_sha256']}{tick}",
+              f"- Bytegeprüfte GOG-Payload-Dateien: {g['payload_files_verified']}",
+              "", "### SHA-256 der fünf Downloads",""]
+          lines += [f"- {tick}{n}{tick}: {tick}{d}{tick}" for n,d in checks.items()]
+          lines += ["","Beide Windows-Builds wurden automatisch geprüft. Die Ingame-Freigabe betrifft die G038b-Videokorrekturen in GOG. Ein separater Ingame-Test der neu gebauten EXEs oder des ScummVM-Konverters sowie eine Antivirus-Freigabe werden nicht behauptet."]
+          (out/"RELEASE_NOTES_FINAL.md").write_text((gog/"RELEASE_NOTES_v1.1.1.md").read_text()+"\n"+"\n".join(lines)+"\n",encoding="utf-8")
+          print("PASS: verified Windows receipts, 5 ZIPs and exact source bytes")
+          PY
+      - name: Publish new release only after readback checks, preserving old releases
+        shell: bash
+        run: |
+          set -euo pipefail
+          snapshot() {
+            for v in v1.0.0 v1.1.0; do
+              gh api "repos/$GITHUB_REPOSITORY/releases/tags/$v" | jq -c '{id,tag_name,name,body,draft,prerelease,assets:([.assets[]|{id,name,size,digest,state}]|sort_by(.name))}'
+              git ls-remote origin "refs/tags/$v" "refs/tags/$v^{}"
+            done
+          }
+          snapshot > "$RUNNER_TEMP/history-before.txt"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Refusing to overwrite an existing v1.1.1 release."
+            exit 1
+          fi
+          oldtag=$(git ls-remote origin "refs/tags/$TAG" | cut -f1)
+          if [ -z "$oldtag" ]; then
+            git push origin "$SOURCE_COMMIT:refs/tags/$TAG"
+          else
+            test "$oldtag" = "$SOURCE_COMMIT"
+          fi
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --draft --title "Harvester - Deutsche Fanübersetzung (GOG v1.1.1 + ScummVM v1.1.1)" --notes-file release-output/RELEASE_NOTES_FINAL.md release-output/*.zip
+          mkdir "$RUNNER_TEMP/release-readback"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*.zip' --dir "$RUNNER_TEMP/release-readback"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.tag_name == "v1.1.1")' > "$RUNNER_TEMP/new-release.json"
+          python - <<'PY'
+          import hashlib,json,os,pathlib
+          t=pathlib.Path(os.environ["RUNNER_TEMP"])
+          out=t/"release-readback"
+          checks=json.loads(pathlib.Path("release-output/ASSET_SHA256.json").read_text())
+          assert {p.name for p in out.iterdir()}==set(checks)
+          for n,d in checks.items(): assert hashlib.sha256((out/n).read_bytes()).hexdigest()==d,n
+          r=json.loads((t/"new-release.json").read_text())
+          assert r["draft"] and r["tag_name"]=="v1.1.1"
+          assert {a["name"]:a["digest"] for a in r["assets"]}=={n:"sha256:"+d for n,d in checks.items()}
+          print("PASS: all five uploaded release assets byte-verified")
+          PY
+          snapshot > "$RUNNER_TEMP/history-after.txt"
+          cmp "$RUNNER_TEMP/history-before.txt" "$RUNNER_TEMP/history-after.txt"
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url,isDraft,tagName,assets
+      - name: Document current downloads after successful publication
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$SOURCE_COMMIT"
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("README.md")
+          s=p.read_text()
+          assert "GOG / DOSBox v1.1.0 (Hauptversion)" in s
+          s=s.replace("v1.1.0","v1.1.1")
+          s=s.replace("Überarbeitete deutsche Spieltexte, Grafiken und Videountertitel; Originalspielfehler bei Mr. Pottsdam behoben","Korrigierte Untertitel in C044 und OVERNITE; alle bisherigen Verbesserungen enthalten")
+          s=s.replace("[Bisheriges kombiniertes Release](../../releases/tag/v1.0.0)","[Vorherige Version v1.1.0](../../releases/tag/v1.1.0) · [Historisches Release](../../releases/tag/v1.0.0)")
+          s=s.replace("Die v1.1.1-Spieler-EXE wird aus dem unter Windows getesteten G033b1-Quell- und Ressourcenstand mit GitHub Actions gebaut. Der konkrete Buildnachweis und die tatsächlichen Prüfsummen stehen beim Release. Beim Nachbau kann ein anderer EXE-SHA-256 entstehen; die Ingame-Freigabe bezieht sich auf den G033b1-Referenzkandidaten.","Die v1.1.1-Spieler-EXEs werden aus dem G033b1-Programmstand und den freigegebenen G038b-Übersetzungsressourcen mit GitHub Actions unter Windows gebaut. Der konkrete Buildnachweis und die tatsächlichen Prüfsummen stehen beim Release. Die Ingame-Freigabe bezieht sich auf die getesteten G038b-Videokorrekturen in GOG, nicht auf einen separaten Ingame-Test der neu gebauten EXEs.")
+          s=s.replace("Der G033b1-Referenzkonverter wurde erfolgreich im Spiel getestet.","Der G033b1-Referenzkonverter wurde für v1.1.0 erfolgreich im Spiel getestet. Die v1.1.1-Ressourcen wurden in GOG freigegeben, nicht separat in ScummVM.")
+          s=s.replace("Der veröffentlichte Installer v1.1.1 wurde mit einer englischen GOG-Installation unter Windows erfolgreich getestet. Bestätigt wurden für GOG v1.1.1","Der veröffentlichte Installer v1.1.0 wurde mit einer englischen GOG-Installation unter Windows erfolgreich getestet. Bestätigt wurden für GOG v1.1.0")
+          s=s.replace("Alle 132 Videovarianten entsprachen den freigegebenen Referenzprüfsummen.","Alle 132 Videovarianten entsprachen damals den freigegebenen Referenzprüfsummen. Für v1.1.1 wurden alle 66 Videos manuell angehört und C044 sowie OVERNITE mit dem G038b-Testpatch in GOG erfolgreich getestet. Die neu gebauten Windows-EXEs sind automatisch geprüft, nicht separat ingame-getestet.")
+          p.write_text(s,encoding="utf-8")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "Document current GOG and ScummVM v1.1.1 downloads"
+          git push origin HEAD:main
