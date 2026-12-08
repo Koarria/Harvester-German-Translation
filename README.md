@@ -6,43 +6,32 @@ Diese Fanübersetzung bietet deutsche Spieltexte und deutsche Untertitel für di
 
 ## Downloads
 
-**Ein gemeinsamer Release für beide Varianten:** Der ursprüngliche **GOG-/DOSBox-Installer v1.0.0** und der aktualisierte **ScummVM-Konverter v1.0.1** stehen auf [derselben Downloadseite](../../releases/tag/v1.0.0).
-
 | Variante | Download | Verwendung |
 | --- | --- | --- |
-| **GOG / DOSBox** | [`Harvester_GOG_Deutsch_v1.0.0.zip`](../../releases/download/v1.0.0/Harvester_GOG_Deutsch_v1.0.0.zip) | Installiert die deutsche GOG-Fassung mit drei Startmöglichkeiten |
-| **ScummVM** | [`Harvester_ScummVM_Deutsch_Konverter_v1.0.1.zip`](../../releases/download/v1.0.0/Harvester_ScummVM_Deutsch_Konverter_v1.0.1.zip) | Erstellt eine separate ScummVM-Datenkopie; **11 px ist vorausgewählt** |
+| **GOG / DOSBox v1.1.0 (Hauptversion)** | [Harvester_GOG_Deutsch_v1.1.0.zip](../../releases/download/v1.1.0/Harvester_GOG_Deutsch_v1.1.0.zip) | Überarbeitete deutsche Spieltexte, Grafiken und Videountertitel; Originalspielfehler bei Mr. Pottsdam behoben |
+| **ScummVM v1.0.1 (bisherige Version)** | [Harvester_ScummVM_Deutsch_Konverter_v1.0.1.zip](../../releases/download/v1.0.0/Harvester_ScummVM_Deutsch_Konverter_v1.0.1.zip) | Separater Konverter für die ältere GOG-Fassung v1.0.0 |
 
-Beide Programme sind eigenständige Windows-EXEs und benötigen bei Spielern **kein Python**. Der GOG-Installer bleibt unverändert. Die gemeinsamen Release-Assets enthalten außerdem die Übersetzungsressourcen und ein historisches GOG-Quellcodearchiv; **den vollständigen aktuellen Quellstand für beide Programme** gibt es separat als [Projektarchiv v1.0.1](https://github.com/Koarria/Harvester-German-Translation/archive/refs/tags/v1.0.1.zip).
+Beide Spieler-Installer sind eigenständige Windows-EXEs ohne Python-Voraussetzung.
+Für GOG v1.1.0 eine neue deutsche Kopie aus der unterstützten englischen GOG-Installation erstellen.
+Das öffentliche GOG-Setup wird unter Windows in GitHub Actions aus den freigegebenen Produktionsressourcen gebaut.
+
+[**Änderungen in GOG v1.1.0**](GOG-v1.1.0/RELEASE_NOTES_v1.1.0.md) · [**GOG-Release**](../../releases/tag/v1.1.0) · [Bisheriges kombiniertes Release](../../releases/tag/v1.0.0)
 
 ## Harvester Deutsch unter ScummVM
 
-**ScummVM v1.0.1:** Verschobene GOG-Installationen mit unveränderten Spieldateien werden akzeptiert; die Integritätsprüfung bleibt bestehen. **11 px** ist die neue Vorauswahl. Der GOG-Installer v1.0.0 ist unverändert. **Beide Downloads findest du unter demselben Release v1.0.0; die jeweiligen Versionsnummern stehen in den Dateinamen.**
+Die bisherige öffentliche ScummVM-Version v1.0.1 bleibt verfügbar. **Sie benötigt weiterhin den [GOG-Installer v1.0.0](../../releases/download/v1.0.0/Harvester_GOG_Deutsch_v1.0.0.zip)**, da ihre Ressourcenprüfungen an diese Version gebunden sind. Eine aktualisierte ScummVM-Version ist nicht Bestandteil des GOG-Updates.
 
-Für [ScummVM 2026.4.0](https://www.scummvm.org/downloads/) gibt es jetzt einen zusätzlichen **deutschen Konverter**. Die ScummVM-Fassung wurde vom Projektinhaber unter Windows mit **allen drei Modi (ohne Videountertitel, 10 px und 11 px)** erfolgreich getestet. Deutsche Spieltexte, Videountertitel in den entsprechenden Modi und das Laden vorhandener **ScummVM-Spielstände** funktionieren.
+Für [ScummVM](https://www.scummvm.org/downloads/): Zunächst die ältere deutsche GOG-Fassung v1.0.0 installieren. Im Konverter die englische Originalinstallation, die ältere deutsche Installation und einen neuen Ausgabe-Oberordner wählen. Den Untertitelmodus wählen (11 px vorausgewählt) und anschließend den erzeugten Ordner in ScummVM hinzufügen. Vorhandene ScummVM-Spielstände konnten in der bisherigen Version weiterverwendet werden. Eine automatische Übernahme von DOSBox-Spielständen ist nicht vorgesehen.
 
-1. Zunächst die deutsche GOG-Fassung über `Harvester_GOG_Deutsch_Setup.exe` installieren.
-2. Den zusätzlichen ScummVM-Konverter herunterladen und starten.
-3. Originale englische GOG-Installation, deutsche GOG-Installation und einen **neuen Ausgabe-Oberordner** auswählen.
-4. Den gewünschten Videomodus wählen (**11 px vorausgewählt**, alternativ 10 px oder ohne Videountertitel) und die ScummVM-Datenkopie erstellen.
-5. Im ScummVM-Launcher **Spiel hinzufügen** wählen und den neu erstellten Ordner `Harvester ScummVM Deutsch ...` auswählen.
-
-**Spielstände:** ScummVM-Spielstände blieben beim Nutzertest kompatibel. Eine automatische Übernahme von **DOSBox-Spielständen** ist dagegen nicht vorgesehen. Die Originaldateien werden nicht überschrieben. ScummVM kann wegen der englischen Original-EXE die Sprache als Englisch erkennen, obwohl die Spieltexte deutsch sind.
-
-**[Empfohlene ScummVM-Grafik-, Audio- und Untertitel-Einstellungen](docs/SCUMMVM_EINSTELLUNGEN.md)** sind zusätzlich im Downloadpaket enthalten: OpenGL, seitenverhältnistreues 4:3 und zunächst ausgeschaltete Grafikfilterung für scharfe Untertitel.
+[Empfohlene ScummVM-Einstellungen](docs/SCUMMVM_EINSTELLUNGEN.md)
 
 ## Quellcode und deutsche Übersetzungsdaten
 
-**Der aktuelle Projektstand für die technische Prüfung beider Installer ist [Git-Tag v1.0.1](https://github.com/Koarria/Harvester-German-Translation/tree/v1.0.1)** mit 47 Dateien unter `source/`, Übersetzungsressourcen und Windows-Bauskripten. [Komplettes Archiv herunterladen](https://github.com/Koarria/Harvester-German-Translation/archive/refs/tags/v1.0.1.zip).
+- **[GOG v1.1.0 – Quellcode, Delta, Ressourcen und lokaler Nachbau](GOG-v1.1.0/README.md)** – kompletter neuer GOG-Stand, einschließlich Python-, C#- und Go-Quellcode.
+- [GOG v1.1.0 – vollständiges Quellarchiv](../../releases/download/v1.1.0/Harvester_GOG_Deutsch_Source_v1.1.0.zip) und [Übersetzungsressourcen](../../releases/download/v1.1.0/Harvester_GOG_Deutsch_Resources_v1.1.0.zip).
+- [Historischer GOG-v1.0.0-/ScummVM-v1.0.1-Quellstand](https://github.com/Koarria/Harvester-German-Translation/tree/v1.0.1) bleibt getrennt erhalten.
 
-- [Programmquellcode](source/README.md) – Python-Installer, FST-Renderer, C#-Patcher, Hashprüfungen und Tests
-- [Übersetzungsressourcen](resources/README.md) – das geprüfte Delta-Bundle, 128 deutsche SRT-Dateien, zwei XML-Manifeste und der eigene C#-Patcher
-- [Installer aus Quellcode bauen](build/Harvester_aus_Quellcode_bauen.cmd) – Windows-Bauskript für den GOG-Installer
-- [Technische Quellcodeprüfung für Nexus Mods](docs/QUELLCODE_PRUEFUNG_NEXUS.md) – Zuordnung der veröffentlichten EXEs, Hashes, Windows-CI-Builds und bekannte Grenzen
-
-Auf der [gemeinsamen Release-Seite](../../releases/tag/v1.0.0) stehen **beide getesteten Spieler-Installer**, das GOG-v1.0.0-Source-ZIP und die Übersetzungsressourcen. Das zusätzliche `Harvester_GOG_Deutsch_Source_v1.0.0.zip` dokumentiert jedoch **einen älteren Stand** und enthält nicht die aktuellen ScummVM-v1.0.1-Korrekturen. Auch GitHubs automatisch zum Release `v1.0.0` angebotene `Source code`-Archive sind nicht der vollständige Quellcode; für externe Prüfungen bitte das oben verlinkte **v1.0.1-Projektarchiv** verwenden. Zum Spielen braucht man lediglich den passenden Installer und die eigene englische GOG-Version – weder Python noch separate Delta-Dateien.
-
-Die ursprünglich getestete **GOG-v1.0.0-EXE** wurde nicht verändert. Ein neuer Build aus Quellen benötigt Python 3.13 und kann technisch einen anderen EXE-SHA-256 erzeugen. Die deutschen Delta-Ressourcen enthalten Bearbeitungen des Originalspiels; ihre Veröffentlichung ist keine automatische urheberrechtliche Freigabe.
+Die v1.1.0-Spieler-EXE wird aus dem unter Windows getesteten G033b1-Quell- und Ressourcenstand mit GitHub Actions gebaut. Der konkrete Buildnachweis und die tatsächlichen Prüfsummen stehen beim Release. Beim Nachbau kann ein anderer EXE-SHA-256 entstehen; die Ingame-Freigabe bezieht sich auf den G033b1-Referenzkandidaten. Die Fanübersetzung enthält abgeleitete Spielressourcen, keine vollständigen Originalspielmedien. Die Veröffentlichung stellt keine urheberrechtliche Genehmigung dar.
 
 ## Voraussetzungen
 
@@ -83,7 +72,7 @@ Für Vollbild, Grafikmodus, Seitenverhältnis, Skalierung oder Mausgeschwindigke
 
 ## Getesteter Umfang
 
-Der Installer wurde mit einer englischen GOG-Installation unter Windows getestet. Bestätigt wurden die erfolgreiche Erstellung der deutschen Spielkopie, deutsche Spieltexte, das Laden bestehender Spielstände und die Anzeige deutscher Videountertitel.
+Der Installer wurde mit einer englischen GOG-Installation unter Windows getestet. Bestätigt wurden für GOG v1.1.0 die erfolgreiche Neuinstallation, Hauptmenü und Intro, freie Dialogtexteingabe, Speichern/Laden, CD-Wechsel sowie die korrigierte lange Sparky-Dialogfassung. Alle 132 Videovarianten entsprachen den freigegebenen Referenzprüfsummen.
 
 Die automatische Installationsprüfung umfasst 66 Videoquellen, 132 Untertitelvarianten (10/11 px), sechs Video-CD-Abbilder und drei Startmöglichkeiten. Nicht jede einzelne Videosequenz wurde im letzten Test erneut durchgespielt.
 
