@@ -1,5 +1,7 @@
 # Quellcode der deutschen Harvester-Fanübersetzung
 
+> **Historischer Stand (v1.0.0 / v1.0.1):** Die nachfolgenden Angaben dokumentieren ausschließlich die damalige Veröffentlichung. Für aktuelle Downloads und die Quellcodeprüfung von v1.1.1 bitte die [aktuelle Projekt-README](https://github.com/Koarria/Harvester-German-Translation#downloads) und die [Nexus-Prüfanleitung](https://github.com/Koarria/Harvester-German-Translation/blob/main/docs/QUELLCODE_PRUEFUNG_NEXUS.md) verwenden. Die historischen Angaben bleiben nachfolgend unverändert.
+
 Dieses Verzeichnis enthält den **öffentlich einsehbaren Programmquellcode und die Tests** für den GOG-/DOSBox-Installer **v1.0.0** und den ScummVM-Konverter **v1.0.1**. Der GOG-Installer-Code stammt aus dem zum erfolgreichen Windows-Build gehörenden privaten Commit `cd0b3c62f1b374055a47ac819e2ace4e5ff46e46`; die ScummVM-Quellen enthalten zusätzlich den geprüften Fix für verschobene GOG-Ordner und die **11-px-Vorauswahl**. Die bereits veröffentlichten Spieler-EXEs bleiben unverändert.
 
 ## Inhalt

@@ -1,5 +1,7 @@
 # Harvester – Deutsche Fanübersetzung (GOG und ScummVM)
 
+> **Historischer Stand (v1.0.0 / v1.0.1):** Die nachfolgenden Angaben dokumentieren ausschließlich die damalige Veröffentlichung. Für aktuelle Downloads und die Quellcodeprüfung von v1.1.1 bitte die [aktuelle Projekt-README](https://github.com/Koarria/Harvester-German-Translation#downloads) und die [Nexus-Prüfanleitung](https://github.com/Koarria/Harvester-German-Translation/blob/main/docs/QUELLCODE_PRUEFUNG_NEXUS.md) verwenden. Die historischen Angaben bleiben nachfolgend unverändert.
+
 **Ein gemeinsamer Downloadbereich für beide Spielvarianten.** Die deutsche Fanübersetzung übersetzt Spieltexte und bietet deutsche Untertitel für 66 Videosequenzen. Die englische Originalvertonung bleibt erhalten.
 
 ## Welchen Download brauche ich?

@@ -29,6 +29,8 @@ Der G033b1-Referenzkonverter wurde für v1.1.0 erfolgreich im Spiel getestet. Di
 
 ## Quellcode und deutsche Übersetzungsdaten
 
+**[Technische Quellcodeprüfung für Nexus Mods (v1.1.1)](docs/QUELLCODE_PRUEFUNG_NEXUS.md)** – beide Windows-EXEs, exakter Buildcommit, Nachbau, Tests und Prüfsummen. Die nicht versionierten Ordner `source/`, `resources/` und ältere Dokumente in `release/` dokumentieren historische Releases; für v1.1.1 gelten die unten verlinkten versionierten Quellordner.
+
 - **[GOG v1.1.1 – Quellcode, Delta, Ressourcen und lokaler Nachbau](GOG-v1.1.1/README.md)** – kompletter neuer GOG-Stand, einschließlich Python-, C#- und Go-Quellcode.
 - [GOG v1.1.1 – vollständiges Quellarchiv](../../releases/download/v1.1.1/Harvester_GOG_Deutsch_Source_v1.1.1.zip) und [Übersetzungsressourcen](../../releases/download/v1.1.1/Harvester_GOG_Deutsch_Resources_v1.1.1.zip).
 - [ScummVM v1.1.1 – vollständiger Quellcode, Nachbau und Tests](ScummVM-v1.1.1/README.md) und [Source-ZIP](../../releases/download/v1.1.1/Harvester_ScummVM_Deutsch_Source_v1.1.1.zip).
