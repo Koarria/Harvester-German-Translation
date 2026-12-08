@@ -1,0 +1,278 @@
+name: ScummVM v1.1.0 - Windows build and release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-scummvm-v110.yml'
+permissions:
+  contents: read
+concurrency:
+  group: harvester-gog-v110
+  cancel-in-progress: false
+
+env:
+  IMPORT_COMMIT: e6ead96639d45019d330c0e8d54b4b5db43c42a1
+  IMPORT_SHA: 6be172a269d6f28f7dc4934bec47377051802e28e18a5889989f41d141183aa1
+  GOG_COMMIT: c936978229e7d62551f3adc14ad2a3342769b8fe
+
+jobs:
+  import:
+    if: github.repository == 'Koarria/Harvester-German-Translation' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      source_commit: ${{ steps.import.outputs.source_commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Verify and import the approved source archive
+        id: import
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin refs/heads/scummvm-v1.1.0-source-import
+          test "$(git rev-parse FETCH_HEAD)" = "$IMPORT_COMMIT"
+          git show "$IMPORT_COMMIT:scummvm-v110-import/source.zip" > "$RUNNER_TEMP/scummvm-source.zip"
+          printf '%s  %s\n' "$IMPORT_SHA" "$RUNNER_TEMP/scummvm-source.zip" | sha256sum --check
+          git merge-base --is-ancestor "$GOG_COMMIT" HEAD
+          python - <<'PY'
+          import hashlib, json, os, pathlib, stat, zipfile
+          t=pathlib.Path(os.environ["RUNNER_TEMP"])
+          out=t/"approved"
+          h=lambda b:hashlib.sha256(b).hexdigest()
+          with zipfile.ZipFile(t/"scummvm-source.zip") as z:
+              infos=z.infolist()
+              names=[x.filename for x in infos]
+              assert len(names)==len(set(names))==16
+              assert all(not x.is_dir() and not stat.S_ISLNK(x.external_attr>>16) and not x.filename.startswith("/") and "\\" not in x.filename and ".." not in pathlib.PurePosixPath(x.filename).parts for x in infos)
+              lock=json.loads(z.read("SOURCE_LOCK.json"))
+              assert lock["version"]=="1.1.0"
+              assert set(names)==set(lock["files"])|{"SOURCE_LOCK.json"}
+              for n,v in lock["files"].items():
+                  b=z.read(n)
+                  assert len(b)==v["bytes"] and h(b)==v["sha256"],n
+              z.extractall(out)
+          for n,d in {"Regeln.xml":"9b4262f270ab65e1e3dd346f6809ad52b95b135c1aca89bd9008b72f87d5cb1c","VideoManifest.xml":"b903201065b79bd57e6df5327f7a4d203b6955d59942c7029dc54dc24312804f"}.items():
+              b=(out/"source/payload"/n).read_bytes()
+              assert h(b)==d and b==(pathlib.Path("GOG-v1.1.0/source/payload")/n).read_bytes()
+          print("PASS: locked sources and exact GOG v1.1.0 XML resources")
+          PY
+          if [ -e ScummVM-v1.1.0 ]; then
+            diff -qr "$RUNNER_TEMP/approved" ScummVM-v1.1.0
+          else
+            cp -a "$RUNNER_TEMP/approved" ScummVM-v1.1.0
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git -c core.autocrlf=false add -f -- ScummVM-v1.1.0
+            python - <<'PY'
+          import pathlib, subprocess
+          root=pathlib.Path("ScummVM-v1.1.0")
+          expected={str(p):p for p in root.rglob("*") if p.is_file()}
+          actual=subprocess.check_output(["git","diff","--cached","--name-only"],text=True).splitlines()
+          assert len(expected)==16 and set(actual)==set(expected)
+          for n,p in expected.items():
+              assert subprocess.check_output(["git","show",":"+n])==p.read_bytes(),n
+          PY
+            git commit -m "ScummVM v1.1.0: tested converter logic and complete public source"
+            git push origin HEAD:refs/heads/main
+          fi
+          echo "source_commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  windows-build:
+    needs: import
+    runs-on: windows-latest
+    env:
+      SOURCE_COMMIT: ${{ needs.import.outputs.source_commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.import.outputs.source_commit }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          architecture: x64
+      - name: Run existing regression tests, compile and self-test the converter
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & ./ScummVM-v1.1.0/build.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scummvm-v1.1.0-verified-windows-build
+          path: |
+            ScummVM-v1.1.0/output/Harvester_ScummVM_Deutsch_Konverter_v1.1.0.zip
+            ScummVM-v1.1.0/output/SCUMMVM_CI_BUILD.json
+          if-no-files-found: error
+
+  publish:
+    needs: [import, windows-build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_COMMIT: ${{ needs.import.outputs.source_commit }}
+      NEW: Harvester_ScummVM_Deutsch_Konverter_v1.1.0.zip
+      SOURCE: Harvester_ScummVM_Deutsch_Source_v1.1.0.zip
+      OLD: Harvester_ScummVM_Deutsch_Konverter_v1.0.1.zip
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.import.outputs.source_commit }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: scummvm-v1.1.0-verified-windows-build
+          path: release-output
+      - name: Validate build provenance and package the exact public source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_COMMIT"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$SOURCE_COMMIT"
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/v1.1.0" > "$RUNNER_TEMP/release.json"
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/v1.0.0" > "$RUNNER_TEMP/history.json"
+          python - <<'PY'
+          import hashlib, json, os, pathlib, subprocess, zipfile
+          root=pathlib.Path("ScummVM-v1.1.0")
+          out=pathlib.Path("release-output")
+          t=pathlib.Path(os.environ["RUNNER_TEMP"])
+          h=lambda b:hashlib.sha256(b).hexdigest()
+          proof=json.loads((out/"SCUMMVM_CI_BUILD.json").read_text())
+          assert proof["source_commit"]==os.environ["SOURCE_COMMIT"] and proof["github_run_id"]==os.environ["GITHUB_RUN_ID"]
+          assert proof["regression_tests_pass"] and proof["frozen_selftest_pass"]
+          assert not proof["ingame_test_of_this_binary"] and not proof["antivirus_clearance"]
+          package=out/os.environ["NEW"]
+          assert h(package.read_bytes())==proof["package_sha256"]
+          with zipfile.ZipFile(package) as z:
+              assert set(z.namelist())=={"Harvester_ScummVM_Deutsch_Konverter.exe","LIES_MICH_SCUMMVM.txt","SCUMMVM_EINSTELLUNGEN.txt","SHA256SUMS.txt"}
+              assert z.testzip() is None
+              assert h(z.read("Harvester_ScummVM_Deutsch_Konverter.exe"))==proof["setup_exe_sha256"]==z.read("SHA256SUMS.txt").decode().split()[0]
+          lock=json.loads((root/"SOURCE_LOCK.json").read_text())
+          names=sorted(str(p.relative_to(root)) for p in root.rglob("*") if p.is_file())
+          assert len(names)==16 and set(names)==set(lock["files"])|{"SOURCE_LOCK.json"}
+          for n,v in lock["files"].items():
+              b=(root/n).read_bytes()
+              assert len(b)==v["bytes"] and h(b)==v["sha256"]
+          with zipfile.ZipFile(out/os.environ["SOURCE"],"w",zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+              for n in names:z.write(root/n,n)
+          with zipfile.ZipFile(out/os.environ["SOURCE"]) as z:
+              assert z.testzip() is None and set(z.namelist())==set(names)
+              assert all(z.read(n)==(root/n).read_bytes() for n in names)
+          release=json.loads((t/"release.json").read_text())
+          history=json.loads((t/"history.json").read_text())
+          assert release["id"]==473047148 and history["id"]==451998614 and not release["draft"] and not history["draft"]
+          expected={"Harvester_GOG_Deutsch_v1.1.0.zip":"9ed3d4eecd9a0cc3bdafa8b810dbdf05b22b520dd55c819790b782fb2806d5f9","Harvester_GOG_Deutsch_Source_v1.1.0.zip":"787741d4c5dfe120e9274efe90b1c7ca9e3bbcfda02fd0f8205d9c0f323eeec4","Harvester_GOG_Deutsch_Resources_v1.1.0.zip":"568f28197b9af6f02c75104ff4ca764d1693046ab97522c53d403bf19d42e92d"}
+          assets={a["name"]:a for a in release["assets"]}
+          assert all(assets[n]["digest"]=="sha256:"+d for n,d in expected.items())
+          old=os.environ["OLD"]
+          assert next(a for a in history["assets"] if a["name"]==old)["digest"]=="sha256:d94f8c87cd7b13ffcee66ff0c95decf118dde87d1a0ad60611b8b84f3c5901c2"
+          assert set(assets).issubset(set(expected)|{old,os.environ["NEW"],os.environ["SOURCE"]})
+          print("PASS: GOG release preserved, source and ScummVM build verified")
+          PY
+      - name: Publish new converter and source; retain the historical release
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in "$NEW" "$SOURCE"; do
+            aid=$(gh api "repos/$GITHUB_REPOSITORY/releases/473047148" --jq ".assets[] | select(.name==\"$name\") | .id")
+            if [ -z "$aid" ]; then
+              gh release upload v1.1.0 "release-output/$name" --repo "$GITHUB_REPOSITORY"
+            fi
+            gh release download v1.1.0 --repo "$GITHUB_REPOSITORY" --pattern "$name" --dir "$RUNNER_TEMP/download"
+            cmp "release-output/$name" "$RUNNER_TEMP/download/$name"
+          done
+          python - <<'PY'
+          import os,pathlib,json,hashlib
+          t=pathlib.Path(os.environ["RUNNER_TEMP"])
+          out=pathlib.Path("release-output")
+          p=json.loads((out/"SCUMMVM_CI_BUILD.json").read_text())
+          r=json.loads((t/"release.json").read_text())
+          body=r["body"]
+          body=body.replace("# Harvester – Deutsche Fanübersetzung (GOG v1.1.0 und ScummVM v1.0.1)","# Harvester – Deutsche Fanübersetzung (GOG und ScummVM v1.1.0)",1)
+          lines=body.splitlines()
+          updated=[]
+          for line in lines:
+              if line.startswith("- Der bisherige öffentliche ScummVM-Konverter v1.0.1"):
+                  line="- **ScummVM-Konverter v1.1.0:** Jetzt passend zur deutschen GOG-Fassung v1.1.0. Die englische Originalinstallation und die neue deutsche GOG-Kopie auswählen. Pottsdam, Grafiken und Videountertitel wurden im G033b1-Referenzkonverter erfolgreich getestet. Die zwei fest in der ScummVM-Engine eingebauten Vater-Antworten bleiben englisch."
+              if line.startswith("- `"+os.environ["OLD"]+"`"):
+                  continue
+              if line=="### SHA-256 der vier Downloads":
+                  line="### SHA-256 der GOG-Downloads"
+              if "Der öffentliche CI-Build ist technisch geprüft." in line:
+                  line="Der öffentliche GOG-CI-Build ist technisch geprüft. Der Projektinhaber bestätigte auch die Neuinstallation und den erfolgreichen Spielbetrieb mit der veröffentlichten GOG-v1.1.0-EXE."
+              updated.append(line)
+          body="\n".join(updated)
+          marker="## ScummVM v1.1.0 – Buildnachweis"
+          if marker in body: body=body.split(marker)[0].rstrip()
+          h=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
+          body+="\n\n"+marker+"\n\n"
+          body+=f"- [Vollständiger ScummVM-Quellcode (exakter Buildcommit)](https://github.com/{os.environ['GITHUB_REPOSITORY']}/tree/{p['source_commit']}/ScummVM-v1.1.0)\n"
+          body+=f"- [Windows-Build, 24 Regressionstests und EXE-Selbsttest](https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{p['github_run_id']})\n"
+          body+=f"- EXE SHA-256: `{p['setup_exe_sha256']}`\n"
+          for name in (os.environ["NEW"],os.environ["SOURCE"]):body+=f"- `{name}`: `{h(out/name)}`\n"
+          body+="\nDer öffentlich neu gebaute Konverter wurde automatisch geprüft; der Ingame-Test bezieht sich auf den G033b1-Referenzkonverter. Eine ESET-Freigabe wird nicht behauptet. Bei einer Erkennung die Sicherheitssoftware nicht deaktivieren, sondern die genaue Erkennungsbezeichnung und Prüfsumme für eine Untersuchung melden. Der ältere Konverter v1.0.1 bleibt im historischen Release v1.0.0 erhalten.\n"
+          (t/"notes.md").write_text(body,encoding="utf-8")
+          PY
+          gh release edit v1.1.0 --repo "$GITHUB_REPOSITORY" --title "Harvester - Deutsche Fanübersetzung (GOG v1.1.0 + ScummVM v1.1.0)" --notes-file "$RUNNER_TEMP/notes.md"
+          old_id=$(gh api "repos/$GITHUB_REPOSITORY/releases/473047148" --jq ".assets[] | select(.name==\"$OLD\") | .id")
+          if [ -n "$old_id" ]; then
+            test "$(gh api "repos/$GITHUB_REPOSITORY/releases/assets/$old_id" --jq '.digest')" = 'sha256:d94f8c87cd7b13ffcee66ff0c95decf118dde87d1a0ad60611b8b84f3c5901c2'
+            gh api --method DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$old_id"
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/releases/473047148" > "$RUNNER_TEMP/after.json"
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/v1.0.0" > "$RUNNER_TEMP/history-after.json"
+          python - <<'PY'
+          import hashlib, json, os, pathlib
+          t=pathlib.Path(os.environ["RUNNER_TEMP"])
+          load=lambda n:json.loads((t/n).read_text())
+          snap=lambda r:{a["name"]:(a["id"],a["size"],a["digest"]) for a in r["assets"]}
+          old=load("release.json"); after=load("after.json")
+          assert snap(load("history.json"))==snap(load("history-after.json"))
+          expected={n:v for n,v in snap(old).items() if n.startswith("Harvester_GOG_")}
+          assert len(expected)==3
+          result=snap(after)
+          for n,v in expected.items():assert result[n]==v
+          for n in (os.environ["NEW"],os.environ["SOURCE"]):
+              assert result[n][2]=="sha256:"+hashlib.sha256((pathlib.Path("release-output")/n).read_bytes()).hexdigest()
+          assert set(result)==set(expected)|{os.environ["NEW"],os.environ["SOURCE"]}
+          assert not after["draft"]
+          print("PASS: all five assets; GOG and historic release unchanged")
+          PY
+      - name: Update the main README without changing the historical GOG build commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("README.md"); s=p.read_text()
+          s=s.replace("| **ScummVM v1.0.1 (unverändert)** | [Harvester_ScummVM_Deutsch_Konverter_v1.0.1.zip](../../releases/download/v1.1.0/Harvester_ScummVM_Deutsch_Konverter_v1.0.1.zip) | Separater Konverter für die ältere GOG-Fassung v1.0.0 |","| **ScummVM v1.1.0** | [Harvester_ScummVM_Deutsch_Konverter_v1.1.0.zip](../../releases/download/v1.1.0/Harvester_ScummVM_Deutsch_Konverter_v1.1.0.zip) | Konverter für die neue GOG-Fassung v1.1.0 |")
+          start=s.index("Die bisherige öffentliche ScummVM-Version v1.0.1 ist auch")
+          end=s.index("[Empfohlene ScummVM-Einstellungen]",start)
+          s=s[:start]+"""Der ScummVM-Konverter v1.1.0 verwendet die **aktuelle deutsche GOG-Fassung v1.1.0**. Die beiden fest in der ScummVM-Engine hinterlegten Antwortoptionen von Steves Vater bleiben englisch; DOSBox-EXE-Korrekturen werden nicht von ScummVM ausgeführt.
+
+Für [ScummVM](https://www.scummvm.org/downloads/): Zunächst die deutsche GOG-Fassung v1.1.0 installieren. Im Konverter die englische Originalinstallation, die neue deutsche Installation und einen neuen Ausgabe-Oberordner wählen. Den Untertitelmodus wählen (11 px vorausgewählt) und anschließend den erzeugten Ordner in ScummVM hinzufügen. DOSBox-Spielstände werden nicht automatisch übernommen.
+
+Der G033b1-Referenzkonverter wurde erfolgreich im Spiel getestet. Der neu veröffentlichte CI-Build wurde automatisch geprüft; eine ESET-Freigabe wird nicht behauptet. Sicherheitssoftware bei einer Erkennung nicht deaktivieren. Der alte Konverter bleibt zusammen mit GOG v1.0.0 im historischen Release.
+
+"""+s[end:]
+          anchor="- [Historischer GOG-v1.0.0-/ScummVM-v1.0.1-Quellstand]"
+          i=s.index(anchor)
+          s=s[:i]+"- [ScummVM v1.1.0 – vollständiger Quellcode, Nachbau und Tests](ScummVM-v1.1.0/README.md) und [Source-ZIP](../../releases/download/v1.1.0/Harvester_ScummVM_Deutsch_Source_v1.1.0.zip).\n"+s[i:]
+          assert "Harvester_ScummVM_Deutsch_Konverter_v1.1.0.zip" in s and "Separater Konverter für die ältere" not in s
+          s=s.replace("Der Installer wurde mit einer englischen GOG-Installation unter Windows getestet.","Der veröffentlichte Installer v1.1.0 wurde mit einer englischen GOG-Installation unter Windows erfolgreich getestet.")
+          p.write_text(s,encoding="utf-8")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Document current GOG and ScummVM v1.1.0 downloads"
+            git push origin HEAD:refs/heads/main
+          fi
