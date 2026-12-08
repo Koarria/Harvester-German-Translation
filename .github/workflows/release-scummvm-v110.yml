@@ -62,9 +62,11 @@ jobs:
           print("PASS: locked sources and exact GOG v1.1.0 XML resources")
           PY
           if [ -e ScummVM-v1.1.0 ]; then
-            diff -qr "$RUNNER_TEMP/approved" ScummVM-v1.1.0
+            diff -qr --exclude=.gitattributes "$RUNNER_TEMP/approved" ScummVM-v1.1.0
+            printf '* -text\n' | cmp - ScummVM-v1.1.0/.gitattributes
           else
             cp -a "$RUNNER_TEMP/approved" ScummVM-v1.1.0
+            printf '* -text\n' > ScummVM-v1.1.0/.gitattributes
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git -c core.autocrlf=false add -f -- ScummVM-v1.1.0
@@ -73,7 +75,7 @@ jobs:
           root=pathlib.Path("ScummVM-v1.1.0")
           expected={str(p):p for p in root.rglob("*") if p.is_file()}
           actual=subprocess.check_output(["git","diff","--cached","--name-only"],text=True).splitlines()
-          assert len(expected)==16 and set(actual)==set(expected)
+          assert len(expected)==17 and set(actual)==set(expected)
           for n,p in expected.items():
               assert subprocess.check_output(["git","show",":"+n])==p.read_bytes(),n
           PY
@@ -96,6 +98,23 @@ jobs:
         with:
           python-version: '3.13'
           architecture: x64
+      - name: Verify the byte-exact Windows checkout and unfrozen selftest
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          @'
+          import hashlib, json, pathlib
+          root=pathlib.Path("ScummVM-v1.1.0")
+          lock=json.loads((root/"SOURCE_LOCK.json").read_text(encoding="utf-8"))
+          assert (root/".gitattributes").read_bytes()==b"* -text\n"
+          for n,v in lock["files"].items():
+              b=(root/n).read_bytes()
+              assert len(b)==v["bytes"] and hashlib.sha256(b).hexdigest()==v["sha256"],n
+          print("PASS: all locked source and XML bytes on Windows checkout")
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python ScummVM-v1.1.0/source/tools/developer/scummvm_converter_gui.py --selftest
+          if ($LASTEXITCODE -ne 0) { throw "Unfrozen selftest failed: $LASTEXITCODE" }
       - name: Run existing regression tests, compile and self-test the converter
         shell: pwsh
         run: |
@@ -156,7 +175,8 @@ jobs:
               assert h(z.read("Harvester_ScummVM_Deutsch_Konverter.exe"))==proof["setup_exe_sha256"]==z.read("SHA256SUMS.txt").decode().split()[0]
           lock=json.loads((root/"SOURCE_LOCK.json").read_text())
           names=sorted(str(p.relative_to(root)) for p in root.rglob("*") if p.is_file())
-          assert len(names)==16 and set(names)==set(lock["files"])|{"SOURCE_LOCK.json"}
+          assert len(names)==17 and set(names)==set(lock["files"])|{"SOURCE_LOCK.json",".gitattributes"}
+          assert (root/".gitattributes").read_bytes()==b"* -text\n"
           for n,v in lock["files"].items():
               b=(root/n).read_bytes()
               assert len(b)==v["bytes"] and h(b)==v["sha256"]
