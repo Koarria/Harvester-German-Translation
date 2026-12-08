@@ -255,13 +255,7 @@ jobs:
           s=s.replace("| **ScummVM v1.0.1 (unverändert)** | [Harvester_ScummVM_Deutsch_Konverter_v1.0.1.zip](../../releases/download/v1.1.0/Harvester_ScummVM_Deutsch_Konverter_v1.0.1.zip) | Separater Konverter für die ältere GOG-Fassung v1.0.0 |","| **ScummVM v1.1.0** | [Harvester_ScummVM_Deutsch_Konverter_v1.1.0.zip](../../releases/download/v1.1.0/Harvester_ScummVM_Deutsch_Konverter_v1.1.0.zip) | Konverter für die neue GOG-Fassung v1.1.0 |")
           start=s.index("Die bisherige öffentliche ScummVM-Version v1.0.1 ist auch")
           end=s.index("[Empfohlene ScummVM-Einstellungen]",start)
-          s=s[:start]+"""Der ScummVM-Konverter v1.1.0 verwendet die **aktuelle deutsche GOG-Fassung v1.1.0**. Die beiden fest in der ScummVM-Engine hinterlegten Antwortoptionen von Steves Vater bleiben englisch; DOSBox-EXE-Korrekturen werden nicht von ScummVM ausgeführt.
-
-Für [ScummVM](https://www.scummvm.org/downloads/): Zunächst die deutsche GOG-Fassung v1.1.0 installieren. Im Konverter die englische Originalinstallation, die neue deutsche Installation und einen neuen Ausgabe-Oberordner wählen. Den Untertitelmodus wählen (11 px vorausgewählt) und anschließend den erzeugten Ordner in ScummVM hinzufügen. DOSBox-Spielstände werden nicht automatisch übernommen.
-
-Der G033b1-Referenzkonverter wurde erfolgreich im Spiel getestet. Der neu veröffentlichte CI-Build wurde automatisch geprüft; eine ESET-Freigabe wird nicht behauptet. Sicherheitssoftware bei einer Erkennung nicht deaktivieren. Der alte Konverter bleibt zusammen mit GOG v1.0.0 im historischen Release.
-
-"""+s[end:]
+          s=s[:start]+"Der ScummVM-Konverter v1.1.0 verwendet die **aktuelle deutsche GOG-Fassung v1.1.0**. Die beiden fest in der ScummVM-Engine hinterlegten Antwortoptionen von Steves Vater bleiben englisch; DOSBox-EXE-Korrekturen werden nicht von ScummVM ausgeführt.\n\nFür [ScummVM](https://www.scummvm.org/downloads/): Zunächst die deutsche GOG-Fassung v1.1.0 installieren. Im Konverter die englische Originalinstallation, die neue deutsche Installation und einen neuen Ausgabe-Oberordner wählen. Den Untertitelmodus wählen (11 px vorausgewählt) und anschließend den erzeugten Ordner in ScummVM hinzufügen. DOSBox-Spielstände werden nicht automatisch übernommen.\n\nDer G033b1-Referenzkonverter wurde erfolgreich im Spiel getestet. Der neu veröffentlichte CI-Build wurde automatisch geprüft; eine ESET-Freigabe wird nicht behauptet. Sicherheitssoftware bei einer Erkennung nicht deaktivieren. Der alte Konverter bleibt zusammen mit GOG v1.0.0 im historischen Release.\n\n"+s[end:]
           anchor="- [Historischer GOG-v1.0.0-/ScummVM-v1.0.1-Quellstand]"
           i=s.index(anchor)
           s=s[:i]+"- [ScummVM v1.1.0 – vollständiger Quellcode, Nachbau und Tests](ScummVM-v1.1.0/README.md) und [Source-ZIP](../../releases/download/v1.1.0/Harvester_ScummVM_Deutsch_Source_v1.1.0.zip).\n"+s[i:]
