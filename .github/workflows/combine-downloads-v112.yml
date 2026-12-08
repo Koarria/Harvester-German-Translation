@@ -1,0 +1,156 @@
+name: Restore combined GOG and ScummVM download area
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/combine-downloads-v112.yml'
+permissions:
+  contents: write
+concurrency:
+  group: harvester-combined-v112
+  cancel-in-progress: false
+jobs:
+  combine:
+    if: github.repository == 'Koarria/Harvester-German-Translation' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_COMMIT: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify and copy the original GOG packages without rebuilding
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/gog" "$RUNNER_TEMP/readback"
+          for tag in v1.0.0 v1.1.0 v1.1.1 v1.1.2; do
+            gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" > "$RUNNER_TEMP/$tag.before.json"
+            git ls-remote origin "refs/tags/$tag" "refs/tags/$tag^{}" > "$RUNNER_TEMP/$tag.refs"
+          done
+          gh release download v1.1.1 --repo "$GITHUB_REPOSITORY" --pattern 'Harvester_GOG_Deutsch_*v1.1.1.zip' --dir "$RUNNER_TEMP/gog"
+          python - <<'PY'
+          import hashlib,json,os,pathlib
+          t=pathlib.Path(os.environ["RUNNER_TEMP"])
+          old=json.loads((t/"v1.1.1.before.json").read_text())
+          cur=json.loads((t/"v1.1.2.before.json").read_text())
+          assert old["id"]==473592077 and cur["id"]==473643014 and not old["draft"] and not cur["draft"]
+          expected={
+              "Harvester_GOG_Deutsch_v1.1.1.zip":"63185efb94cd33a062ad5308ef994bf1c0fdfb97c6e5847a9b70dd465e2f7fef",
+              "Harvester_GOG_Deutsch_Source_v1.1.1.zip":"00ac864fa265f899d4a8bbf7eba051cc8f27a1c0ce6b61b03ae1ed927e4f1f72",
+              "Harvester_GOG_Deutsch_Resources_v1.1.1.zip":"3d46b31d04bdbbb98c628d9dddc9b75abecaf08609a3f437922416d33f58d11e"}
+          sc={
+              "Harvester_ScummVM_Deutsch_Konverter_v1.1.2.zip":"a1c92287f92274533bfee55a3f7e679ddbd74428a79fea79d98e628f9ef4fa3d",
+              "Harvester_ScummVM_Deutsch_Source_v1.1.2.zip":"221857768123f2fcfaa4c5b89be87de46d4b136798b29067df70ce991ccdc17c"}
+          oa={a["name"]:a["digest"] for a in old["assets"]}
+          ca={a["name"]:a["digest"] for a in cur["assets"]}
+          assert all(oa[n]=="sha256:"+h for n,h in expected.items())
+          assert set(sc)<=set(ca)<=set(sc)|set(expected)
+          assert all(d=="sha256:"+(sc|expected)[n] for n,d in ca.items())
+          assert {p.name for p in (t/"gog").iterdir()}==set(expected)
+          for n,h in expected.items():
+              assert hashlib.sha256((t/"gog"/n).read_bytes()).hexdigest()==h,n
+          (t/"expected.json").write_text(json.dumps(expected|sc))
+          (t/"missing.txt").write_text("".join(n+"\n" for n in expected if n not in ca))
+          print("PASS: verified all three original GOG packages; existing ScummVM packages protected")
+          PY
+          while IFS= read -r name; do
+            [ -z "$name" ] || gh release upload v1.1.2 "$RUNNER_TEMP/gog/$name" --repo "$GITHUB_REPOSITORY"
+          done < "$RUNNER_TEMP/missing.txt"
+          gh release download v1.1.2 --repo "$GITHUB_REPOSITORY" --pattern 'Harvester_*.zip' --dir "$RUNNER_TEMP/readback"
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/v1.1.2" > "$RUNNER_TEMP/combined.json"
+          python - <<'PY'
+          import hashlib,json,os,pathlib
+          t=pathlib.Path(os.environ["RUNNER_TEMP"])
+          expected=json.loads((t/"expected.json").read_text())
+          current=json.loads((t/"combined.json").read_text())
+          before=json.loads((t/"v1.1.2.before.json").read_text())
+          assert current["id"]==before["id"]
+          assert {p.name for p in (t/"readback").iterdir()}==set(expected)
+          assert {a["name"]:a["digest"] for a in current["assets"]}=={n:"sha256:"+h for n,h in expected.items()}
+          for n,h in expected.items():
+              assert hashlib.sha256((t/"readback"/n).read_bytes()).hexdigest()==h,n
+          old_assets={a["name"]:a["id"] for a in before["assets"]}
+          assert all(old_assets.get(a["name"],a["id"])==a["id"] for a in current["assets"])
+          print("PASS: all five release packages verified byte-for-byte")
+          PY
+      - name: Put both player downloads at the top of the latest release
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,os,pathlib
+          t=pathlib.Path(os.environ["RUNNER_TEMP"])
+          before=json.loads((t/"v1.1.2.before.json").read_text())
+          body=before["body"]
+          base="https://github.com/"+os.environ["GITHUB_REPOSITORY"]
+          prefix="""## Downloads – aktuelle deutsche Fanübersetzung
+
+| Spielvariante | Download | Benötigt |
+| --- | --- | --- |
+| **GOG / DOSBox v1.1.1 (Hauptversion)** | **[GOG-Installer herunterladen](BASE/releases/download/v1.1.2/Harvester_GOG_Deutsch_v1.1.1.zip)** (34,2 MB) | Eigene englische GOG-Version |
+| **ScummVM-Konverter v1.1.2 (C#)** | **[ScummVM-Konverter herunterladen](BASE/releases/download/v1.1.2/Harvester_ScummVM_Deutsch_Konverter_v1.1.2.zip)** (70 KB) | Englische GOG-Version und installierte deutsche GOG-Fassung v1.1.1 |
+
+Wer in DOSBox spielt, benötigt **nur den GOG-Installer**. Für ScummVM zuerst GOG v1.1.1 installieren und anschließend den Konverter verwenden.
+
+### Quellcode und Ressourcen
+
+- [GOG v1.1.1 – Quellcode](BASE/releases/download/v1.1.2/Harvester_GOG_Deutsch_Source_v1.1.1.zip) · [Übersetzungsressourcen](BASE/releases/download/v1.1.2/Harvester_GOG_Deutsch_Resources_v1.1.1.zip)
+- [ScummVM v1.1.2 – C#-Quellcode und Tests](BASE/releases/download/v1.1.2/Harvester_ScummVM_Deutsch_Source_v1.1.2.zip)
+- [Technische Quellcodeprüfung für Nexus Mods](BASE/blob/main/docs/QUELLCODE_PRUEFUNG_NEXUS.md)
+
+### Versionshinweise
+
+**GOG bleibt v1.1.1.** Alle drei GOG-Archive wurden unverändert aus dem [ursprünglichen Release v1.1.1](BASE/releases/tag/v1.1.1) übernommen; kein Neubau. Dort sind auch die bisherigen Buildnachweise verfügbar. Nur der ScummVM-Konverter wurde auf v1.1.2 aktualisiert. Für den Konverter ist die Antivirus-Bewertung weiterhin offen (siehe unten).
+
+""".replace("BASE",base)
+          if body.startswith("## Downloads – aktuelle deutsche Fanübersetzung"):
+              body=body[body.index("# ScummVM-Konverter v1.1.2 – C#-Version"):]
+          assert body.startswith("# ScummVM-Konverter v1.1.2 – C#-Version")
+          body=body.replace("# ScummVM-Konverter v1.1.2 – C#-Version","# ScummVM-Konverter v1.1.2 – C#-Version",1)
+          expected=json.loads((t/"expected.json").read_text())
+          gog_hashes="\n## SHA-256 der unverändert übernommenen GOG-Archive\n\n"+"\n".join("- "+chr(96)+n+chr(96)+": "+chr(96)+h+chr(96) for n,h in expected.items() if n.startswith("Harvester_GOG_"))+"\n"
+          marker="\n## SHA-256 der unverändert übernommenen GOG-Archive\n"
+          if marker in body: body=body.split(marker)[0].rstrip()+"\n"
+          (t/"combined-notes.md").write_text(prefix+body+gog_hashes)
+          PY
+          gh release edit v1.1.2 --repo "$GITHUB_REPOSITORY" --title "Harvester – Deutsche Fanübersetzung (GOG v1.1.1 + ScummVM v1.1.2)" --notes-file "$RUNNER_TEMP/combined-notes.md" --latest
+          for tag in v1.0.0 v1.1.0 v1.1.1 v1.1.2; do
+            git ls-remote origin "refs/tags/$tag" "refs/tags/$tag^{}" > "$RUNNER_TEMP/$tag.after.refs"
+            cmp "$RUNNER_TEMP/$tag.refs" "$RUNNER_TEMP/$tag.after.refs"
+            gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" > "$RUNNER_TEMP/$tag.after.json"
+          done
+          python - <<'PY'
+          import json,os,pathlib
+          t=pathlib.Path(os.environ["RUNNER_TEMP"])
+          for tag in ("v1.0.0","v1.1.0","v1.1.1"):
+              before=json.loads((t/(tag+".before.json")).read_text())
+              after=json.loads((t/(tag+".after.json")).read_text())
+              def protected(r):
+                  return ([r[k] for k in ("id","tag_name","name","body","draft","prerelease")],sorted((a["id"],a["name"],a["size"],a["digest"]) for a in r["assets"]))
+              assert protected(before)==protected(after),tag
+          print("PASS: all original releases and tags unchanged")
+          PY
+      - name: Link README to the shared download page
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$SOURCE_COMMIT"
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("README.md")
+          s=p.read_text()
+          for n in ("Harvester_GOG_Deutsch_v1.1.1.zip","Harvester_GOG_Deutsch_Source_v1.1.1.zip","Harvester_GOG_Deutsch_Resources_v1.1.1.zip"):
+              s=s.replace("../../releases/download/v1.1.1/"+n,"../../releases/download/v1.1.2/"+n)
+          s=s.replace("[**GOG-Release v1.1.1**](../../releases/tag/v1.1.1) · [**ScummVM-Release v1.1.2**](../../releases/tag/v1.1.2)","[**Gemeinsamer Downloadbereich (GOG und ScummVM)**](../../releases/tag/v1.1.2) · [Ursprünglicher GOG-Release v1.1.1](../../releases/tag/v1.1.1)")
+          p.write_text(s)
+          PY
+          if ! git diff --quiet -- README.md; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md
+            git commit -m "Point main download links to combined GOG and ScummVM release"
+            git push origin HEAD:main
+          fi
