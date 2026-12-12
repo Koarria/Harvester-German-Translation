@@ -1,0 +1,51 @@
+name: Backup published Harvester v1.2.0
+on:
+  push:
+    branches: ['backup/v1.2.0']
+    paths: ['.github/workflows/backup-v120.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c62436375e4af811dd92890e9b19c972c7d454db
+      - name: Fetch and verify published assets and release documentation
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p backup/Release_Assets backup/GitHub_Dokumentation
+          gh release download v1.2.0 --repo "$GITHUB_REPOSITORY" --pattern '*' --dir backup/Release_Assets
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/v1.2.0" > backup/GitHub_Dokumentation/Release_API.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49034488543" > backup/GitHub_Dokumentation/Publication_Run.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49034488543/jobs" > backup/GitHub_Dokumentation/Publication_Jobs.json
+          cp README.md RELEASE_NOTES_v1.2.0.md backup/GitHub_Dokumentation/
+          cp -r docs backup/GitHub_Dokumentation/
+          cp .github/workflows/publish-v120.yml backup/GitHub_Dokumentation/
+          git rev-parse HEAD > backup/GitHub_Dokumentation/Source_commit.txt
+          python - <<'PY'
+          import hashlib,json,pathlib
+          p=pathlib.Path("backup")
+          r=json.loads((p/"GitHub_Dokumentation/Release_API.json").read_text())
+          assert r["tag_name"]=="v1.2.0" and not r["draft"]
+          a={x["name"]:x["digest"] for x in r["assets"]}
+          assert len(a)==12 and set(a)=={x.name for x in (p/"Release_Assets").iterdir()}
+          for n,d in a.items():
+              assert d=="sha256:"+hashlib.sha256((p/"Release_Assets"/n).read_bytes()).hexdigest(),n
+          job=json.loads((p/"GitHub_Dokumentation/Publication_Run.json").read_text())
+          assert job["conclusion"]=="success"
+          print("PASS: all 12 published release assets match API digests")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Harvester-v120-verified-release-backup
+          path: backup/
+          compression-level: 0
+          retention-days: 7
