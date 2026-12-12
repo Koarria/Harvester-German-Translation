@@ -30,9 +30,9 @@ import originalvergleich_gog as audit
 from runtime.harvester_iso import hash_file
 from runtime.fst_subtitles import load_srt
 
-SCHEMA = "harvester-private-delta-video-addon-test-v1"
+SCHEMA = "harvester-private-delta-video-addon-test-v2"
 NAME = shadow.TEST_TARGET_NAME
-STATE_TAG = "HARVESTER_PRIVATE_DELTA_VIDEO_ADDON_11PX_V3"
+STATE_TAG = "HARVESTER_PRIVATE_DELTA_VIDEO_ADDON_U019C_V4"
 MARKER = "DELTA_VIDEO_INSTALLATION_UNVOLLSTAENDIG.txt"
 WORKDIR = "_DELTA_VIDEO_ARBEITSVERZEICHNIS"
 EXPECTED_BASE = {
@@ -49,9 +49,9 @@ STARTERS = (
 )
 CONFIGS = (
     "dosbox_harvester_single_ohne_VideoUT.conf",
-    "dosbox_harvester_single_11px.conf",
+    "dosbox_harvester_single_mit_VideoUT.conf",
 )
-OUTPUT_CDS = tuple(f"VideoUntertitel/{mode}/{cd}" for mode in MODES for cd in DISC_NAMES)
+OUTPUT_CDS = tuple(f"VideoUntertitel/{cd}" for cd in DISC_NAMES)
 VIDEO_FILES = STARTERS + CONFIGS + OUTPUT_CDS
 VIDEO_MANIFEST = "VideoManifest.xml"
 
@@ -81,12 +81,36 @@ def validate_video_inputs(repo: Path) -> list[dict]:
 
 
 def reference_video_path(reference: Path, file: str) -> Path:
-    """The old public 11px starter has identical contents under its old name."""
-    p = reference / file
-    if (file == "Harvester_Deutsch_mit_Videountertiteln.cmd"
-            and not p.exists() and not p.is_symlink()):
-        return reference / "Harvester_Deutsch_mit_11px_Videountertiteln.cmd"
-    return p
+    """Resolve the current layout or one historical equivalent, read-only."""
+    aliases = {
+        STARTERS[1]: "Harvester_Deutsch_mit_11px_Videountertiteln.cmd",
+        CONFIGS[1]: "dosbox_harvester_single_11px.conf",
+        **{f"VideoUntertitel/{cd}": f"VideoUntertitel/11px/{cd}" for cd in DISC_NAMES},
+    }
+    paths = [reference / file]
+    if file in aliases:
+        paths.append(reference / aliases[file])
+    present = [p for p in paths if p.exists() or p.is_symlink()]
+    if len(present) > 1:
+        raise DeltaVideoError("Mehrdeutige Referenzdateien: " + file)
+    return present[0] if present else paths[0]
+
+
+def reference_matches(fresh: Path, known: Path, file: str) -> bool:
+    # Only the two generated text files can differ, and only by the exact
+    # historical paths. ISO images and the other launcher/config stay exact.
+    if file == STARTERS[1] or file == CONFIGS[1]:
+        raw = known.read_bytes()
+        if file == STARTERS[1]:
+            raw = raw.replace(b"dosbox_harvester_single_11px.conf",
+                              b"dosbox_harvester_single_mit_VideoUT.conf")
+        else:
+            for cd in DISC_NAMES:
+                old = b"..\\VideoUntertitel\\11px\\" + cd.encode("ascii")
+                new = b"..\\VideoUntertitel\\" + cd.encode("ascii")
+                raw = raw.replace(old, new)
+        return fresh.read_bytes() == raw
+    return hash_file(fresh) == hash_file(known)
 
 
 def validate_source_and_test_copy(source: Path, target: Path, repo: Path,
@@ -191,9 +215,13 @@ def initialize_or_resume(source: Path, target: Path, repo: Path,
             if top.attrib.get("video_untertitel_release") != core_proof.VIDEO_RELEASE:
                 raise DeltaVideoError("Delta-Pruefnachweis unerwartet verändert")
         return work, True
-    if work.exists() or work.is_symlink() or (target / "VideoUntertitel").exists():
+    if work.exists() or work.is_symlink() or ((target / "VideoUntertitel").exists() or (target / "VideoUntertitel").is_symlink()):
         raise DeltaVideoError("Video-Ausgaben existieren ohne eigenen Fortsetzungsnachweis")
-    if any((target / name).exists() for name in STARTERS+CONFIGS):
+    if any((target / name).exists() or (target / name).is_symlink()
+           for name in STARTERS + CONFIGS + ('Harvester_Deutsch_mit_11px_Videountertiteln.cmd',
+                                             'dosbox_harvester_single_11px.conf',
+                                             'Harvester_Deutsch_mit_10px_Videountertiteln.cmd',
+                                             'dosbox_harvester_single_10px.conf')):
         raise DeltaVideoError("Startdateien liegen bereits ohne gültigen Wiederaufnahmenachweis vor")
     # The native patcher embeds original/target paths in this XML.
     # Its whole-file SHA cannot be fixed across different target directories.
@@ -228,7 +256,7 @@ def compare_video_reference(target: Path, reference: Path | None) -> dict[str, b
         fresh, known = target / file, reference_video_path(reference, file)
         if fresh.is_symlink() or not fresh.is_file() or known.is_symlink() or not known.is_file():
             raise DeltaVideoError("Fehlende Video-Datei im RC3b-Direktvergleich: " + file)
-        result[file] = hash_file(fresh) == hash_file(known)
+        result[file] = reference_matches(fresh, known, file)
     if not all(result.values()):
         raise DeltaVideoError("Neue Videountertitel-/Starter-Dateien unterscheiden sich von RC3b")
     return result
@@ -306,7 +334,7 @@ def run_video_addon(source: Path, target: Path, repo: Path, entries: list[dict],
             "launcher_config_count": 2,
             "manifest_fst_locations": len(entries),
             "files_sha256": generated_hashes,
-            "sha256_equal_to_existing_rc3b": reference_checks,
+            "matches_existing_reference": reference_checks,
             "patched_exe_sha256": base_after["HARVEST.EXE"],
             "patched_cd_sha256": {cd: base_after[cd] for cd in DISC_NAMES},
             "final_fix2_proof_sha256": proof_hash,
@@ -372,8 +400,8 @@ def main() -> int:
         video_marker(target).unlink()
         shutil.rmtree(target / WORKDIR, ignore_errors=True)
         print("DELTA-VIDEO-FULL-TEST PASS: 66 Filme, 66 Varianten, 3 CDs, 2 Startmodi.")
-        if report["sha256_equal_to_existing_rc3b"]:
-            print("Video-/Starter-Dateien mit der bisherigen RC3b per SHA-256 verglichen: PASS.")
+        if report["matches_existing_reference"]:
+            print("Referenz-CDs per SHA-256 und Starter/CONF mit erlaubter Pfadumstellung verglichen: PASS.")
         print("Nur diesen technischen JSON-Bericht hochladen:", out)
         print("Ingame-Tests und Rechtefreigabe noch offen.")
         return 0

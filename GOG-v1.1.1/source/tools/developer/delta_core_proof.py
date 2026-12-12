@@ -22,7 +22,7 @@ CORE_FILES = frozenset({
     "HARVEST.EXE", "HARVEST.DAT", "HARVEST3.DAT", "HARVEST4.DAT",
     "goglog.ini", "Harvester_Deutsch_starten.cmd",
 })
-VIDEO_RELEASE = "HARVESTER_GOG_DEUTSCH_VIDEO_11PX_V3"
+VIDEO_RELEASE = "HARVESTER_GOG_DEUTSCH_VIDEO_U019C_V4"
 MAX_PROOF_BYTES = 8 * 1024 * 1024
 HEX_SHA = re.compile(r"[0-9a-f]{64}\Z")
 
@@ -63,14 +63,19 @@ def _progress_file(relative: str) -> bool:
     return (
         relative == "delta_video_installation_unvollstaendig.txt"
         or relative.startswith("_delta_video_arbeitsverzeichnis/")
-        or relative.startswith("videountertitel/")
         or relative in {
             "harvester_deutsch_ohne_videountertitel.cmd",
-            "harvester_deutsch_mit_10px_videountertiteln.cmd",
             "harvester_deutsch_mit_videountertiteln.cmd",
             "dosbox_harvester_single_ohne_videout.conf",
-            "dosbox_harvester_single_10px.conf",
-            "dosbox_harvester_single_11px.conf",
+            "dosbox_harvester_single_mit_videout.conf",
+            "videountertitel/harvest.dat",
+            "videountertitel/harvest3.dat",
+            "videountertitel/harvest4.dat",
+            "videountertitel/harvest.dat.pending",
+            "videountertitel/harvest3.dat.pending",
+            "videountertitel/harvest4.dat.pending",
+            "videountertitel/alter_fix2_starter.txt",
+            "videountertitel/lokale_render_qa.json",
             "lies_mich_spielstart.txt",
         }
     )

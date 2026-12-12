@@ -82,7 +82,7 @@ def render_all(sources: dict[str, Path], payload: Path, temp: Path,
     max_size = max(p.stat().st_size for p in sources.values())
     memory = available_memory()
     workers = choose_workers(os.cpu_count(), memory, max_size, requested_workers)
-    log(f'RC3: {workers} parallele(r) Videoprozess(e), CPU={os.cpu_count() or 1}, '
+    log(f'Videobearbeitung: {workers} parallele(r) Videoprozess(e), CPU={os.cpu_count() or 1}, '
         f'freier RAM={memory//(1024**2) if memory is not None else "unbekannt"} MiB.')
     tasks = [{'film': film, 'source': str(path), 'payload': str(payload),
               'temp': str(temp), 'source_sha256': source_hashes[film],
@@ -128,6 +128,6 @@ def render_all(sources: dict[str, Path], payload: Path, temp: Path,
                             'frames': item['reports'][mode]['frames'],
                             'subtitle_cues': item['reports'][mode]['cues'],
                             'qa_verification': item['reports'][mode]['verification']})
-    log(f'RC3: 66 Varianten geprüft in {round(time.monotonic()-begin)} Sekunden '
+    log(f'Videobearbeitung: 66 Filme geprüft in {round(time.monotonic()-begin)} Sekunden '
         f'({sum(x["reused"] for x in completed)} Filme aus Cache).')
     return reports

@@ -51,6 +51,9 @@ def records(payload):
         groups[film, mode] = values
     if len(entries) != 196 or len(groups) != 132 or len({k[0] for k in groups}) != 66:
         raise ValueError("Incomplete G033 video matrix")
+    if any(sum(r["mode"] == mode for r in entries) != 98 or
+           sum(key[1] == mode for key in groups) != 66 for mode in REFERENCE_MODES):
+        raise ValueError("Incomplete historical mode matrix")
     return entries, groups
 
 def input_paths(payload, film, mode):
@@ -62,12 +65,15 @@ def input_paths(payload, film, mode):
 def preflight(payload):
     entries, groups = records(payload)
     exact(payload / "Harvester_K010_Renderer_G033.exe", RENDERER_SHA)
+    # Full historical manifest is SHA-pinned; only active files are required at runtime.
     for (film, mode), ref in groups.items():
+        if mode not in MODES:
+            continue
         for path, digest in zip(input_paths(payload, film, mode), ref[2:5]):
             exact(path, digest)
     active = [r for r in entries if r["mode"] in MODES]
     if len(active) != 98 or len({r["film_id"] for r in active}) != 66:
-        raise ValueError("Incomplete 11px installation matrix")
+        raise ValueError("Incomplete active installation matrix")
     return active
 
 def render_k010_task(task):
