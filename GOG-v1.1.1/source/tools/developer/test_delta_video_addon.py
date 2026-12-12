@@ -76,7 +76,7 @@ class DeltaVideoAddonTests(unittest.TestCase):
 
     def test_installed_video_release_marker_matches_proof_and_is_not_candidate(self):
         self.assertEqual(video.core_proof.VIDEO_RELEASE,
-                         "HARVESTER_GOG_DEUTSCH_VIDEO_11PX_V3")
+                         "HARVESTER_GOG_DEUTSCH_VIDEO_U019C_V4")
         self.assertIn(video.core_proof.VIDEO_RELEASE,
                       video.rc3.update_proof.__code__.co_consts)
         self.assertNotIn("TESTKANDIDAT",
@@ -174,6 +174,10 @@ class DeltaVideoAddonTests(unittest.TestCase):
         self.assertTrue(all(p.is_file() for p in generated))
         self.assertFalse((self.target / 'Harvester_Deutsch_mit_10px_Videountertiteln.cmd').exists())
         self.assertFalse((self.target / 'dosbox_harvester_single_10px.conf').exists())
+        self.assertFalse((self.target / "dosbox_harvester_single_11px.conf").exists())
+        self.assertIn(b"dosbox_harvester_single_mit_VideoUT.conf", (self.target / video.STARTERS[1]).read_bytes())
+        self.assertIn(b"VideoUntertitel\\HARVEST.DAT", (self.target / video.CONFIGS[1]).read_bytes())
+        self.assertNotIn(b"11px", (self.target / video.CONFIGS[1]).read_bytes())
         for name in video.STARTERS:
             self.assertIn(b"DOSBox.exe",(self.target/name).read_bytes())
         for name in video.CONFIGS:
@@ -205,6 +209,56 @@ class DeltaVideoAddonTests(unittest.TestCase):
         with self.assertRaisesRegex(video.DeltaVideoError,"unterscheiden"):
             video.compare_video_reference(self.target,self.ref)
 
+    def test_old_checkpoint_tag_is_rejected_without_writing(self):
+        w,_ = video.initialize_or_resume(self.src.resolve(), self.target.resolve(), video.audit.REPO)
+        state=video.state_file(self.target)
+        data=json.loads(state.read_text("utf-8"))
+        data["tag"]="HARVESTER_PRIVATE_DELTA_VIDEO_ADDON_11PX_V3"
+        state.write_text(json.dumps(data),encoding="utf-8")
+        before=state.read_bytes()
+        with self.assertRaisesRegex(video.DeltaVideoError, "inkonsistenter"):
+            video.initialize_or_resume(self.src.resolve(), self.target.resolve(), video.audit.REPO)
+        self.assertEqual(state.read_bytes(), before)
+
+    def test_legacy_flat_reference_normalization_and_hash_guard(self):
+        video.rc3.create_launchers(self.target)
+        for cd in video.DISC_NAMES:
+            out = self.target / "VideoUntertitel" / cd
+            out.parent.mkdir(exist_ok=True)
+            out.write_bytes(("SYNTHETIC-"+cd).encode())
+        for f in video.VIDEO_FILES:
+            fresh = self.target / f
+            old = self.ref / f
+            data = fresh.read_bytes()
+            if f == video.STARTERS[1]:
+                old = self.ref / "Harvester_Deutsch_mit_11px_Videountertiteln.cmd"
+                data = data.replace(b"dosbox_harvester_single_mit_VideoUT.conf",
+                                    b"dosbox_harvester_single_11px.conf")
+            elif f == video.CONFIGS[1]:
+                old = self.ref / "dosbox_harvester_single_11px.conf"
+                data = data.replace(b"\\VideoUntertitel\\", b"\\VideoUntertitel\\11px\\")
+            elif f in video.OUTPUT_CDS:
+                old = self.ref / "VideoUntertitel" / "11px" / fresh.name
+            old.parent.mkdir(parents=True, exist_ok=True)
+            old.write_bytes(data)
+        self.assertEqual(len(video.compare_video_reference(self.target, self.ref)), 7)
+        old = self.ref / "dosbox_harvester_single_11px.conf"
+        before = old.read_bytes()
+        old.write_bytes(before.replace(b"cloud_saves", b"foreign_saves"))
+        with self.assertRaises(video.DeltaVideoError):
+            video.compare_video_reference(self.target, self.ref)
+        old.write_bytes(before)
+        cd = self.ref / "VideoUntertitel" / "11px" / video.DISC_NAMES[0]
+        before = cd.read_bytes()
+        cd.write_bytes(b"DAMAGED")
+        with self.assertRaises(video.DeltaVideoError):
+            video.compare_video_reference(self.target, self.ref)
+        cd.write_bytes(before)
+        duplicate = self.ref / "VideoUntertitel" / video.DISC_NAMES[0]
+        duplicate.write_bytes(before)
+        with self.assertRaisesRegex(video.DeltaVideoError, "Mehrdeutige"):
+            video.compare_video_reference(self.target, self.ref)
+
     def test_entire_video_orchestration_reuses_rc3b_functions_with_mocked_rendering(self):
         # No real DOS/FST video, 3 ISO render or CD patch: control-plane only.
         names=[f"F{i:03d}" for i in range(66)]
@@ -223,7 +277,7 @@ class DeltaVideoAddonTests(unittest.TestCase):
         core_before={n:(self.target/n).read_bytes() for n in video.EXPECTED_BASE}
         def make_fake_iso(target,temp,mode,cd,items,reports):
             self.assertTrue(items)
-            out=target/"VideoUntertitel"/mode/cd
+            out=target/"VideoUntertitel"/cd
             out.parent.mkdir(parents=True,exist_ok=True)
             out.write_bytes(f"SYNTHETIC-ISO-{mode}-{cd}".encode())
             return out,sha(out.read_bytes()),False
@@ -255,6 +309,8 @@ class DeltaVideoAddonTests(unittest.TestCase):
             "Successful rendering alone must not finalize before JSON proof is saved.")
         self.assertEqual(patch_iso.call_count,3)
         self.assertFalse((self.target / "VideoUntertitel" / "10px").exists())
+        self.assertFalse((self.target / "VideoUntertitel" / "11px").exists())
+        self.assertTrue(all((self.target / "VideoUntertitel" / cd).is_file() for cd in video.DISC_NAMES))
         self.assertEqual(render.call_count,1)
         self.assertEqual(proof_update.call_count,1)
         self.assertEqual(verify_source.call_count,2)

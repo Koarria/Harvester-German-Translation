@@ -1,7 +1,8 @@
-"""GOG v1.1.1: G033 resource integration tests; ScummVM tests stay separate."""
+"""GOG U019c: G033 resource integration tests; ScummVM tests stay separate."""
 import hashlib
 from pathlib import Path
 import tempfile
+import shutil
 import unittest
 import xml.etree.ElementTree as ET
 import delta_video_addon as video
@@ -13,6 +14,30 @@ class IntegrationTests(unittest.TestCase):
         self.assertEqual(len(rows), 98)
         self.assertEqual({r["mode"] for r in rows}, {"11px"})
         self.assertEqual(len({(r["film_id"], r["mode"]) for r in rows}),66)
+    def test_active_only_payload_and_historical_matrix(self):
+        source=video.audit.REPO/"payload"
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t)/"payload"
+            shutil.copytree(source, p, ignore=shutil.ignore_patterns("10px"))
+            entries,groups=k010.records(p)
+            self.assertEqual((len(entries),len(groups)),(196,132))
+            self.assertFalse((p/"masks"/"10px").exists())
+            self.assertFalse((p/"subtitles"/"10px").exists())
+            active=k010.preflight(p)
+            self.assertEqual(len(active),98)
+            self.assertEqual(len(list((p/"masks"/"11px").glob("*.bin"))),66)
+            self.assertEqual(len(list((p/"subtitles"/"11px").glob("*.srt"))),62)
+            self.assertEqual(len(list((p/"subtitles"/"endings").glob("*.srt"))),4)
+            first=next(iter((p/"masks"/"11px").glob("*.bin")))
+            original=first.read_bytes()
+            first.write_bytes(b"changed")
+            with self.assertRaises(ValueError):
+                k010.preflight(p)
+            first.write_bytes(original)
+            first.unlink()
+            with self.assertRaises(ValueError):
+                k010.preflight(p)
+
     def test_new_native_manifest_matrix_and_no_loose_idx(self):
         rules_path = video.audit.REPO / "payload/Regeln.xml"
         self.assertEqual(hashlib.sha256(rules_path.read_bytes()).hexdigest(), video.audit.EXPECTED_RULES_SHA256)

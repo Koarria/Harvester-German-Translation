@@ -1,6 +1,6 @@
-# Harvester GOG Deutsch v1.1.1 – Quellcode und Ressourcen
+# Harvester GOG Deutsch 1.2.0 – Teststand U019c – Quellcode und Ressourcen
 
-v1.1.1 basiert auf dem unveränderten GOG-v1.1.0-Programmstand und den
+U019c basiert auf U019b und dem veröffentlichten GOG-v1.1.1-Programmstand mit den
 freigegebenen G038b-Korrekturen für C044 und OVERNITE. Alle übrigen
 Übersetzungsressourcen sind byteidentisch. Die beiden Videos wurden vom
 Projektinhaber in GOG erfolgreich getestet.
@@ -11,6 +11,9 @@ Projektinhaber in GOG erfolgreich getestet.
 - `renderer_source/`: Go-Quellen des mitgelieferten SHA-256-geprüften Rendering-Helfers.
 - `source/payload/`: 329 Dateien, darunter 128 SRT-Dateien, 132 Masken,
   66 Renderpläne, zwei XML-Manifeste und der eigene Windows-Renderer.
+  Die historischen 10px-Referenzen bleiben im Quellcode; die Spieler-EXE
+  bündelt ausschließlich die 66 aktiven Masken, 62 aktiven SRT und vier gemeinsamen Endings.
+  Erwartetes Spieler-Payload-Inventar: 202 Dateien inklusive neu kompiliertem C#-Patcher.
 - `resources/delta/`: geprüfte Delta-ZIP, 35 Varianten für 33 Zielressourcen
   und 85 CD-Ressourcenzuweisungen.
 - `build/`: bisheriger Windows-Bauablauf und SHA-256-Dateisperren.
@@ -28,7 +31,7 @@ mitgelieferte EXE bleibt daher Bestandteil des geprüften Bauprozesses.
 Die lokale Bauroutine kompiliert den C#-Patcher erneut und setzt dessen tatsächlichen
 SHA-256 im Staging. Der erneute Setup-Build ist funktional vorgesehen, nicht
 als byteidentisch mit der veröffentlichten EXE garantiert. Ausgabeverzeichnis:
-`GOG_v1.1.1_build_output/`. Die Abhängigkeiten stehen in `source/requirements-build.txt`.
+`GOG_v1.2.0_U019c_TEST_build_output/`. Die Abhängigkeiten stehen in `source/requirements-build.txt`.
 Kein Originalspiel für den Bau, nur für die spätere Installation erforderlich.
 
 ## Zuordnung zur geprüften EXE
@@ -41,14 +44,14 @@ Kein Originalspiel für den Bau, nur für die spätere Installation erforderlich
 - SHA-256 der eingebetteten Delta-ZIP:
   `b1d71b3ee63fd88e1919400b4579fccac8d1ac90bfc232f1e1ad9e713dd6d011`
 
-Delta-Codecs, C#- und Go-Quellen sowie die Laufzeitlogik bleiben gegenüber
-v1.1.0 unverändert, abgesehen von den neuen Manifest-Prüfsummen und
-Versionsanzeigen. Die neuen Videomasken und SRT-Dateien sind G038b.
-Der GitHub-Actions-Workflow `.github/workflows/release-v111.yml` baut
-beide Windows-EXEs, führt Regressionstests und eingebettete Ressourcenprüfungen
-aus und erstellt die Release-Pakete. Der konkrete Buildcommit und SHA-256-Werte
-stehen im Release-Buildnachweis. Ein separater Ingame-Test des neuen
-Installers oder der ScummVM-Fassung wird nicht behauptet.
+U019c ändert ausschließlich Installerpfade, Prüfzustände und das Laufzeitpaket.
+Regeln, Delta, native Renderer, historische Videomanifeste und aktive
+Untertitel-/Masken-/Renderplan-Referenzen bleiben unverändert.
+Python bleibt in der selbstständigen Setup-EXE eingebettet.
+Zwei Starter nutzen weiterhin denselben cloud_saves-Ordner.
+Der separate Workflow `.github/workflows/test-gog-u019a.yml` baut und prüft
+den U019c-Teststand ohne Veröffentlichung. Erst die CI und ein gesonderter
+Windows-/Ingame-Test erlauben eine praktische Freigabe.
 
 ## Historische Kennzeichen und Rechte
 
@@ -62,6 +65,6 @@ vollständigen Spielinstallationen oder Spielstände enthalten.
 Das Projekt ist inoffiziell und nichtkommerziell; eine allgemeine freie
 Softwarelizenz oder Rechtefreigabe ist nicht erklärt.
 
-Die früheren Releases bleiben unverändert erhalten. Für ScummVM den passenden Konverter v1.1.1 mit GOG v1.1.1 verwenden.
+Die früheren Releases bleiben unverändert erhalten. Der veröffentlichte ScummVM-Konverter v1.1.2 bleibt unverändert. U019c ist kein öffentlicher Release.
 
 Siehe [Changelog](RELEASE_NOTES_v1.1.1.md).

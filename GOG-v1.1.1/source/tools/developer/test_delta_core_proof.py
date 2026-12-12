@@ -169,7 +169,7 @@ class TargetSpecificProofTests(unittest.TestCase):
         (temp / "state.json").write_bytes(b"synthetic state")
         marker = self.dest / "DELTA_VIDEO_INSTALLATION_UNVOLLSTAENDIG.txt"
         marker.write_bytes(b"synthetic incomplete")
-        video = self.dest / "VideoUntertitel" / "10px" / "HARVEST.DAT"
+        video = self.dest / "VideoUntertitel" / "HARVEST.DAT"
         video.parent.mkdir(parents=True)
         video.write_bytes(b"synthetic progress")
         with self.assertRaises(proof.ProofError):
@@ -178,6 +178,13 @@ class TargetSpecificProofTests(unittest.TestCase):
             proof.verify_core_proof(self.source, self.dest, allow_video_progress=True),
             digest(start),
         )
+
+    def test_old_video_layout_is_not_an_allowed_partial_output(self):
+        p = self.dest / "VideoUntertitel" / "11px" / "HARVEST.DAT"
+        p.parent.mkdir(parents=True)
+        p.write_bytes(b"old partial")
+        with self.assertRaises(proof.ProofError):
+            proof.verify_core_proof(self.source, self.dest, allow_video_progress=True)
 
     def test_unknown_partial_video_extra_still_rejected(self):
         (self.dest / "foreign_game.bin").write_bytes(b"unexpected")

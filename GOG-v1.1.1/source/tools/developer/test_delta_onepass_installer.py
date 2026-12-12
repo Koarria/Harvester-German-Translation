@@ -45,7 +45,7 @@ class TestPrivateOnePass(unittest.TestCase):
             "launcher_config_count": 2,
             "manifest_fst_locations": 98,
             "files_sha256": {p: "a"*64 for p in onepass.video.VIDEO_FILES},
-            "sha256_equal_to_existing_rc3b": {},
+            "matches_existing_reference": {},
             "patched_exe_sha256": "b"*64,
             "patched_cd_sha256": {x:"c"*64 for x in onepass.video.DISC_NAMES},
             "final_fix2_proof_sha256": "d"*64,
@@ -89,11 +89,11 @@ class TestPrivateOnePass(unittest.TestCase):
         self.assertNotIn("in_game_test_completed", output)
         self.assertNotIn("private_onepass_developer_test", output)
         self.assertNotIn("real_video_addon_test", output["video_result"])
-        self.assertNotIn("sha256_equal_to_existing_rc3b", output["video_result"])
+        self.assertNotIn("matches_existing_reference", output["video_result"])
         self.assertNotIn("existing_rc3b_modified", output["video_result"])
-        self.assertNotIn("reference_video_sha256_matches", output)
+        self.assertNotIn("reference_video_matches", output)
         self.assertNotIn("matched_reference_core_files", output["core_result"])
-        self.assertEqual(output["schema"], "harvester-gog-deutsch-installationsbericht-v1")
+        self.assertEqual(output["schema"], "harvester-gog-deutsch-installationsbericht-v2")
         self.assertNotIn(str(self.root),json.dumps(output))
 
     def test_report_flags_real_frozen_bundle_only_if_both_conditions_hold(self):
@@ -110,16 +110,16 @@ class TestPrivateOnePass(unittest.TestCase):
 
     def test_strict_seven_file_comparison_rejects_a_false(self):
         video=dict(self.fake_video)
-        video["sha256_equal_to_existing_rc3b"]={p:True for p in onepass.video.VIDEO_FILES}
-        video["sha256_equal_to_existing_rc3b"][onepass.video.VIDEO_FILES[-1]]=False
+        video["matches_existing_reference"]={p:True for p in onepass.video.VIDEO_FILES}
+        video["matches_existing_reference"][onepass.video.VIDEO_FILES[-1]]=False
         with self.assertRaisesRegex(onepass.OnePassError,"RC3b-Vergleich"):
             onepass.make_report(self.base_report,video,self.bundle_proof,False)
 
     def test_strict_seven_file_comparison_accepts_all_true(self):
         video=dict(self.fake_video)
-        video["sha256_equal_to_existing_rc3b"]={p:True for p in onepass.video.VIDEO_FILES}
+        video["matches_existing_reference"]={p:True for p in onepass.video.VIDEO_FILES}
         output=onepass.make_report(self.base_report,video,self.bundle_proof,False)
-        self.assertEqual(output["reference_video_sha256_matches"],7)
+        self.assertEqual(output["reference_video_matches"],7)
 
     def test_missing_or_unexpected_manifest_count_is_blocker(self):
         video=dict(self.fake_video)

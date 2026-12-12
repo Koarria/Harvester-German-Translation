@@ -66,6 +66,19 @@ class FrozenShellTests(unittest.TestCase):
                 with self.assertRaisesRegex(onepass.OnePassError,"UNZULÄSSIGE"):
                     onepass.packaged_preflight()
 
+    def test_frozen_refuses_historical_subtitle_payload(self):
+        with TemporaryDirectory() as temp:
+            root=Path(temp)
+            p=self._fake_payload(root)
+            for part in ("masks", "subtitles"):
+                folder=p/part/"10px"
+                folder.mkdir(parents=True)
+                ps=self._patches(root)
+                with ps[0],ps[1],ps[2],ps[3],ps[4]:
+                    with self.assertRaisesRegex(onepass.OnePassError,"UNZULÄSSIGE"):
+                        onepass.packaged_preflight()
+                folder.rmdir()
+
     def test_frozen_refuses_missing_native_core_patcher(self):
         with TemporaryDirectory() as temp:
             root=Path(temp)
