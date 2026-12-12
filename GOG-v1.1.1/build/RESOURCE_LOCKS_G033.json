@@ -23,8 +23,8 @@
       "bytes": 210
     },
     "build/Harvester_aus_Quellcode_bauen.ps1": {
-      "sha256": "19b5f9b126fdddec88f4d5336225b1cd2c0480d462de93c1e21b6f2acf3ffd1e",
-      "bytes": 3723
+      "sha256": "025fd3cbc5d9ba6d70e4a76efc65f7ef7dc50dacad59da1a594e366c05ea0ae3",
+      "bytes": 3771
     },
     "build/audit_G033.py": {
       "sha256": "e74b1e2e5d0d82f27e1af66198901b463585c797d644d5942bd0be02a9a07695",
@@ -47,8 +47,8 @@
       "bytes": 676414
     },
     "source/README.md": {
-      "sha256": "f85a8661088c52cb4da7e14a1e5663d229fecf1848c73ce0b9bc3aee1c4aafb2",
-      "bytes": 265
+      "sha256": "f97a4720e7b9057cfbb2e8a8e2dd35fca5698280b20ba06a38586e9c7062c2ff",
+      "bytes": 284
     },
     "source/installer.py": {
       "sha256": "f0035543c1322a84960f30c3e0ece3fce8451de1c1568459510d55c967dca086",
@@ -1371,8 +1371,8 @@
       "bytes": 1168
     },
     "source/release/LIES_MICH.txt": {
-      "sha256": "78b66ac12fba7f8a3b76d94b9df24bf61c742340d1ebde1c2421733fed34e951",
-      "bytes": 4336
+      "sha256": "a10cc32bd32df70d0631d89a49287cdc60c870a5e8b6495693f1388930f92238",
+      "bytes": 4418
     },
     "source/requirements-build.txt": {
       "sha256": "eefb241d75acb720805e3ce8bb4496a755f3ae31f89a7ef04140b2bd4cd0c872",
@@ -1431,8 +1431,8 @@
       "bytes": 12517
     },
     "source/tools/developer/build_release_private.ps1": {
-      "sha256": "3a761da45ba89b96976579eef462b16153b05299ee63355cc9bfcf3e122b07c2",
-      "bytes": 11213
+      "sha256": "9123d383cbc9c2a64b00b7b4f9a16e42ace9bfbafec6da53a4d24af5aa7b3b23",
+      "bytes": 11514
     },
     "source/tools/developer/delta_core_proof.py": {
       "sha256": "e5eda7d3ef4f7066c74a7a4a8f8d35bb02fd6d730e4c83079f1a79979e0c601f",
@@ -1447,12 +1447,12 @@
       "bytes": 3471
     },
     "source/tools/developer/delta_onepass_installer.py": {
-      "sha256": "2310f174cc8dfddc0f71704a3752a8ba32d4c52d26af805203b7ce80a49df99e",
-      "bytes": 21413
+      "sha256": "77954d32ca9e1299252a6450cb0d4078ddf142ef1186fa2fb9e57e02000d7bb3",
+      "bytes": 21741
     },
     "source/tools/developer/delta_onepass_wizard.py": {
-      "sha256": "1a19da09acda33359196e322a8f60b6aadf5f8db77906702d3e2a57298c36a88",
-      "bytes": 24133
+      "sha256": "450b75a2e165fa73d6264b6d1aa8e8fe444fc85f22cb07bcc9d916cd076ece94",
+      "bytes": 24178
     },
     "source/tools/developer/delta_video_addon.py": {
       "sha256": "86074fdae80eb087f4c8ec41ccfb9b81b96eacba626e5e2a9abcd9b399fc57c3",

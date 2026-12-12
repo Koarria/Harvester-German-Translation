@@ -40,7 +40,7 @@ if getattr(sys, "frozen", False):
     # PyInstaller extraction, without altering the stable repository modules.
     audit.REPO = REPO_ROOT
 
-REPORT_SCHEMA = "harvester-gog-deutsch-installationsbericht-v1"
+REPORT_SCHEMA = "harvester-gog-deutsch-installationsbericht-v2"
 
 
 def choose_bundle_argument(requested: Path | None, root: Path = REPO_ROOT) -> Path:
@@ -167,7 +167,7 @@ def make_report(core_result: dict|None,video_result: dict,
           "delta_core_base_sha256_unchanged","video_original_sources",
           "subtitle_rendered_variants","video_iso_image_count",
           "launcher_count","launcher_config_count","manifest_fst_locations",
-          "files_sha256","sha256_equal_to_existing_rc3b",
+          "files_sha256","matches_existing_reference",
           "patched_exe_sha256","patched_cd_sha256",
           "final_fix2_proof_sha256","existing_rc3b_modified",
           "game_saves_modified_by_addon")
@@ -185,7 +185,7 @@ def make_report(core_result: dict|None,video_result: dict,
         video_safe["existing_rc3b_modified"] or
         video_safe["game_saves_modified_by_addon"]):
         raise OnePassError("Video-Add-on-Ergebnis unvollständig")
-    matches=video_safe["sha256_equal_to_existing_rc3b"]
+    matches=video_safe["matches_existing_reference"]
     if matches and (set(matches)!=set(video.VIDEO_FILES) or
                     not all(matches.values())):
         raise OnePassError("Optionaler RC3b-Vergleich ist nicht vollständig PASS")
@@ -230,7 +230,7 @@ def make_report(core_result: dict|None,video_result: dict,
         "video_result": {
             k:v for k,v in video_safe.items() if k not in (
                 "real_video_addon_test",
-                "sha256_equal_to_existing_rc3b",
+                "matches_existing_reference",
                 "existing_rc3b_modified",
             )
         },
@@ -238,7 +238,8 @@ def make_report(core_result: dict|None,video_result: dict,
     # Only report optional developer reference comparisons when actually run.
     # The usual player's report must not show misleading "0 matches" or old RC names.
     if matches:
-        report["reference_video_sha256_matches"] = len(matches)
+        report["reference_video_matches"] = len(matches)
+        report["reference_video_comparison"] = "exact SHA-256 for CDs; exact bytes after permitted starter/CONF path normalization"
     if core_result is None or not core_result["optional_reference_comparison"]:
         report["core_result"].pop("matched_reference_core_files")
     return report
@@ -286,7 +287,7 @@ def perform(source:Path,bundle_path:Path,parent:Path,
         fd.write("\n")
     video.video_marker(dest).unlink()
     shutil.rmtree(dest/video.WORKDIR,ignore_errors=True)
-    print("INSTALLATION ERFOLGREICH: Harvester GOG Deutsch wurde in einem eigenen Ordner erstellt.")
+    print("INSTALLATION ERFOLGREICH: Harvester GOG Deutsch 1.2.0 – Teststand U019c wurde in einem eigenen Ordner erstellt.")
     print("Das englische Original und vorhandene Spielstände wurden nicht verändert.")
     print("Technischer Installationsbericht:",out)
     return result
@@ -319,7 +320,9 @@ def packaged_preflight() -> dict:
         print("EIN-DATEI-BUNDLE-PREFLIGHT PASS: lokal eingebautes Delta mit SHA-256 und ZIP-Struktur geprüft.")
     if getattr(sys,"frozen",False) and (payload/"Daten").exists():
         raise OnePassError("UNZULÄSSIGE vollständige FIX2-Binärpayload in EXE")
-    print("EXE-/PAKET-PREFLIGHT: Originalregeln, VideoManifest, native EXE und 66 aktive 11-px-Varianten PASS.")
+    if getattr(sys, "frozen", False) and any((payload / part / "10px").exists() for part in ("masks", "subtitles")):
+        raise OnePassError("UNZULÄSSIGE alte Untertitelressourcen in EXE")
+    print("EXE-/PAKET-PREFLIGHT: Originalregeln, VideoManifest, native EXE und 66 Videountertitel PASS.")
     if getattr(sys, "frozen", False):
         print("EXE-Paketprüfung PASS: Keine vollständigen FIX2-Zieldateien in der EXE.")
     else:

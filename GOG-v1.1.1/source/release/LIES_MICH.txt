@@ -1,4 +1,4 @@
-HARVESTER – DEUTSCHE FANÜBERSETZUNG U019b-Teststand (GOG/DOSBox)
+HARVESTER – DEUTSCHE FANÜBERSETZUNG 1.2.0 – Teststand U019c (GOG/DOSBox)
 =================================================================
 
 Inoffizielle, kostenlose deutsche Fanübersetzung für Harvester (1996),
@@ -14,7 +14,7 @@ WAS IST ENTHALTEN?
 VORAUSSETZUNGEN
 ---------------
 - Eine eigene, unterstützte englische GOG-Installation von Harvester.
-- Für U019b eine neue deutsche Spielkopie aus der englischen Installation
+- Für U019c eine neue deutsche Spielkopie aus der englischen Installation
   erstellen; nicht über eine ältere deutsche Version installieren.
 - Windows und ausreichend freier Speicherplatz für eine getrennte Spielkopie.
 - Die EXE und die GOG-Spieldateien müssen lokal zugänglich sein.
@@ -59,9 +59,10 @@ weiter geladen werden.
 
 HINWEISE
 --------
-- U019b ist ein Entwicklungsstand auf Basis des veröffentlichten GOG-Patchers.
+- U019c (1.2.0) ist ein Entwicklungsstand auf Basis des veröffentlichten GOG-Patchers.
   Die freigegebenen Videountertitel und die bisherige Übersetzung bleiben unverändert.
-  Vorhandene Installationen und alte 10-px-Dateien werden nicht gelöscht.
+  Die Untertitel-CDs liegen direkt in VideoUntertitel. Bestehende Installationen
+  und alte Dateien werden nicht gelöscht oder umbenannt.
   Eine öffentliche Freigabe erfordert einen neuen Windows-Test.
 - Der ScummVM-Konverter ist nicht Bestandteil dieses Teststands und bleibt unverändert.
 - C044 und OVERNITE wurden im G038b-Testpatch in GOG freigegeben.

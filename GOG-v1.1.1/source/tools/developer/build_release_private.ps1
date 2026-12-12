@@ -1,4 +1,4 @@
-# One-file Harvester GOG v1.1.1: local interactive or noninteractive GitHub Actions build.
+# One-file Harvester GOG 1.2.0-U019c-TEST: local interactive or noninteractive GitHub Actions build.
 # No original GOG files are needed for the build; the approved translation delta is pinned.
 param(
     [string]$DeltaZipPath = '',
@@ -123,7 +123,7 @@ try {
         [IO.File]::WriteAllText($stageHash, ($sourceHash + [char]10), [Text.Encoding]::ASCII)
         New-Item -ItemType Directory -Force -Path $work | Out-Null
 
-        Write-Host '3/5: Separate Python-freie EXE mit eingebautem Delta erzeugen' -ForegroundColor Cyan
+        Write-Host '3/5: Eigenstaendige EXE mit eingebetteter Python-Laufzeit und Delta erzeugen' -ForegroundColor Cyan
         $buildArgs = @(
             '--noconfirm', '--clean', '--onefile', '--console',
             '--name', $name,
@@ -132,8 +132,9 @@ try {
             '--add-data', 'payload/Regeln.xml;payload',
             '--add-data', 'payload/VideoManifest.xml;payload',
             '--add-data', 'payload/Harvester_Deutsch_Patcher.exe;payload',
-            '--add-data', 'payload/subtitles;payload/subtitles',
-            '--add-data', 'payload/masks;payload/masks',
+            '--add-data', 'payload/subtitles/11px;payload/subtitles/11px',
+            '--add-data', 'payload/subtitles/endings;payload/subtitles/endings',
+            '--add-data', 'payload/masks/11px;payload/masks/11px',
             '--add-data', 'payload/plans;payload/plans',
             '--add-data', 'payload/Harvester_K010_Renderer_G033.exe;payload',
             '--add-data', ($stageZip + ';private_embedded'),
@@ -155,6 +156,9 @@ try {
         Check-Exit 'Wizard-Modul'
         if ($CI) { $inventory = & python -m PyInstaller.utils.cliutils.archive_viewer -l -r $exe } else { $inventory = & py -3.13 -m PyInstaller.utils.cliutils.archive_viewer -l -r $exe }
         Check-Exit 'EXE-Archivpruefung'
+        if ($inventory | Select-String -Pattern 'payload[/\\](subtitles|masks)[/\\]10px[/\\]') {
+            throw 'STOPP: Alte Untertitelressourcen in Spieler-EXE'
+        }
         if ($inventory | Select-String -Pattern 'payload[/\\]Daten') {
             throw 'STOPP: Vollstaendige FIX2-Dateien im EXE-Archiv'
         }

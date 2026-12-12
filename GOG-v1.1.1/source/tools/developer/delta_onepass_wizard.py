@@ -115,7 +115,7 @@ def finished_installation(parent: Path) -> bool:
 class DeltaWizard:
     def __init__(self, root: tk.Tk):
         self.root = root
-        root.title("Harvester GOG Deutsch v1.1.1")
+        root.title("Harvester GOG Deutsch 1.2.0 – Teststand U019c")
         root.minsize(790, 540)
         self.events: queue.Queue[tuple] = queue.Queue()
         self.running = False
@@ -137,7 +137,7 @@ class DeltaWizard:
         frame = ttk.Frame(root, padding=16)
         frame.pack(fill="both", expand=True)
         ttk.Label(
-            frame, text="Harvester GOG Deutsch",
+            frame, text="Harvester GOG Deutsch 1.2.0 – Teststand U019c",
             font=("Segoe UI", 16, "bold")
         ).pack(anchor="w")
         ttk.Label(
