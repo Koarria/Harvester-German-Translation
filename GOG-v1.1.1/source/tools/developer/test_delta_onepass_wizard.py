@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import io
 import sys
 import unittest
 from unittest import mock
@@ -189,14 +190,29 @@ class DeltaWizardSafetyTests(unittest.TestCase):
         raw="Nur SHA-256-/Manifest-/Ressourcen-/Speicher-VORPRÜFUNG PASS.\n".encode("utf-8")
         self.assertEqual(wizard.decode_log_output(raw), raw.decode("utf-8"))
 
-    def test_native_oem_850_output_with_umlauts_preserved(self):
-        raw="Speicher-Vorprüfung: frei.\r\n".encode("cp850")
-        self.assertEqual(wizard.decode_log_output(raw), "Speicher-Vorprüfung: frei.\r\n")
+    def test_redirected_cp1252_and_oem_streams_are_explicitly_utf8(self):
+        for encoding in ("cp1252", "cp850", "ascii"):
+            with self.subTest(encoding=encoding):
+                with io.BytesIO() as raw:
+                    stream=io.TextIOWrapper(raw,encoding=encoding)
+                    try:
+                        onepass.configure_log_streams(stream, None)
+                        self.assertEqual(stream.encoding, "utf-8")
+                        stream.write("ÄÖÜäöüß\n")
+                        stream.flush()
+                        self.assertEqual(raw.getvalue(), "ÄÖÜäöüß\n".encode("utf-8"))
+                        self.assertEqual(wizard.decode_log_output(raw.getvalue()), "ÄÖÜäöüß\n")
+                    finally:
+                        stream.detach()
 
-    def test_ascii_log_line_and_unknown_codec_fallback(self):
+    def test_unicode_progress_message_reaches_final_cd_step(self):
+        for i in range(1,4):
+            line=f"Untertitel-CD {i}/3 geprüft.\r\n".encode("utf-8")
+            self.assertEqual(wizard.progress_from_log(wizard.decode_log_output(line)),66+i)
+
+    def test_ascii_and_invalid_byte_are_not_guessed_as_oem(self):
         self.assertEqual(wizard.decode_log_output(b"PASS: onepass\n"), "PASS: onepass\n")
-        raw="Umlaut: ü".encode("cp850")
-        self.assertEqual(wizard.decode_log_output(raw, fallback="not-a-codec"), "Umlaut: ü")
+        self.assertEqual(wizard.decode_log_output(b"gepr\xfcft"), r"gepr\xfcft")
 
     def test_frozen_child_reuses_the_same_exe_without_shell(self):
         cmd=wizard.child_command(

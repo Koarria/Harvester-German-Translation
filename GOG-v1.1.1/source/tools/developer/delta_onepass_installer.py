@@ -360,7 +360,19 @@ def packaged_preflight() -> dict:
     }
 
 
+def configure_log_streams(*streams) -> None:
+    """PyInstaller may ignore PYTHONIOENCODING; explicitly set redirected streams.
+
+    Do not alter the Windows interactive console's own Unicode handling.
+    """
+    for stream in streams:
+        if stream is not None and hasattr(stream, "reconfigure") and not stream.isatty():
+            stream.reconfigure(encoding="utf-8", errors="backslashreplace",
+                               line_buffering=True)
+
+
 def main() -> int:
+    configure_log_streams(sys.stdout, sys.stderr)
     parser=argparse.ArgumentParser(
         description="Harvester GOG Deutsch – Windows-Installationsassistent"
     )
@@ -368,6 +380,7 @@ def main() -> int:
                         help="Grafischen Windows-Installationsassistenten öffnen")
     parser.add_argument("--wizard-module-preflight",action="store_true",
                         help="Wizard-Modul nur importieren und prüfen, ohne GUI/GOG-Zugriffe")
+    parser.add_argument("--log-encoding-preflight",action="store_true",help=argparse.SUPPRESS)
     parser.add_argument("--source",type=Path)
     parser.add_argument("--bundle",type=Path,
                         help="Nur alte Entwickler-Builds: lokales privates Delta-ZIP")
@@ -387,6 +400,12 @@ def main() -> int:
                         help="Optionaler technischer Berichtsexport (nur bei expliziter Angabe)")
     args=parser.parse_args()
     try:
+        if args.log_encoding_preflight:
+            if len(sys.argv) != 2:
+                parser.error("--log-encoding-preflight nur ohne weitere Parameter")
+            print("UTF-8: ÄÖÜäöüß", flush=True)
+            print("UTF-8: ÄÖÜäöüß", file=sys.stderr, flush=True)
+            return 0
         if args.wizard_module_preflight:
             if len(sys.argv) != 2:
                 parser.error("--wizard-module-preflight nur ohne weitere Parameter verwenden")

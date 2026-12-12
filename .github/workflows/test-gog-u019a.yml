@@ -1,4 +1,4 @@
-name: U026 GOG active subtitle payload - Windows test build only
+name: U027 GOG active subtitle payload - Windows test build only
 on:
   push:
     branches: ['dev/gog-11px-u019a']
@@ -30,13 +30,24 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           @'
-          import hashlib, json, os, pathlib, shutil, zipfile
+          import hashlib, json, os, pathlib, shutil, zipfile, subprocess
           from PyInstaller.archive.readers import CArchiveReader
           root=pathlib.Path("GOG-v1.1.1")
           stage=root/"G033_build_stage/source"
           original=root/"GOG_v1.2.0_build_output/Harvester_GOG_Deutsch_v1.2.0.zip"
           exe=stage/"private_release_dist/Harvester_GOG_Deutsch_Setup.exe"
           native=stage/"payload/Harvester_Deutsch_Patcher.exe"
+          # Real Windows executables: deliberately incompatible environment to
+          # prove the redirected output does not depend on locale/bootloader.
+          env=dict(os.environ,PYTHONUTF8="0",PYTHONIOENCODING="cp1252")
+          expected_log="UTF-8: \u00c4\u00d6\u00dc\u00e4\u00f6\u00fc\u00df"
+          for program in (exe,native):
+              proc=subprocess.run([str(program.resolve()),"--log-encoding-preflight"],
+                                  stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=env,
+                                  creationflags=subprocess.CREATE_NO_WINDOW,check=True,timeout=120)
+              for stream in (proc.stdout,proc.stderr):
+                  assert stream.decode("utf-8","strict").strip()==expected_log, (program.name,stream)
+          print("PASS: actual UTF-8 stdout and stderr from both Windows executables")
           h=lambda b:hashlib.sha256(b).hexdigest()
           reader=CArchiveReader(str(exe))
           keys={k.replace(chr(92),"/"):k for k in reader.toc}
@@ -62,29 +73,29 @@ jobs:
               assert z.read(exe.name)==exe.read_bytes()
               assert z.read("LIES_MICH.txt")== (root/"source/release/LIES_MICH.txt").read_bytes()
               assert z.read("SHA256SUMS.txt").decode().split()[0]==h(exe.read_bytes())
-          out=pathlib.Path("U026-output")
+          out=pathlib.Path("U027-output")
           out.mkdir()
           target=original
           with zipfile.ZipFile(original) as z:
               for name in sorted(z.namelist()):
                   (out/name).write_bytes(z.read(name))
           assert set(p.name for p in out.iterdir())=={exe.name,"LIES_MICH.txt","SHA256SUMS.txt"}
-          receipt_dir=pathlib.Path("U026-receipt")
+          receipt_dir=pathlib.Path("U027-receipt")
           receipt_dir.mkdir()
-          receipt={"source_commit":os.environ["GITHUB_SHA"],"baseline_commit":"cd4985959ba33678a1e99cec3dc780cc760ff3eb","candidate":"U026","setup_sha256":h(exe.read_bytes()),"package_sha256":h(target.read_bytes()),"payload_files_verified":len(expected),"historical_files_excluded":len(excluded),"historical_uncompressed_bytes_excluded":sum(v["bytes"] for v in excluded.values()),"setup_bytes":exe.stat().st_size,"windows_build_pass":True,"frozen_preflights_pass":True,"original_game_files_used":False,"ingame_test":False,"published":False}
-          (receipt_dir/"U026_CI_BUILD.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
+          receipt={"source_commit":os.environ["GITHUB_SHA"],"baseline_commit":"05e014126b1cefa619209a7ba77c5af7c82334db","candidate":"U027","setup_sha256":h(exe.read_bytes()),"package_sha256":h(target.read_bytes()),"payload_files_verified":len(expected),"historical_files_excluded":len(excluded),"historical_uncompressed_bytes_excluded":sum(v["bytes"] for v in excluded.values()),"setup_bytes":exe.stat().st_size,"windows_build_pass":True,"frozen_preflights_pass":True,"redirected_utf8_both_executables_pass":True,"original_game_files_used":False,"ingame_test":False,"published":False}
+          (receipt_dir/"U027_CI_BUILD.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
           print("PASS:",len(expected),"embedded payload files verified; TEST ONLY")
           '@ | python -
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@v4
         with:
-          name: Harvester-GOG-U026-Windows-TEST
-          path: U026-output/*
+          name: Harvester-GOG-U027-Windows-TEST
+          path: U027-output/*
           if-no-files-found: error
           retention-days: 14
       - uses: actions/upload-artifact@v4
         with:
-          name: Harvester-GOG-U026-Buildnachweis
-          path: U026-receipt/U026_CI_BUILD.json
+          name: Harvester-GOG-U027-Buildnachweis
+          path: U027-receipt/U027_CI_BUILD.json
           if-no-files-found: error
           retention-days: 14

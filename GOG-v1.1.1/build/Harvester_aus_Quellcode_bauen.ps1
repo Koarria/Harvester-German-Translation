@@ -43,7 +43,7 @@ try {
     $receipt = [ordered]@{
         version='1.2.0'
         native_sha256=$nativeSha
-        baseline_commit='cd4985959ba33678a1e99cec3dc780cc760ff3eb'
+        baseline_commit='05e014126b1cefa619209a7ba77c5af7c82334db'
         package_sha256=(Get-FileHash -Algorithm SHA256 -LiteralPath $finalZip).Hash.ToLowerInvariant()
         rebuild_not_original_tested_binary=$true
         published=$false

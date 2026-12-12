@@ -23,20 +23,11 @@ import delta_video_addon as video
 import delta_embedded_bundle as embedded
 import originalvergleich_gog as audit
 
-def decode_log_output(raw: bytes, fallback: str = "cp850") -> str:
-    """Decode UTF-8 Python logs and legacy OEM output from the native patcher.
-
-    The native Windows C# process can emit the local OEM code page while the
-    Python OnePass wrapper emits UTF-8. Decoding all child output as UTF-8 with
-    'replace' destroyed German umlauts (e.g. VORPRUEFUNG in the GUI).
-    """
-    try:
-        return raw.decode("utf-8", "strict")
-    except UnicodeDecodeError:
-        try:
-            return raw.decode(fallback, "replace")
-        except LookupError:
-            return raw.decode("cp850", "replace")
+def decode_log_output(raw: bytes) -> str:
+    """The Python and native children both explicitly emit UTF-8 on pipes."""
+    # Do not silently interpret Windows ANSI bytes as DOS/OEM characters.
+    # An unexpected malformed byte is shown as an escape for diagnosis.
+    return raw.decode("utf-8", "backslashreplace")
 
 
 PROGRESS_TOTAL = 70  # 66 verified films, 3 verified subtitle CDs, final proof/cleanup.
@@ -486,8 +477,8 @@ class DeltaWizard:
                 options["creationflags"] = subprocess.CREATE_NO_WINDOW
             with subprocess.Popen(
                 command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                # Raw bytes: UTF-8 Python and OEM-encoded native C# may mix.
-                # Decode per line instead of corrupting native German umlauts.
+                # Both output producers explicitly configure UTF-8 on pipes.
+                # Read complete lines; no ANSI/OEM code-page guessing.
                 bufsize=0, env=env, **options
             ) as process:
                 if process.stdout is not None:
