@@ -253,8 +253,6 @@ def perform(source:Path,bundle_path:Path,parent:Path,
         raise OnePassError("Nur 1 bis 4 parallele Film-Prozesse erlaubt")
     if resume_video and continue_verified_core:
         raise OnePassError("Wiederaufnahme von Video und Core nicht kombinierbar")
-    if report_dir is None:
-        report_dir=Path.home()/"Documents"/"Harvester_Deutsch_Installationsberichte"
     src,pack,dest,ref,records,proof=preflight(
         source,bundle_path,parent,reference,resume_video,report_dir,
         continue_verified_core)
@@ -275,21 +273,26 @@ def perform(source:Path,bundle_path:Path,parent:Path,
     print("Erstelle deutsche Videountertitel für 66 Filme ...",flush=True)
     video_result=video.run_video_addon(src,dest,audit.REPO,records,ref,workers)
     result=make_report(core_result,video_result,proof,resume_video,continue_verified_core)
-    folder=validate_report_location(src,dest,ref,report_dir)
-    folder.mkdir(parents=True,exist_ok=True)
-    filename=("Harvester_Deutsch_Installation_"+
-              datetime.now().strftime("%Y%m%d_%H%M%S_%f")+".json")
-    out=folder/filename
-    # If writing the report fails, the video checkpoint marker remains,
-    # and the user can explicitly resume without touching original/RC3b.
-    with out.open("x",encoding="utf-8") as fd:
-        json.dump(result,fd,indent=2,ensure_ascii=False)
-        fd.write("\n")
+    # The XML and local video proof are already written in the new game folder.
+    # No extra player report and no Documents directory are created by default.
+    # An explicit developer export remains optional and keeps its path checks.
+    if report_dir is not None:
+        folder=validate_report_location(src,dest,ref,report_dir)
+        folder.mkdir(parents=True,exist_ok=True)
+        filename=("Harvester_Deutsch_Installation_"+
+                  datetime.now().strftime("%Y%m%d_%H%M%S_%f")+".json")
+        out=folder/filename
+        # If writing the report fails, the video checkpoint marker remains,
+        # and the user can explicitly resume without touching original/RC3b.
+        with out.open("x",encoding="utf-8") as fd:
+            json.dump(result,fd,indent=2,ensure_ascii=False)
+            fd.write("\n")
     video.video_marker(dest).unlink()
     shutil.rmtree(dest/video.WORKDIR,ignore_errors=True)
-    print("INSTALLATION ERFOLGREICH: Harvester GOG Deutsch 1.2.0 – Teststand U019c wurde in einem eigenen Ordner erstellt.")
+    print("INSTALLATION ERFOLGREICH: Harvester GOG Deutsch 1.2.0 wurde in einem eigenen Ordner erstellt.")
     print("Das englische Original und vorhandene Spielstände wurden nicht verändert.")
-    print("Technischer Installationsbericht:",out)
+    if report_dir is not None:
+        print("Technischer Installationsbericht:",out)
     return result
 
 
@@ -363,9 +366,8 @@ def main() -> int:
                         help="Nur explizite Wiederaufnahme eines gültigen Video-Checkpoints")
     parser.add_argument("--continue-verified-core",action="store_true",
                         help="Vorhandenen unmarkierten Core nach strikter XML-/SHA-Prüfung nur um Video erweitern")
-    parser.add_argument("--output-dir",type=Path,default=(
-        Path.home()/"Documents"/"Harvester_Deutsch_Installationsberichte"
-    ))
+    parser.add_argument("--output-dir",type=Path,default=None,
+                        help="Optionaler technischer Berichtsexport (nur bei expliziter Angabe)")
     args=parser.parse_args()
     try:
         if args.wizard_module_preflight:

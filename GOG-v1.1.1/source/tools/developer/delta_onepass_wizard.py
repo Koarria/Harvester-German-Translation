@@ -10,11 +10,12 @@ from __future__ import annotations
 import os
 from pathlib import Path
 import queue
+import re
 import subprocess
 import sys
 import threading
 import tkinter as tk
-from tkinter import filedialog, messagebox, scrolledtext, simpledialog, ttk
+from tkinter import filedialog, messagebox, scrolledtext, ttk
 
 import installer as rc3
 import delta_core_shadow_installer as core
@@ -36,6 +37,21 @@ def decode_log_output(raw: bytes, fallback: str = "cp850") -> str:
             return raw.decode(fallback, "replace")
         except LookupError:
             return raw.decode("cp850", "replace")
+
+
+PROGRESS_TOTAL = 70  # 66 verified films, 3 verified subtitle CDs, final proof/cleanup.
+
+
+def progress_from_log(line: str) -> int | None:
+    """Only count completed renderer/ISO work, not time estimates or start messages."""
+    text = line.rstrip("\r\n")
+    film = re.match(r"^Video ([1-9][0-9]*)/66: ", text)
+    if film and 1 <= int(film.group(1)) <= 66:
+        return int(film.group(1))
+    cd = re.fullmatch(r"Untertitel-CD ([1-3])/3 geprüft\.", text)
+    if cd:
+        return 66 + int(cd.group(1))
+    return None
 
 
 def advanced_options_active(reference: str, workers: str,
@@ -105,7 +121,7 @@ def finished_installation(parent: Path) -> bool:
         return False
     needed = (
         "HARVEST.EXE", *rc3.DISCS, "Deutsch_Pruefnachweis.xml",
-        "LIES_MICH_SPIELSTART.txt",
+        "LIES_MICH_SPIELSTART.txt", "VideoUntertitel/LOKALE_RENDER_QA.json",
         *video.STARTERS, *video.CONFIGS, *video.OUTPUT_CDS,
     )
     return all((target / name).is_file() and not (target / name).is_symlink()
@@ -115,10 +131,11 @@ def finished_installation(parent: Path) -> bool:
 class DeltaWizard:
     def __init__(self, root: tk.Tk):
         self.root = root
-        root.title("Harvester GOG Deutsch 1.2.0 – Teststand U019c")
-        root.minsize(790, 540)
+        root.title("Harvester GOG Deutsch 1.2.0")
+        root.minsize(790, 575)
         self.events: queue.Queue[tuple] = queue.Queue()
         self.running = False
+        self.progress_steps: int | None = None
         self.preflight_signature: tuple | None = None
         self.finished_target: Path | None = None
 
@@ -137,7 +154,7 @@ class DeltaWizard:
         frame = ttk.Frame(root, padding=16)
         frame.pack(fill="both", expand=True)
         ttk.Label(
-            frame, text="Harvester GOG Deutsch 1.2.0 – Teststand U019c",
+            frame, text="Harvester GOG Deutsch 1.2.0",
             font=("Segoe UI", 16, "bold")
         ).pack(anchor="w")
         ttk.Label(
@@ -233,6 +250,9 @@ class DeltaWizard:
             state="disabled"
         )
         self.open_button.pack(side="right")
+
+        self.progress = ttk.Progressbar(frame, mode="determinate", maximum=PROGRESS_TOTAL, value=0)
+        self.progress.pack(fill="x", pady=(12, 0))
 
         ttk.Label(frame, text="Prüf- und Installationsprotokoll (nur auf diesem PC):").pack(
             anchor="w", pady=(13, 4)
@@ -389,8 +409,25 @@ class DeltaWizard:
         self.log.see("end")
         self.log.configure(state="disabled")
 
+    def update_progress(self, line: str):
+        step = progress_from_log(line)
+        if step is None or (self.progress_steps is not None and step <= self.progress_steps):
+            return
+        if self.progress_steps is None:
+            self.progress.stop()
+        self.progress_steps = step
+        self.progress.configure(mode="determinate", maximum=PROGRESS_TOTAL, value=step)
+
     def set_busy(self, busy: bool):
         self.running = busy
+        if busy:
+            self.progress_steps = None
+            self.progress.configure(mode="indeterminate", maximum=PROGRESS_TOTAL, value=0)
+            self.progress.start(12)
+        else:
+            self.progress.stop()
+            self.progress.configure(mode="determinate", maximum=PROGRESS_TOTAL,
+                                    value=self.progress_steps or 0)
         for widget in self.path_controls:
             if isinstance(widget, ttk.Combobox):
                 widget.configure(state="disabled" if busy else "readonly")
@@ -416,16 +453,16 @@ class DeltaWizard:
             dest = Path(config[2]) / core.TEST_TARGET_NAME
             label = ("Die bereits geprüfte Basisinstallation um die Untertitelvideos ergänzen?"
                      if config[6] else "Harvester als neue deutsche Spielkopie installieren?")
-            answer = simpledialog.askstring(
-                "Ausdrückliche Zustimmung erforderlich",
+            answer = messagebox.askyesno(
+                "Installation bestätigen",
                 label + "\n\n"
                 + "Englisches Original (nur lesend):\n" + config[0] + "\n\n"
                 + "Neuer Zielordner:\n" + str(dest) + "\n\n"
                 + "Der vollständige SHA-256-Sicherheitscheck läuft automatisch VOR der Installation.\n"
-                + "Zum Starten exakt JA eingeben:",
-                parent=self.root
+                + "Installation jetzt starten?",
+                parent=self.root, default="no"
             )
-            if answer != "JA":
+            if not answer:
                 self.status.set("Installation nicht bestätigt. Keine Installation gestartet.")
                 return
 
@@ -467,6 +504,7 @@ class DeltaWizard:
                 event = self.events.get_nowait()
                 if event[0] == "log":
                     self.log_line(event[1])
+                    self.update_progress(event[1])
                 elif event[0] == "finished":
                     self.process_finished(*event[1:])
                 elif event[0] == "failed":
@@ -503,6 +541,7 @@ class DeltaWizard:
                 "SHA-256-Vorprüfung PASS. Die Installation ist auch ohne vorherige separate Prüfung möglich."
             )
             self.log_line("PASS: Die Prüfung hat keine neue Spielkopie erstellt.")
+            self.progress_steps = PROGRESS_TOTAL
             self.set_busy(False)
             return
 
@@ -517,6 +556,7 @@ class DeltaWizard:
             )
             return
         self.finished_target = target
+        self.progress_steps = PROGRESS_TOTAL
         self.status.set("Installation abgeschlossen. Zwei Spielstarter verfügbar.")
         self.set_busy(False)
         messagebox.showinfo(

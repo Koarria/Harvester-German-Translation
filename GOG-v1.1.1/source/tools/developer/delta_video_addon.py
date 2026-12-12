@@ -32,7 +32,7 @@ from runtime.fst_subtitles import load_srt
 
 SCHEMA = "harvester-private-delta-video-addon-test-v2"
 NAME = shadow.TEST_TARGET_NAME
-STATE_TAG = "HARVESTER_PRIVATE_DELTA_VIDEO_ADDON_U019C_V4"
+STATE_TAG = "HARVESTER_PRIVATE_DELTA_VIDEO_ADDON_V4"
 MARKER = "DELTA_VIDEO_INSTALLATION_UNVOLLSTAENDIG.txt"
 WORKDIR = "_DELTA_VIDEO_ARBEITSVERZEICHNIS"
 EXPECTED_BASE = {
@@ -300,6 +300,7 @@ def run_video_addon(source: Path, target: Path, repo: Path, entries: list[dict],
                 )
                 built.append(out)
                 cd_hashes[out] = h
+                rc3.log(f"Untertitel-CD {len(built)}/3 geprüft.")
         if len(built) != 3 or any(not x.is_file() for x in built):
             raise DeltaVideoError("Nicht alle drei Untertitel-CDs erstellt")
         generated = rc3.create_launchers(target)

@@ -1,6 +1,6 @@
 {
-  "stage": "GOG_U019c_FLAT_ACTIVE_ONLY",
-  "baseline_commit": "ddb90de31bf837a34b96bb11ee1536738d02ff2b",
+  "stage": "GOG_U019d_PLAYER_SURFACE",
+  "baseline_commit": "67b27d73a9718ec0de1e2770f18a93e6b40e45d7",
   "files": {
     ".gitattributes": {
       "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
@@ -51,8 +51,8 @@
       "bytes": 284
     },
     "source/installer.py": {
-      "sha256": "f0035543c1322a84960f30c3e0ece3fce8451de1c1568459510d55c967dca086",
-      "bytes": 26963
+      "sha256": "469b3d06ce367f7d6fd623b95ca83351a827382903dc2d34e45e6e724511ae3d",
+      "bytes": 26923
     },
     "source/payload/Harvester_K010_Renderer_G033.exe": {
       "sha256": "8584aa2d15f0055575283b1729e8a46b7f99c21516964b21407ebee17a6d185a",
@@ -1435,8 +1435,8 @@
       "bytes": 11514
     },
     "source/tools/developer/delta_core_proof.py": {
-      "sha256": "e5eda7d3ef4f7066c74a7a4a8f8d35bb02fd6d730e4c83079f1a79979e0c601f",
-      "bytes": 6630
+      "sha256": "669da7feb665dd27a685e5ff8feb412cbc705dcea2d84051e89e2eb3f3b00fd8",
+      "bytes": 6624
     },
     "source/tools/developer/delta_core_shadow_installer.py": {
       "sha256": "368f7986524db9a38b0e76b3bb1f30cccc4d7967e4e559fcae8daaf1fc16abc5",
@@ -1447,16 +1447,16 @@
       "bytes": 3471
     },
     "source/tools/developer/delta_onepass_installer.py": {
-      "sha256": "77954d32ca9e1299252a6450cb0d4078ddf142ef1186fa2fb9e57e02000d7bb3",
-      "bytes": 21741
+      "sha256": "62de82a3ec46dedaf88b392e3dac6510516fa5ea588d5343fccef3c2cee090bb",
+      "bytes": 21975
     },
     "source/tools/developer/delta_onepass_wizard.py": {
-      "sha256": "450b75a2e165fa73d6264b6d1aa8e8fe444fc85f22cb07bcc9d916cd076ece94",
-      "bytes": 24178
+      "sha256": "7bf575450276567acdc78ded355199bc82971bd3c6f5e458453aec9eb4c6ecd8",
+      "bytes": 25805
     },
     "source/tools/developer/delta_video_addon.py": {
-      "sha256": "86074fdae80eb087f4c8ec41ccfb9b81b96eacba626e5e2a9abcd9b399fc57c3",
-      "bytes": 21409
+      "sha256": "5edbd95ddc5998669ef3d023cac5b19fa37153da0a60fa5ce04f351135585c12",
+      "bytes": 21470
     },
     "source/tools/developer/originalvergleich_gog.py": {
       "sha256": "500c8e264c2dea1e43a1850f266dbc03fcdcb3320c5cc99f4dc5e66d28cf736f",

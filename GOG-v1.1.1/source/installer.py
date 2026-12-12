@@ -29,7 +29,7 @@ from runtime.g033_k010_renderer import preflight as g033_video_preflight
 
 TARGET_NAME = 'Harvester GOG Deutsch'
 MODES = ('11px',)
-STATE_TAG = 'HARVESTER_GOG_DEUTSCH_PYTHON_LOCAL_RENDER_U019C_V4'
+STATE_TAG = 'HARVESTER_GOG_DEUTSCH_PYTHON_LOCAL_RENDER_V4'
 DISCS = ('HARVEST.DAT', 'HARVEST3.DAT', 'HARVEST4.DAT')
 RULES_HASH = '9b4262f270ab65e1e3dd346f6809ad52b95b135c1aca89bd9008b72f87d5cb1c'
 MANIFEST_HASH = '6228ad6bca1cd380acfd3943b37aea654b0cebdd10261570cf2998c293087dd1'
@@ -254,7 +254,7 @@ def update_proof(target: Path, generated: list[Path], reports: list[dict],
     proof = tree.getroot()
     if proof.tag != 'HarvesterDeutschInstallation':
         raise ValueError('Unbekanntes FIX2-Prüfnachweisformat')
-    if proof.attrib.get('video_untertitel_release') == 'HARVESTER_GOG_DEUTSCH_VIDEO_U019C_V4':
+    if proof.attrib.get('video_untertitel_release') == 'HARVESTER_GOG_DEUTSCH_VIDEO_V4':
         registered = {node.attrib.get('pfad','').replace('\\', '/').casefold(): node.attrib.get('sha256')
                       for node in proof.findall('Datei')}
         for item in generated:
@@ -262,10 +262,10 @@ def update_proof(target: Path, generated: list[Path], reports: list[dict],
             h = (precalculated_hashes[item] if precalculated_hashes and item in precalculated_hashes
                  else hash_file(item))
             if registered.get(key) != h:
-                raise ValueError('RC3-Nachweis nachträglich verändert: ' + str(item))
+                raise ValueError('Videountertitel-Nachweis nachträglich verändert: ' + str(item))
         qa_path = target / 'VideoUntertitel' / 'LOKALE_RENDER_QA.json'
         if not qa_path.is_file() or registered.get(str(qa_path.relative_to(target)).replace('\\', '/').casefold()) != hash_file(qa_path):
-            raise ValueError('RC3-QA fehlt oder stimmt nicht')
+            raise ValueError('Videountertitel-Prüfnachweis fehlt oder stimmt nicht')
         return
     if proof.attrib.get('video_untertitel_release') is not None:
         raise ValueError('Alter Videonachweis; neue Spielkopie erforderlich')
@@ -294,7 +294,7 @@ def update_proof(target: Path, generated: list[Path], reports: list[dict],
         raise ValueError('Legacy-Starter nicht im FIX2-Prüfnachweis')
     generated.append(archived)
     qa_path = video_root / 'LOKALE_RENDER_QA.json'
-    qa_path.write_text(json.dumps({'release':'HARVESTER_GOG_DEUTSCH_VIDEO_U019C_V4',
+    qa_path.write_text(json.dumps({'release':'HARVESTER_GOG_DEUTSCH_VIDEO_V4',
                                    'date': datetime.now().isoformat(timespec='seconds'),
                                    'films':66, 'variant_render_jobs':66,
                                    'iso_fst_positions':98,
@@ -304,7 +304,7 @@ def update_proof(target: Path, generated: list[Path], reports: list[dict],
         e = ET.SubElement(proof,'Datei')
         e.set('pfad', str(item.relative_to(target)).replace('/', os.sep))
         e.set('sha256', precalculated_hashes[item] if precalculated_hashes and item in precalculated_hashes else hash_file(item))
-    proof.set('video_untertitel_release','HARVESTER_GOG_DEUTSCH_VIDEO_U019C_V4')
+    proof.set('video_untertitel_release','HARVESTER_GOG_DEUTSCH_VIDEO_V4')
     temp = proof_path.with_suffix('.xml.new')
     tree.write(temp, encoding='utf-8', xml_declaration=True)
     os.replace(temp, proof_path)
@@ -312,7 +312,7 @@ def update_proof(target: Path, generated: list[Path], reports: list[dict],
 
 # Player-facing start guide; generated only after the CD images and launchers exist.
 def launch_guide(target: Path) -> str:
-    return ("HARVESTER GOG DEUTSCH 1.2.0 – TESTSTAND U019c\n"
+    return ("HARVESTER GOG DEUTSCH 1.2.0\n"
             "==================================\n\n"
             "Installation abgeschlossen.\n\n"
             "Installierter Spielordner:\n" + str(target) + "\n\n"
@@ -335,7 +335,7 @@ def write_start_guide(target: Path) -> Path:
 def notify_success(target: Path) -> None:
     # GUI is optional: a missing desktop or Explorer must never turn a valid
     # installation into a reported failure after the completion marker is gone.
-    info = ("Harvester GOG Deutsch 1.2.0 – Teststand U019c\nInstallation erfolgreich abgeschlossen!\n\n"
+    info = ("Harvester GOG Deutsch 1.2.0\nInstallation erfolgreich abgeschlossen!\n\n"
             + "Spielordner:\n" + str(target) + "\n\n"
             + "Zum Spielen im Spielordner eine dieser CMD-Dateien starten:\n\n"
             + "Harvester_Deutsch_ohne_Videountertitel.cmd\n"
@@ -409,7 +409,7 @@ def patch_cd_or_reuse(target: Path, temp: Path, mode: str, cd: str,
             raise ValueError('Untertitel-CD existiert ohne vollständigen RC3-Prüfnachweis: '
                              + str(dest) + '; Sicherheitsstopp')
         proof = json.loads(checkpoint.read_text(encoding='utf-8'))
-        if not isinstance(proof, dict) or proof.get('layout') != 'flat-u019c' or proof.get('mode') != mode or proof.get('disc') != cd or proof.get('movies') != wanted:
+        if not isinstance(proof, dict) or proof.get('layout') != 'flat-v4' or proof.get('mode') != mode or proof.get('disc') != cd or proof.get('movies') != wanted:
             raise ValueError('Untertitel-CD passt nicht mehr zu den Quellvideos: ' + cd + ' ' + mode)
         if hash_file(base) != proof.get('base_sha256') or hash_file(dest) != proof.get('output_sha256'):
             raise ValueError('CD wurde nach dem Rendern verändert; keine unsichere Wiederaufnahme')
@@ -424,7 +424,7 @@ def patch_cd_or_reuse(target: Path, temp: Path, mode: str, cd: str,
     from runtime.harvester_iso import patch_iso
     baseline = patch_iso(base, dest, items, temp / 'output_fst' / mode)
     output_sha = hash_file(dest)
-    write_json_atomic(checkpoint, {'layout':'flat-u019c', 'mode':mode, 'disc':cd, 'base_sha256': baseline,
+    write_json_atomic(checkpoint, {'layout':'flat-v4', 'mode':mode, 'disc':cd, 'base_sha256': baseline,
                                    'output_sha256': output_sha, 'movies': wanted})
     return dest, output_sha, False
 
@@ -438,7 +438,7 @@ def install(source: Path, target: Path, root: Path, records: list[dict],
     marker = target / 'INSTALLATION_UNVOLLSTAENDIG.txt'
     if resuming:
         temp = validate_resume(source, target)
-        log('RC3: Unvollständige Installation erkannt; geprüfte Filmdaten werden wiederverwendet.')
+        log('Unvollständige Installation erkannt; geprüfte Filmdaten werden wiederverwendet.')
     else:
         free_space_check(source, target)
         log('Starte unveränderten deutschen FIX2-Basispacher ...')
