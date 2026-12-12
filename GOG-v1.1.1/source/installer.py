@@ -292,7 +292,7 @@ def update_proof(target: Path, generated: list[Path], reports: list[dict],
             break
     if not adjusted:
         raise ValueError('Legacy-Starter nicht im FIX2-Prüfnachweis')
-    generated.append(archived)
+    # The archived starter is already registered by the renamed original node.
     qa_path = video_root / 'LOKALE_RENDER_QA.json'
     qa_path.write_text(json.dumps({'release':'HARVESTER_GOG_DEUTSCH_VIDEO_V4',
                                    'date': datetime.now().isoformat(timespec='seconds'),

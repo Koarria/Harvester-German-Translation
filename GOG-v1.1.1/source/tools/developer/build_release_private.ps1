@@ -104,7 +104,8 @@ try {
                                'test_delta_video_addon.py',
                                'test_delta_onepass_frozen.py',
                                'test_delta_core_shadow_installer.py',
-                               'test_g033_integration.py')) {
+                               'test_g033_integration.py',
+                               'test_menu_finalizer.py')) {
             if ($CI) { & python -m unittest discover -s tools/developer -p $pattern -v } else { & py -3.13 -m unittest discover -s tools/developer -p $pattern -v }
             Check-Exit "Testserie $pattern"
         }

@@ -33,6 +33,7 @@ import originalvergleich_gog as audit
 import unified_delta_bundle as delta
 import delta_embedded_bundle as embedded
 import installer as rc3
+import menu_finalizer
 
 if getattr(sys, "frozen", False):
     # audit is also imported by core, video and delta; one module instance.
@@ -87,6 +88,9 @@ def inspect_paths(source: Path, bundle_path: Path, parent: Path,
             raise OnePassError("Kein gültiger eigener Video-Unvollständig-Checkpoint vorhanden")
         if not pack.is_file() or not 0 < pack.stat().st_size <= core.MAX_PRIVATE_ZIP_BYTES:
             raise OnePassError("Private Delta-ZIP-Datei fehlt/ist unzulässig")
+        tx = dest / video.WORKDIR / menu_finalizer.WORK
+        if tx.exists() or tx.is_symlink():
+            raise OnePassError("Unterbrochener Menü-Abschluss; Sicherungen bleiben erhalten. Bitte einen neuen Ziel-Elternordner verwenden.")
         # Video validates pinned source/CD/core hashes & checks RC3b reference.
         src,dest,ref = video.validate_source_and_test_copy(src,dest,audit.REPO,reference)
         return src,pack,dest,ref
@@ -132,6 +136,7 @@ def preflight(source: Path,bundle_path: Path,parent: Path,
               report_dir: Path | None=None, continue_verified_core: bool=False
               ) -> tuple[Path,Path,Path,Path|None,list[dict],dict]:
     """All expensive verification BEFORE creating any game copy/marker."""
+    menu_finalizer.load_recipe()
     src,pack,dest,ref = inspect_paths(
         source,bundle_path,parent,reference,resume_video,continue_verified_core)
     if report_dir is not None:
@@ -273,6 +278,17 @@ def perform(source:Path,bundle_path:Path,parent:Path,
     print("Erstelle deutsche Videountertitel für 66 Filme ...",flush=True)
     video_result=video.run_video_addon(src,dest,audit.REPO,records,ref,workers)
     result=make_report(core_result,video_result,proof,resume_video,continue_verified_core)
+    print("Übernehme die geprüften Menü- und Schriftkorrekturen ...",flush=True)
+    expected=dict(video_result["patched_cd_sha256"])
+    expected["HARVEST.EXE"]=video_result["patched_exe_sha256"]
+    expected["Deutsch_Pruefnachweis.xml"]=video_result["final_fix2_proof_sha256"]
+    expected.update({n:video_result["files_sha256"][n] for n in video.OUTPUT_CDS})
+    result["menu_result"]=menu_finalizer.finalize(
+        dest,dest/video.WORKDIR,menu_finalizer.load_recipe(),expected,
+        lambda: video.core_proof.verify_core_proof(src,dest,allow_video_progress=True),
+        log=rc3.log)
+    result["core_result"]["phase"]="before_menu_patch"
+    result["video_result"]["phase"]="before_menu_patch"
     # The XML and local video proof are already written in the new game folder.
     # No extra player report and no Documents directory are created by default.
     # An explicit developer export remains optional and keeps its path checks.
@@ -287,8 +303,8 @@ def perform(source:Path,bundle_path:Path,parent:Path,
         with out.open("x",encoding="utf-8") as fd:
             json.dump(result,fd,indent=2,ensure_ascii=False)
             fd.write("\n")
+    shutil.rmtree(dest/video.WORKDIR)
     video.video_marker(dest).unlink()
-    shutil.rmtree(dest/video.WORKDIR,ignore_errors=True)
     print("INSTALLATION ERFOLGREICH: Harvester GOG Deutsch 1.2.0 wurde in einem eigenen Ordner erstellt.")
     print("Das englische Original und vorhandene Spielstände wurden nicht verändert.")
     if report_dir is not None:
@@ -303,6 +319,7 @@ def packaged_preflight() -> dict:
     original FIX2 rules, video manifest, native FIX2 patcher, and 66 active 11px SRT variants.
     The 18 complete FIX2 .bin targets must never be packed into a frozen EXE.
     """
+    menu_finalizer.load_recipe()
     payload=REPO_ROOT/"payload"
     rules=payload/"Regeln.xml"
     video_manifest=payload/"VideoManifest.xml"

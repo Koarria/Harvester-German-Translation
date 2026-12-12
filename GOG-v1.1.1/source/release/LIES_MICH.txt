@@ -7,6 +7,7 @@ erstellt für die unterstützte englische GOG-Version unter Windows.
 WAS IST ENTHALTEN?
 ------------------
 - Deutsche Spieltexte und Menüs sowie weitere übersetzte Spielinhalte.
+- Überarbeitete Menüschriften, Bestätigungsdialoge und Spielstandbeschriftungen.
 - Deutsche Untertitel für 66 Videosequenzen.
 - Zwei Startmöglichkeiten: mit Videountertiteln (empfohlen) oder ohne Videountertitel.
 - Ein eigenständiger Windows-Installer. Eine Python-Installation ist nicht nötig.
@@ -17,6 +18,8 @@ VORAUSSETZUNGEN
 - Eine neue deutsche Spielkopie aus der englischen Installation
   erstellen; nicht über eine ältere deutsche Version installieren.
 - Windows und ausreichend freier Speicherplatz für eine getrennte Spielkopie.
+  Für den sicheren Menü-Abschluss wird vorübergehend zusätzlicher Platz für
+  Kopien aller sechs erzeugten CD-Abbilder benötigt.
 - Die EXE und die GOG-Spieldateien müssen lokal zugänglich sein.
 
 INSTALLATION
@@ -32,6 +35,7 @@ INSTALLATION
    erfolgreicher SHA-256-Prüfung beginnt die Installation. Die Fortschrittsanzeige
    zählt die geprüften Videosequenzen und fertigen Untertitel-CDs; die Vorprüfung
    und die Basiserstellung werden durch eine laufende Anzeige dargestellt.
+   Anschließend werden die Menü-Ressourcen abschließend geprüft und übernommen.
 6. Nach erfolgreicher Installation den neuen Spielordner öffnen.
 
 Optional: Unter „Erweiterte Optionen“ steht „Nur prüfen (SHA-256)“ für

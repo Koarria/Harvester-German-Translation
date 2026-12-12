@@ -10,6 +10,7 @@ from unittest import mock
 import json
 import sys
 import unittest
+import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import delta_onepass_installer as onepass
@@ -58,6 +59,10 @@ class TestPrivateOnePass(unittest.TestCase):
             "reconstructed_unique_pairs":35,
             "target_asset_count":33,
         }
+
+        finalizer=mock.patch.object(onepass.menu_finalizer,"finalize",return_value={"schema":"synthetic"})
+        self.finalize_mock=finalizer.start()
+        self.addCleanup(finalizer.stop)
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -181,6 +186,8 @@ class TestPrivateOnePass(unittest.TestCase):
                         report_dir=self.report,execute=True
                     )
         self.assertEqual(calls,["core","video"])
+        self.finalize_mock.assert_called_once()
+        self.assertEqual(out["menu_result"],{"schema":"synthetic"})
         self.assertTrue(out["is_new_full_delta_installation_from_one_start"])
         self.assertEqual(len(list(self.report.glob("Harvester_Deutsch_Installation_*.json"))),1)
         self.assertFalse(onepass.video.video_marker(self.dest).exists())
@@ -239,6 +246,31 @@ class TestPrivateOnePass(unittest.TestCase):
         self.assertTrue(out["resumed_video_only"])
         self.assertFalse(out["is_new_full_delta_installation_from_one_start"])
         self.assertFalse(onepass.video.video_marker(self.dest).exists())
+
+    def test_archived_starter_registered_once(self):
+        self.dest.mkdir()
+        old=self.dest/"Harvester_Deutsch_starten.cmd"
+        old.write_bytes(b"synthetic starter")
+        root=ET.Element("HarvesterDeutschInstallation")
+        ET.SubElement(root,"Datei",pfad=old.name,sha256=onepass.core.hash_file(old))
+        proof=self.dest/"Deutsch_Pruefnachweis.xml"
+        ET.ElementTree(root).write(proof,encoding="utf-8")
+        onepass.rc3.update_proof(self.dest,[],[])
+        names=[n.attrib["pfad"].replace(chr(92),"/").casefold()
+               for n in ET.parse(proof).getroot().findall("Datei")]
+        self.assertEqual(names.count("videountertitel/alter_fix2_starter.txt"),1)
+        self.assertEqual(len(names),len(set(names)))
+
+    def test_menu_failure_preserves_incomplete_marker(self):
+        self.finalize_mock.side_effect=ValueError("synthetic menu failure")
+        with mock.patch.object(onepass,"preflight",side_effect=self.fake_preflight):
+            with mock.patch.object(onepass.core,"core_only_install",side_effect=self.new_core):
+                with mock.patch.object(onepass.video,"run_video_addon",side_effect=self.fake_render):
+                    with self.assertRaisesRegex(ValueError,"menu failure"):
+                        onepass.perform(self.src,self.zip,self.parent,execute=True)
+        self.assertTrue(onepass.video.video_marker(self.dest).is_file())
+        self.assertTrue((self.dest/onepass.video.WORKDIR).is_dir())
+        self.assertFalse(self.report.exists())
 
     def test_resume_rejected_without_own_video_marker(self):
         self.dest.mkdir()

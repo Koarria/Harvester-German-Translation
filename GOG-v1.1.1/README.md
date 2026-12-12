@@ -54,8 +54,15 @@ Untertitel-/Masken-/Renderplan-Referenzen bleiben unverändert.
 Python bleibt in der selbstständigen Setup-EXE eingebettet.
 Zwei Starter nutzen weiterhin denselben cloud_saves-Ordner.
 Der separate Workflow `.github/workflows/test-gog-u019a.yml` baut und prüft
-den aktuellen Teststand U019d ohne Veröffentlichung. Erst die CI und ein gesonderter
+den aktuellen Teststand U026 ohne Veröffentlichung. Erst die CI und ein gesonderter
 Windows-/Ingame-Test erlauben eine praktische Freigabe.
+
+U026 ergänzt nach der unveränderten Core-/Videoprüfung die freigegebenen
+Menü- und Schriftkorrekturen. Der Abschluss schreibt nur die neu erzeugte
+Spielkopie, prüft die unbeteiligten Ressourcen und behält bis zum Erfolg
+Transaktionssicherungen. Ein harter Abbruch während der Übernahme wird nicht
+automatisch fortgesetzt. Die CI prüft synthetische Daten; der neue
+Gesamtinstaller benötigt eine praktische Windows-/Ingame-Abnahme.
 
 ## Historische Kennzeichen und Rechte
 
@@ -69,6 +76,6 @@ vollständigen Spielinstallationen oder Spielstände enthalten.
 Das Projekt ist inoffiziell und nichtkommerziell; eine allgemeine freie
 Softwarelizenz oder Rechtefreigabe ist nicht erklärt.
 
-Die früheren Releases bleiben unverändert erhalten. Der veröffentlichte ScummVM-Konverter v1.1.2 bleibt unverändert. U019d ist ein interner Freigabekandidat, noch kein öffentlicher Release.
+Die früheren Releases bleiben unverändert erhalten. Der veröffentlichte ScummVM-Konverter v1.1.2 bleibt unverändert. U026 ist ein interner Freigabekandidat, noch kein öffentlicher Release.
 
 Siehe [Changelog](RELEASE_NOTES_v1.1.1.md).

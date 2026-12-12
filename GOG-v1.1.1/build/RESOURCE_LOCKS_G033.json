@@ -1,6 +1,6 @@
 {
-  "stage": "GOG_U019d_PLAYER_SURFACE",
-  "baseline_commit": "67b27d73a9718ec0de1e2770f18a93e6b40e45d7",
+  "stage": "GOG_U026_MENU_INTEGRATION",
+  "baseline_commit": "cd4985959ba33678a1e99cec3dc780cc760ff3eb",
   "files": {
     ".gitattributes": {
       "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
@@ -11,8 +11,8 @@
       "bytes": 68
     },
     "README.md": {
-      "sha256": "c63c8573ffb6417f9336db826fb977d3abf832b770e7a6439e069584d0653e84",
-      "bytes": 4458
+      "sha256": "420aa9b2a7eccd414ea688023e9ea2d5bf8f73dbcc5f125f517716070be49927",
+      "bytes": 4897
     },
     "RELEASE_NOTES_v1.1.1.md": {
       "sha256": "f584f0768ed9a1b5274af9caadc869b51a9b6a48345583ce3f10c2729d6efaa4",
@@ -23,7 +23,7 @@
       "bytes": 210
     },
     "build/Harvester_aus_Quellcode_bauen.ps1": {
-      "sha256": "2c646fca1a03c388a406c9205d7bf0ea2291a0fd95046a0629bf76a3fa3e989f",
+      "sha256": "c4df89fbf63cce0307c91095bad34a450a45185496eea0d432d17116ab823665",
       "bytes": 3721
     },
     "build/audit_G033.py": {
@@ -51,8 +51,8 @@
       "bytes": 264
     },
     "source/installer.py": {
-      "sha256": "469b3d06ce367f7d6fd623b95ca83351a827382903dc2d34e45e6e724511ae3d",
-      "bytes": 26923
+      "sha256": "c74721e38836468b33ef279416da7ad072f43b9bc7335356aa9ca004a54ac2c2",
+      "bytes": 26971
     },
     "source/payload/Harvester_K010_Renderer_G033.exe": {
       "sha256": "8584aa2d15f0055575283b1729e8a46b7f99c21516964b21407ebee17a6d185a",
@@ -1371,8 +1371,8 @@
       "bytes": 1168
     },
     "source/release/LIES_MICH.txt": {
-      "sha256": "a5dad581960db646754e4feba6edf285ebb613717985aaf4b32cc49985ee948d",
-      "bytes": 4322
+      "sha256": "ffd4d5782d2535438e920efcef393cd94d22cdb9e22c77b484f463dace378219",
+      "bytes": 4626
     },
     "source/requirements-build.txt": {
       "sha256": "eefb241d75acb720805e3ce8bb4496a755f3ae31f89a7ef04140b2bd4cd0c872",
@@ -1431,8 +1431,8 @@
       "bytes": 12517
     },
     "source/tools/developer/build_release_private.ps1": {
-      "sha256": "9123d383cbc9c2a64b00b7b4f9a16e42ace9bfbafec6da53a4d24af5aa7b3b23",
-      "bytes": 11514
+      "sha256": "a83b57ff98882f4b675cf7e7ba4d20db217c704b5a0ceaf61f74f307ca588711",
+      "bytes": 11571
     },
     "source/tools/developer/delta_core_proof.py": {
       "sha256": "669da7feb665dd27a685e5ff8feb412cbc705dcea2d84051e89e2eb3f3b00fd8",
@@ -1447,8 +1447,8 @@
       "bytes": 3471
     },
     "source/tools/developer/delta_onepass_installer.py": {
-      "sha256": "62de82a3ec46dedaf88b392e3dac6510516fa5ea588d5343fccef3c2cee090bb",
-      "bytes": 21975
+      "sha256": "5f596b1d6b48f72e4f1e37d8b27cccee84cdd6ee7fc32855962febf79154578a",
+      "bytes": 22993
     },
     "source/tools/developer/delta_onepass_wizard.py": {
       "sha256": "7bf575450276567acdc78ded355199bc82971bd3c6f5e458453aec9eb4c6ecd8",
@@ -1491,8 +1491,8 @@
       "bytes": 4762
     },
     "source/tools/developer/test_delta_onepass_installer.py": {
-      "sha256": "3e370af715ee898a6a94868ee1658ee128af6778331e7155e249bbdd97f3eec4",
-      "bytes": 16366
+      "sha256": "4a5e6132b4353012b48f035e2d955fff66c74f38bb632adae2490f77f0c6d551",
+      "bytes": 18228
     },
     "source/tools/developer/test_delta_onepass_wizard.py": {
       "sha256": "4a4d2f69ec2e34dc447328dfa3dacb831ad0a37f6bcba65a6ce4f7c6511b66ab",
@@ -1529,6 +1529,18 @@
     "source/tools/developer/variable_delta_poc.py": {
       "sha256": "39a6a63a16e2219baf2aacb83ab6e072ddeb29eec63185546a0426f152fc31a0",
       "bytes": 18776
+    },
+    "source/tools/developer/menu_finalizer.py": {
+      "sha256": "1749e947bbc80ac18ef5a149d44b189f8d3a6ab9fe64f43acaebeef503bdd6de",
+      "bytes": 14805
+    },
+    "source/tools/developer/menu_recipe.py": {
+      "sha256": "7d5884228ae57e59137687be6e1ea5d6a337085e4a2b197668434f1b46e002dc",
+      "bytes": 5289
+    },
+    "source/tools/developer/test_menu_finalizer.py": {
+      "sha256": "8524731164a79837e3a874865e2e24471069f29047220581470cdd7d1f5847bf",
+      "bytes": 9536
     }
   }
 }
