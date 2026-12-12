@@ -192,18 +192,20 @@ class DeltaWizardSafetyTests(unittest.TestCase):
 
     def test_redirected_cp1252_and_oem_streams_are_explicitly_utf8(self):
         for encoding in ("cp1252", "cp850", "ascii"):
-            with self.subTest(encoding=encoding):
-                with io.BytesIO() as raw:
-                    stream=io.TextIOWrapper(raw,encoding=encoding)
-                    try:
-                        onepass.configure_log_streams(stream, None)
-                        self.assertEqual(stream.encoding, "utf-8")
-                        stream.write("ÄÖÜäöüß\n")
-                        stream.flush()
-                        self.assertEqual(raw.getvalue(), "ÄÖÜäöüß\n".encode("utf-8"))
-                        self.assertEqual(wizard.decode_log_output(raw.getvalue()), "ÄÖÜäöüß\n")
-                    finally:
-                        stream.detach()
+            for newline in ("\n", "\r\n"):
+                with self.subTest(encoding=encoding, newline=newline):
+                    with io.BytesIO() as raw:
+                        stream=io.TextIOWrapper(raw,encoding=encoding,newline=newline)
+                        try:
+                            onepass.configure_log_streams(stream, None)
+                            self.assertEqual(stream.encoding, "utf-8")
+                            stream.write("ÄÖÜäöüß\n")
+                            stream.flush()
+                            expected="ÄÖÜäöüß"+newline
+                            self.assertEqual(raw.getvalue(), expected.encode("utf-8"))
+                            self.assertEqual(wizard.decode_log_output(raw.getvalue()), expected)
+                        finally:
+                            stream.detach()
 
     def test_unicode_progress_message_reaches_final_cd_step(self):
         for i in range(1,4):

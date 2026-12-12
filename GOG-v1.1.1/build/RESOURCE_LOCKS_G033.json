@@ -1495,8 +1495,8 @@
       "bytes": 18228
     },
     "source/tools/developer/test_delta_onepass_wizard.py": {
-      "sha256": "3c3aad6ff39e6132a959790c3fddded5cbde85ba2ecbb34bfa9a61f44ececf9f",
-      "bytes": 15621
+      "sha256": "f81f303d2a9bde555091735bfa4cbcc123831f16d936b878d8b146090f40367d",
+      "bytes": 15787
     },
     "source/tools/developer/test_delta_video_addon.py": {
       "sha256": "20f2b91f7ee8245081bc735536627490b838843c8213e11b19b0f5b8d0c55383",
