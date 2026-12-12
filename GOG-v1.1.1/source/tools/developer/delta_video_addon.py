@@ -32,7 +32,7 @@ from runtime.fst_subtitles import load_srt
 
 SCHEMA = "harvester-private-delta-video-addon-test-v1"
 NAME = shadow.TEST_TARGET_NAME
-STATE_TAG = "HARVESTER_PRIVATE_DELTA_VIDEO_ADDON_11PX_V2"
+STATE_TAG = "HARVESTER_PRIVATE_DELTA_VIDEO_ADDON_11PX_V3"
 MARKER = "DELTA_VIDEO_INSTALLATION_UNVOLLSTAENDIG.txt"
 WORKDIR = "_DELTA_VIDEO_ARBEITSVERZEICHNIS"
 EXPECTED_BASE = {
@@ -45,7 +45,7 @@ MODES = rc3.MODES
 DISC_NAMES = rc3.DISCS
 STARTERS = (
     "Harvester_Deutsch_ohne_Videountertitel.cmd",
-    "Harvester_Deutsch_mit_11px_Videountertiteln.cmd",
+    "Harvester_Deutsch_mit_Videountertiteln.cmd",
 )
 CONFIGS = (
     "dosbox_harvester_single_ohne_VideoUT.conf",
@@ -80,6 +80,15 @@ def validate_video_inputs(repo: Path) -> list[dict]:
         raise DeltaVideoError(str(exc)) from exc
 
 
+def reference_video_path(reference: Path, file: str) -> Path:
+    """The old public 11px starter has identical contents under its old name."""
+    p = reference / file
+    if (file == "Harvester_Deutsch_mit_Videountertiteln.cmd"
+            and not p.exists() and not p.is_symlink()):
+        return reference / "Harvester_Deutsch_mit_11px_Videountertiteln.cmd"
+    return p
+
+
 def validate_source_and_test_copy(source: Path, target: Path, repo: Path,
                                   reference: Path | None = None) -> tuple[Path, Path, Path | None]:
     """Read-only prerequisites and collision protection, including old RC3b."""
@@ -100,7 +109,7 @@ def validate_source_and_test_copy(source: Path, target: Path, repo: Path,
                 shadow.nested(src, ref) or shadow.nested(ref, src)):
             raise DeltaVideoError("Vergleichsordner darf sich nicht mit Original oder Ziel überschneiden")
         for file in (*EXPECTED_BASE, *VIDEO_FILES):
-            p = ref / file
+            p = reference_video_path(ref, file)
             if p.is_symlink() or not p.is_file():
                 raise DeltaVideoError("RC3b-Referenzdatei fehlt: " + file)
     for name, expected in EXPECTED_BASE.items():
@@ -216,7 +225,7 @@ def compare_video_reference(target: Path, reference: Path | None) -> dict[str, b
         return {}
     result = {}
     for file in VIDEO_FILES:
-        fresh, known = target / file, reference / file
+        fresh, known = target / file, reference_video_path(reference, file)
         if fresh.is_symlink() or not fresh.is_file() or known.is_symlink() or not known.is_file():
             raise DeltaVideoError("Fehlende Video-Datei im RC3b-Direktvergleich: " + file)
         result[file] = hash_file(fresh) == hash_file(known)

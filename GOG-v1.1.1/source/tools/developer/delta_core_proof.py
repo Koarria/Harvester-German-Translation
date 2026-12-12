@@ -22,7 +22,7 @@ CORE_FILES = frozenset({
     "HARVEST.EXE", "HARVEST.DAT", "HARVEST3.DAT", "HARVEST4.DAT",
     "goglog.ini", "Harvester_Deutsch_starten.cmd",
 })
-VIDEO_RELEASE = "HARVESTER_GOG_DEUTSCH_VIDEO_11PX_V2"
+VIDEO_RELEASE = "HARVESTER_GOG_DEUTSCH_VIDEO_11PX_V3"
 MAX_PROOF_BYTES = 8 * 1024 * 1024
 HEX_SHA = re.compile(r"[0-9a-f]{64}\Z")
 
@@ -67,7 +67,7 @@ def _progress_file(relative: str) -> bool:
         or relative in {
             "harvester_deutsch_ohne_videountertitel.cmd",
             "harvester_deutsch_mit_10px_videountertiteln.cmd",
-            "harvester_deutsch_mit_11px_videountertiteln.cmd",
+            "harvester_deutsch_mit_videountertiteln.cmd",
             "dosbox_harvester_single_ohne_videout.conf",
             "dosbox_harvester_single_10px.conf",
             "dosbox_harvester_single_11px.conf",

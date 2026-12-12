@@ -1,4 +1,4 @@
-name: U019a GOG 11px - Windows test build only
+name: U019b GOG 11px - Windows test build only
 on:
   push:
     branches: ['dev/gog-11px-u019a']
@@ -54,18 +54,29 @@ jobs:
               assert z.read(exe.name)==exe.read_bytes()
               assert z.read("LIES_MICH.txt")== (root/"source/release/LIES_MICH.txt").read_bytes()
               assert z.read("SHA256SUMS.txt").decode().split()[0]==h(exe.read_bytes())
-          out=pathlib.Path("U019a-output")
+          out=pathlib.Path("U019b-output")
           out.mkdir()
-          target=out/"Harvester_GOG_Deutsch_U019a_TEST.zip"
-          shutil.copyfile(original,target)
-          receipt={"source_commit":os.environ["GITHUB_SHA"],"baseline_commit":"878026c03c6b595cc3b4df6584dbab777b267c14","candidate":"U019a","setup_sha256":h(exe.read_bytes()),"package_sha256":h(target.read_bytes()),"payload_files_verified":len(expected),"windows_build_pass":True,"frozen_preflights_pass":True,"original_game_files_used":False,"ingame_test":False,"published":False}
-          (out/"U019a_CI_BUILD.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
+          target=original
+          with zipfile.ZipFile(original) as z:
+              for name in sorted(z.namelist()):
+                  (out/name).write_bytes(z.read(name))
+          assert set(p.name for p in out.iterdir())=={exe.name,"LIES_MICH.txt","SHA256SUMS.txt"}
+          receipt_dir=pathlib.Path("U019b-receipt")
+          receipt_dir.mkdir()
+          receipt={"source_commit":os.environ["GITHUB_SHA"],"baseline_commit":"878026c03c6b595cc3b4df6584dbab777b267c14","candidate":"U019b","setup_sha256":h(exe.read_bytes()),"package_sha256":h(target.read_bytes()),"payload_files_verified":len(expected),"windows_build_pass":True,"frozen_preflights_pass":True,"original_game_files_used":False,"ingame_test":False,"published":False}
+          (receipt_dir/"U019b_CI_BUILD.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
           print("PASS:",len(expected),"embedded payload files verified; TEST ONLY")
           '@ | python -
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@v4
         with:
-          name: Harvester-GOG-U019a-Windows-TEST
-          path: U019a-output/*
+          name: Harvester-GOG-U019b-Windows-TEST
+          path: U019b-output/*
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Harvester-GOG-U019b-Buildnachweis
+          path: U019b-receipt/U019b_CI_BUILD.json
           if-no-files-found: error
           retention-days: 14

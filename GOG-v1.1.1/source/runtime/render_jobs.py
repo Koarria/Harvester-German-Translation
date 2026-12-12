@@ -101,7 +101,7 @@ def render_all(sources: dict[str, Path], payload: Path, temp: Path,
         eta = f'ca. {remain//60}m {remain%60}s Restzeit' if processed else 'Restzeit unbekannt'
         status = 'aus Cache' if result['reused'] else 'neu gerendert und geprüft'
         log(f'Video {len(completed)}/{len(tasks)}: {result["film"]} '
-            f'(11 px, {status}; {result["seconds"]:.0f}s); {eta}')
+            f'({status}; {result["seconds"]:.0f}s); {eta}')
     if workers == 1:
         for item in tasks:
             report(render_one_task(item))

@@ -76,7 +76,7 @@ class DeltaVideoAddonTests(unittest.TestCase):
 
     def test_installed_video_release_marker_matches_proof_and_is_not_candidate(self):
         self.assertEqual(video.core_proof.VIDEO_RELEASE,
-                         "HARVESTER_GOG_DEUTSCH_VIDEO_11PX_V2")
+                         "HARVESTER_GOG_DEUTSCH_VIDEO_11PX_V3")
         self.assertIn(video.core_proof.VIDEO_RELEASE,
                       video.rc3.update_proof.__code__.co_consts)
         self.assertNotIn("TESTKANDIDAT",
@@ -169,6 +169,8 @@ class DeltaVideoAddonTests(unittest.TestCase):
     def test_original_create_launchers_reused_without_changing_saves(self):
         generated=video.rc3.create_launchers(self.target)
         self.assertEqual(len(generated),4)
+        self.assertTrue((self.target / "Harvester_Deutsch_mit_Videountertiteln.cmd").is_file())
+        self.assertFalse((self.target / "Harvester_Deutsch_mit_11px_Videountertiteln.cmd").exists())
         self.assertTrue(all(p.is_file() for p in generated))
         self.assertFalse((self.target / 'Harvester_Deutsch_mit_10px_Videountertiteln.cmd').exists())
         self.assertFalse((self.target / 'dosbox_harvester_single_10px.conf').exists())
@@ -190,6 +192,12 @@ class DeltaVideoAddonTests(unittest.TestCase):
             old.parent.mkdir(parents=True,exist_ok=True)
             new.write_bytes(data)
             old.write_bytes(data)
+        matches=video.compare_video_reference(self.target,self.ref)
+        self.assertEqual(len(matches),7)
+        self.assertTrue(all(matches.values()))
+        # Historical reference uses the old name; compare identical contents.
+        legacy = self.ref / "Harvester_Deutsch_mit_11px_Videountertiteln.cmd"
+        (self.ref / "Harvester_Deutsch_mit_Videountertiteln.cmd").rename(legacy)
         matches=video.compare_video_reference(self.target,self.ref)
         self.assertEqual(len(matches),7)
         self.assertTrue(all(matches.values()))

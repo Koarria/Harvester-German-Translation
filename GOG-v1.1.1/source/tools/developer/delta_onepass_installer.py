@@ -271,7 +271,7 @@ def perform(source:Path,bundle_path:Path,parent:Path,
             src,pack.read_bytes(),dest,audit.REPO/"payload"/core.CORE_EXE,ref)
     else:
         print("Unterbrochene Videobearbeitung wird sicher fortgesetzt ...",flush=True)
-    print("Erstelle deutsche Videountertitel für 66 Filme in 11 px ...",flush=True)
+    print("Erstelle deutsche Videountertitel für 66 Filme ...",flush=True)
     video_result=video.run_video_addon(src,dest,audit.REPO,records,ref,workers)
     result=make_report(core_result,video_result,proof,resume_video,continue_verified_core)
     folder=validate_report_location(src,dest,ref,report_dir)

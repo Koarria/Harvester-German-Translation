@@ -1,4 +1,4 @@
-HARVESTER – DEUTSCHE FANÜBERSETZUNG U019a-Teststand (GOG/DOSBox)
+HARVESTER – DEUTSCHE FANÜBERSETZUNG U019b-Teststand (GOG/DOSBox)
 =================================================================
 
 Inoffizielle, kostenlose deutsche Fanübersetzung für Harvester (1996),
@@ -7,14 +7,14 @@ erstellt für die unterstützte englische GOG-Version unter Windows.
 WAS IST ENTHALTEN?
 ------------------
 - Deutsche Spieltexte und Menüs sowie weitere übersetzte Spielinhalte.
-- Deutsche Untertitel für 66 Videosequenzen in 11 Pixel (Standard).
-- Zwei Startmöglichkeiten: mit 11-px-Videountertiteln oder ohne Videountertitel.
+- Deutsche Untertitel für 66 Videosequenzen.
+- Zwei Startmöglichkeiten: mit Videountertiteln (empfohlen) oder ohne Videountertitel.
 - Ein eigenständiger Windows-Installer. Eine Python-Installation ist nicht nötig.
 
 VORAUSSETZUNGEN
 ---------------
 - Eine eigene, unterstützte englische GOG-Installation von Harvester.
-- Für U019a eine neue deutsche Spielkopie aus der englischen Installation
+- Für U019b eine neue deutsche Spielkopie aus der englischen Installation
   erstellen; nicht über eine ältere deutsche Version installieren.
 - Windows und ausreichend freier Speicherplatz für eine getrennte Spielkopie.
 - Die EXE und die GOG-Spieldateien müssen lokal zugänglich sein.
@@ -47,8 +47,8 @@ SPIEL STARTEN
 -------------
 Im Ordner „Harvester GOG Deutsch“ liegen zwei Startdateien:
 
-Harvester_Deutsch_mit_11px_Videountertiteln.cmd (Standard)
-  Deutsche Spieltexte und deutsche Videountertitel in 11 Pixel.
+Harvester_Deutsch_mit_Videountertiteln.cmd (empfohlen)
+  Deutsche Spieltexte und deutsche Videountertitel.
 
 Harvester_Deutsch_ohne_Videountertitel.cmd
   Deutsche Spieltexte, englische Tonspur, keine deutschen Videountertitel.
@@ -59,8 +59,8 @@ weiter geladen werden.
 
 HINWEISE
 --------
-- U019a ist ein Entwicklungsstand auf Basis des veröffentlichten GOG-Patchers.
-  Die 11-px-Referenzen und die bisherige Übersetzung bleiben unverändert.
+- U019b ist ein Entwicklungsstand auf Basis des veröffentlichten GOG-Patchers.
+  Die freigegebenen Videountertitel und die bisherige Übersetzung bleiben unverändert.
   Vorhandene Installationen und alte 10-px-Dateien werden nicht gelöscht.
   Eine öffentliche Freigabe erfordert einen neuen Windows-Test.
 - Der ScummVM-Konverter ist nicht Bestandteil dieses Teststands und bleibt unverändert.

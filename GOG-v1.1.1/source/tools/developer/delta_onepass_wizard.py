@@ -53,7 +53,7 @@ def planned_target_label(parent: str) -> str:
 
 
 STARTER_HELP = (
-    "Harvester_Deutsch_mit_11px_Videountertiteln.cmd  – Video-UT mit 11 px (Standard)\n"
+    "Harvester_Deutsch_mit_Videountertiteln.cmd  – mit Videountertiteln (empfohlen)\n"
     "Harvester_Deutsch_ohne_Videountertitel.cmd  – deutsche Texte, ohne Video-UT"
 )
 
