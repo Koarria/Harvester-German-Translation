@@ -108,18 +108,18 @@ class TestPrivateOnePass(unittest.TestCase):
                                            self.bundle_proof,False)
                 self.assertFalse(result["is_python_free_player_installer"])
 
-    def test_strict_twelve_file_comparison_rejects_a_false(self):
+    def test_strict_seven_file_comparison_rejects_a_false(self):
         video=dict(self.fake_video)
         video["sha256_equal_to_existing_rc3b"]={p:True for p in onepass.video.VIDEO_FILES}
         video["sha256_equal_to_existing_rc3b"][onepass.video.VIDEO_FILES[-1]]=False
         with self.assertRaisesRegex(onepass.OnePassError,"RC3b-Vergleich"):
             onepass.make_report(self.base_report,video,self.bundle_proof,False)
 
-    def test_strict_twelve_file_comparison_accepts_all_true(self):
+    def test_strict_seven_file_comparison_accepts_all_true(self):
         video=dict(self.fake_video)
         video["sha256_equal_to_existing_rc3b"]={p:True for p in onepass.video.VIDEO_FILES}
         output=onepass.make_report(self.base_report,video,self.bundle_proof,False)
-        self.assertEqual(output["reference_video_sha256_matches"],12)
+        self.assertEqual(output["reference_video_sha256_matches"],7)
 
     def test_missing_or_unexpected_manifest_count_is_blocker(self):
         video=dict(self.fake_video)

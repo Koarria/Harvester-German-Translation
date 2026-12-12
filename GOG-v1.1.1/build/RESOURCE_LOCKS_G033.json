@@ -1491,8 +1491,8 @@
       "bytes": 4199
     },
     "source/tools/developer/test_delta_onepass_installer.py": {
-      "sha256": "e37576bf1ae7b83fad7f542bcf48eb513f6d2bc80ad26af6b08b0c52dd7044d8",
-      "bytes": 14929
+      "sha256": "93d4685dce503bb5430d0682ed64dd2cd11cf506bbfc360f0e647afa7d14e86c",
+      "bytes": 14926
     },
     "source/tools/developer/test_delta_onepass_wizard.py": {
       "sha256": "837dd21b30a62a056d62a37689f7d60b3a19ff0b7058dba8d5251c73de1be7a8",
