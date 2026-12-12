@@ -53,9 +53,8 @@ def planned_target_label(parent: str) -> str:
 
 
 STARTER_HELP = (
-    "Harvester_Deutsch_ohne_Videountertitel.cmd  – deutsche Texte, ohne Video-UT\n"
-    "Harvester_Deutsch_mit_10px_Videountertiteln.cmd  – Video-UT mit 10 px\n"
-    "Harvester_Deutsch_mit_11px_Videountertiteln.cmd  – Video-UT mit 11 px"
+    "Harvester_Deutsch_mit_11px_Videountertiteln.cmd  – Video-UT mit 11 px (Standard)\n"
+    "Harvester_Deutsch_ohne_Videountertitel.cmd  – deutsche Texte, ohne Video-UT"
 )
 
 
@@ -518,12 +517,12 @@ class DeltaWizard:
             )
             return
         self.finished_target = target
-        self.status.set("Installation abgeschlossen. Drei Spielstarter verfügbar.")
+        self.status.set("Installation abgeschlossen. Zwei Spielstarter verfügbar.")
         self.set_busy(False)
         messagebox.showinfo(
             "Harvester GOG Deutsch – Installation abgeschlossen",
             "Die neue Spielkopie liegt unter:\n" + str(target)
-            + "\n\nDrei Startmöglichkeiten:\n" + STARTER_HELP
+            + "\n\nZwei Startmöglichkeiten:\n" + STARTER_HELP
             + "\n\nVor dem Wechsel das Spiel beenden. "
               "Die Originalinstallation bleibt unverändert.",
             parent=self.root

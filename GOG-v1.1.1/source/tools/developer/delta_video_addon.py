@@ -32,7 +32,7 @@ from runtime.fst_subtitles import load_srt
 
 SCHEMA = "harvester-private-delta-video-addon-test-v1"
 NAME = shadow.TEST_TARGET_NAME
-STATE_TAG = "HARVESTER_PRIVATE_DELTA_VIDEO_ADDON_V1"
+STATE_TAG = "HARVESTER_PRIVATE_DELTA_VIDEO_ADDON_11PX_V2"
 MARKER = "DELTA_VIDEO_INSTALLATION_UNVOLLSTAENDIG.txt"
 WORKDIR = "_DELTA_VIDEO_ARBEITSVERZEICHNIS"
 EXPECTED_BASE = {
@@ -45,12 +45,10 @@ MODES = rc3.MODES
 DISC_NAMES = rc3.DISCS
 STARTERS = (
     "Harvester_Deutsch_ohne_Videountertitel.cmd",
-    "Harvester_Deutsch_mit_10px_Videountertiteln.cmd",
     "Harvester_Deutsch_mit_11px_Videountertiteln.cmd",
 )
 CONFIGS = (
     "dosbox_harvester_single_ohne_VideoUT.conf",
-    "dosbox_harvester_single_10px.conf",
     "dosbox_harvester_single_11px.conf",
 )
 OUTPUT_CDS = tuple(f"VideoUntertitel/{mode}/{cd}" for mode in MODES for cd in DISC_NAMES)
@@ -67,7 +65,7 @@ def sha(data: bytes) -> str:
 
 
 def validate_video_inputs(repo: Path) -> list[dict]:
-    """RC3b video-only preflight: 196 mapping rows/66 films/132 subtitle uses.
+    """RC3b video-only preflight: 98 active mapping rows/66 films/66 subtitle variants (196 historical reference rows).
 
     In contrast to rc3.payload_preflight(), deliberately never reads/needs the
     18 full payload/Daten/*.bin targets; those came from our private delta ZIP.
@@ -229,7 +227,7 @@ def compare_video_reference(target: Path, reference: Path | None) -> dict[str, b
 
 def run_video_addon(source: Path, target: Path, repo: Path, entries: list[dict],
                     reference: Path | None = None, workers: int | None = None) -> dict:
-    """Perform 132 renders + 6 video ISOs + 3 launchers on a known delta test."""
+    """Perform 66 renders + 3 video ISOs + 2 launchers on a known delta test."""
     if os.name != "nt":
         raise DeltaVideoError("Die Videountertitel-Installation erfordert Windows")
     if workers is not None and not 1 <= workers <= 4:
@@ -250,8 +248,8 @@ def run_video_addon(source: Path, target: Path, repo: Path, entries: list[dict],
         reference_hashes = {row["film_id"]: row["source_sha256"] for row in entries}
         reports = rc3.render_all(films, repo / "payload", temp, reference_hashes,
                                  requested_workers=workers, log=rc3.log)
-        if len(films) != 66 or len(reports) != 132:
-            raise DeltaVideoError("Video-Rendering nicht vollständig (66/132)")
+        if len(films) != 66 or len(reports) != 66:
+            raise DeltaVideoError("Video-Rendering nicht vollständig (66/66)")
         built = []
         cd_hashes = {}
         for mode in MODES:
@@ -265,11 +263,11 @@ def run_video_addon(source: Path, target: Path, repo: Path, entries: list[dict],
                 )
                 built.append(out)
                 cd_hashes[out] = h
-        if len(built) != 6 or any(not x.is_file() for x in built):
-            raise DeltaVideoError("Nicht alle sechs Untertitel-CDs erstellt")
+        if len(built) != 3 or any(not x.is_file() for x in built):
+            raise DeltaVideoError("Nicht alle drei Untertitel-CDs erstellt")
         generated = rc3.create_launchers(target)
-        if len(generated) != 6:
-            raise DeltaVideoError("Nicht genau drei Starter und drei DOSBox-Konfigurationen")
+        if len(generated) != 4:
+            raise DeltaVideoError("Nicht genau zwei Starter und zwei DOSBox-Konfigurationen")
         reference_checks = compare_video_reference(target, reference)
         rc3.update_proof(target, generated + built, reports,
                          precalculated_hashes=cd_hashes)
@@ -295,8 +293,8 @@ def run_video_addon(source: Path, target: Path, repo: Path, entries: list[dict],
             "video_original_sources": len(films),
             "subtitle_rendered_variants": len(reports),
             "video_iso_image_count": len(built),
-            "launcher_count": 3,
-            "launcher_config_count": 3,
+            "launcher_count": 2,
+            "launcher_config_count": 2,
             "manifest_fst_locations": len(entries),
             "files_sha256": generated_hashes,
             "sha256_equal_to_existing_rc3b": reference_checks,
@@ -345,7 +343,7 @@ def main() -> int:
         )
         verify_original_source(source, repo)
         if not args.execute_video_test:
-            print("VIDEO-PREFLIGHT PASS: 66 Filme/132 SRT-Varianten/196 ISO-Ziele; Delta-Core-Basis 4/4 PASS.")
+            print("VIDEO-PREFLIGHT PASS: 66 Filme/66 SRT-Varianten/98 ISO-Ziele; Delta-Core-Basis 4/4 PASS.")
             print("Kein Spielordner wurde verändert. Für Video-Test explizit --execute-video-test.")
             return 0
         folder = audit.valid_report_directory(args.output_dir, source)
@@ -364,7 +362,7 @@ def main() -> int:
         # has been safely written; failed report output leaves a resumable marker.
         video_marker(target).unlink()
         shutil.rmtree(target / WORKDIR, ignore_errors=True)
-        print("DELTA-VIDEO-FULL-TEST PASS: 66 Filme, 132 Varianten, 6 CDs, 3 Startmodi.")
+        print("DELTA-VIDEO-FULL-TEST PASS: 66 Filme, 66 Varianten, 3 CDs, 2 Startmodi.")
         if report["sha256_equal_to_existing_rc3b"]:
             print("Video-/Starter-Dateien mit der bisherigen RC3b per SHA-256 verglichen: PASS.")
         print("Nur diesen technischen JSON-Bericht hochladen:", out)

@@ -1,6 +1,6 @@
 {
-  "stage": "GOG_v1.1.1_PUBLIC_CI_BUILD",
-  "baseline_commit": "f4dc49bda935ff1763679a4bcaf67b20803d8228",
+  "stage": "GOG_U019a_11PX_DEVELOPMENT_CANDIDATE",
+  "baseline_commit": "878026c03c6b595cc3b4df6584dbab777b267c14",
   "files": {
     ".gitattributes": {
       "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
@@ -51,8 +51,8 @@
       "bytes": 265
     },
     "source/installer.py": {
-      "sha256": "86aac912d4a41343ad9db5167fd411d026d9091a8e86db836145afe064281c5c",
-      "bytes": 27160
+      "sha256": "bfe58f4b441a44f67d0e912f31a9d0fbe98bc6da1f6bf6a64e91c9c17b8d5f2c",
+      "bytes": 26776
     },
     "source/payload/Harvester_K010_Renderer_G033.exe": {
       "sha256": "8584aa2d15f0055575283b1729e8a46b7f99c21516964b21407ebee17a6d185a",
@@ -1371,8 +1371,8 @@
       "bytes": 1168
     },
     "source/release/LIES_MICH.txt": {
-      "sha256": "41c1a05e5601e3fe500a55d7acaf4d538c00bdc2ef180eac036acf7430420766",
-      "bytes": 4376
+      "sha256": "306a3688e0473e90cb4ed1d368ffe9b0ee5de97a4d05c48bbd231408abdd7bcc",
+      "bytes": 4356
     },
     "source/requirements-build.txt": {
       "sha256": "eefb241d75acb720805e3ce8bb4496a755f3ae31f89a7ef04140b2bd4cd0c872",
@@ -1407,16 +1407,16 @@
       "bytes": 7277
     },
     "source/runtime/g033_k010_renderer.py": {
-      "sha256": "cb9325e9a3f03573f793d6abc7287d09c3ed14f83b3881dc76d259cabe7648a7",
-      "bytes": 5877
+      "sha256": "4d64444654bc95c737b7a6da476d0754856d8e4e8903aecaaffa5260c189d603",
+      "bytes": 6105
     },
     "source/runtime/harvester_iso.py": {
       "sha256": "da03d10dfc1cc1105e243051cd0fde7de3619b2abb78556ec68354a401d2a725",
       "bytes": 8753
     },
     "source/runtime/render_jobs.py": {
-      "sha256": "c3cf8013b3f075f4dc3830324b1e0b05ee97b5edc7b476446dc25975215dcc12",
-      "bytes": 6236
+      "sha256": "46e35b013c5db2c208a5f4fd5ccd872ed2eaaff8621633736aa0457b87bdaaf0",
+      "bytes": 6186
     },
     "source/src/windows/DeutschPatcher.cs": {
       "sha256": "800cb3be1b1f2d1ed663c1bba74193139e3a09af6e035a46af6ed7d24882023e",
@@ -1435,8 +1435,8 @@
       "bytes": 11213
     },
     "source/tools/developer/delta_core_proof.py": {
-      "sha256": "fb5409ca082eb755a8c43172bff8a158bf2fbc17f221c1731d2195c954f1bf20",
-      "bytes": 6392
+      "sha256": "4ef52982aa98161930d3ddeca40abd5cd1a1d3f207bbb87dba080dfc12bd2d6d",
+      "bytes": 6397
     },
     "source/tools/developer/delta_core_shadow_installer.py": {
       "sha256": "368f7986524db9a38b0e76b3bb1f30cccc4d7967e4e559fcae8daaf1fc16abc5",
@@ -1447,16 +1447,16 @@
       "bytes": 3471
     },
     "source/tools/developer/delta_onepass_installer.py": {
-      "sha256": "1c7a1070ce57fec0da74994a779516bb384fca09a619cd6a765121bd914a3dd6",
-      "bytes": 21409
+      "sha256": "b2194464d238946dea3934d2875b020fd1a46f822088dc81425bbc4f5aa4e79b",
+      "bytes": 21422
     },
     "source/tools/developer/delta_onepass_wizard.py": {
-      "sha256": "a49036072fc7b05205d433fc2907c3e822c95350c582dbad61940d11f1c8e91f",
-      "bytes": 24204
+      "sha256": "955b8882d96d4c3b77611e0e9cff69076bcb47ca97695fc2790c3db5bf9143e7",
+      "bytes": 24135
     },
     "source/tools/developer/delta_video_addon.py": {
-      "sha256": "e1d4c6a90d5465470b093e373d13903bc3731add96f95291d532011e359a6875",
-      "bytes": 19540
+      "sha256": "fde35b12651b1d110cd009adf8cb079de85d96c770bb16a999ba344458ffc4aa",
+      "bytes": 19483
     },
     "source/tools/developer/originalvergleich_gog.py": {
       "sha256": "500c8e264c2dea1e43a1850f266dbc03fcdcb3320c5cc99f4dc5e66d28cf736f",
@@ -1487,24 +1487,24 @@
       "bytes": 5584
     },
     "source/tools/developer/test_delta_onepass_frozen.py": {
-      "sha256": "b3990b2a61ec184c9e23bd3d8c9c4ae0d04552e8c198954947fe9b914b2ebbd9",
-      "bytes": 4201
+      "sha256": "99d7b1e29248c2a59257c5e20535854d35a019aad213c44e4b0910b45665fe4f",
+      "bytes": 4199
     },
     "source/tools/developer/test_delta_onepass_installer.py": {
-      "sha256": "15d23326571b47eaaa14d2c1612816416bbc219db71cd0677e40204ae2f244c5",
-      "bytes": 14943
+      "sha256": "e37576bf1ae7b83fad7f542bcf48eb513f6d2bc80ad26af6b08b0c52dd7044d8",
+      "bytes": 14929
     },
     "source/tools/developer/test_delta_onepass_wizard.py": {
       "sha256": "837dd21b30a62a056d62a37689f7d60b3a19ff0b7058dba8d5251c73de1be7a8",
       "bytes": 13190
     },
     "source/tools/developer/test_delta_video_addon.py": {
-      "sha256": "4bfed35cbaa8865832d79c9d1ba227d8d6e82e099cbf5b0005f2b83a76e03376",
-      "bytes": 13089
+      "sha256": "ddc936529d693853bad4a5cc5552c8a04d5f34709a1f88ad9f4570e64076189b",
+      "bytes": 13346
     },
     "source/tools/developer/test_g033_integration.py": {
-      "sha256": "cb4af346ba7ce36bff4de0a2d6b0648fd83a2872a5ab17d85fcb3c35b20f2851",
-      "bytes": 1752
+      "sha256": "5c7fc279e7b44ae8929d0efd2867073f078f2275ce708988764ecf78dd134d61",
+      "bytes": 1819
     },
     "source/tools/developer/test_originalvergleich_gog.py": {
       "sha256": "b2c2d3a71d48ec06e3853d54516072f8b708febb86fa786cd8ac3424fadc7881",

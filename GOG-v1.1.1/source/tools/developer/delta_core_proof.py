@@ -22,7 +22,7 @@ CORE_FILES = frozenset({
     "HARVEST.EXE", "HARVEST.DAT", "HARVEST3.DAT", "HARVEST4.DAT",
     "goglog.ini", "Harvester_Deutsch_starten.cmd",
 })
-VIDEO_RELEASE = "HARVESTER_GOG_DEUTSCH_VIDEO_V1"
+VIDEO_RELEASE = "HARVESTER_GOG_DEUTSCH_VIDEO_11PX_V2"
 MAX_PROOF_BYTES = 8 * 1024 * 1024
 HEX_SHA = re.compile(r"[0-9a-f]{64}\Z")
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Harvester GOG German installer RC3 with adaptive, resumable FST rendering.
 
-Retains RC2a's tested FIX2 core patcher and original files; renders both
-subtitle sizes from one decode, parallel only if CPU and free RAM permit.
+Retains RC2a's tested FIX2 core patcher and original files; renders the
+subtitle output in 11 px, parallel only if CPU and free RAM permit.
 """
 from __future__ import annotations
 import argparse
@@ -28,8 +28,8 @@ from runtime.render_jobs import render_all
 from runtime.g033_k010_renderer import preflight as g033_video_preflight
 
 TARGET_NAME = 'Harvester GOG Deutsch'
-MODES = ('10px', '11px')
-STATE_TAG = 'HARVESTER_GOG_DEUTSCH_PYTHON_LOCAL_RENDER_RC3'
+MODES = ('11px',)
+STATE_TAG = 'HARVESTER_GOG_DEUTSCH_PYTHON_LOCAL_RENDER_11PX_V2'
 DISCS = ('HARVEST.DAT', 'HARVEST3.DAT', 'HARVEST4.DAT')
 RULES_HASH = '9b4262f270ab65e1e3dd346f6809ad52b95b135c1aca89bd9008b72f87d5cb1c'
 MANIFEST_HASH = '6228ad6bca1cd380acfd3943b37aea654b0cebdd10261570cf2998c293087dd1'
@@ -215,11 +215,10 @@ def create_launchers(target: Path) -> list[Path]:
     text = raw.decode('cp1252')
     tag = 'imgmount d -t iso -fs iso "..\\HARVEST.DAT" "..\\HARVEST3.DAT" "..\\HARVEST4.DAT"'
     if text.count(tag) != 1 or 'mount C "..\\cloud_saves" -t overlay' not in text or 'harvest.exe' not in text:
-        raise ValueError('Unbekannte GOG DOSBox-Konfiguration; kein sicherer Drei-Modus-Start')
+        raise ValueError('Unbekannte GOG DOSBox-Konfiguration; kein sicherer Zwei-Modus-Start')
     generated = []
     for mode, name, conf in (
         ('', 'Harvester_Deutsch_ohne_Videountertitel.cmd', 'dosbox_harvester_single_ohne_VideoUT.conf'),
-        ('10px', 'Harvester_Deutsch_mit_10px_Videountertiteln.cmd','dosbox_harvester_single_10px.conf'),
         ('11px', 'Harvester_Deutsch_mit_11px_Videountertiteln.cmd','dosbox_harvester_single_11px.conf')
     ):
         mount = tag if not mode else ('imgmount d -t iso -fs iso '
@@ -255,7 +254,7 @@ def update_proof(target: Path, generated: list[Path], reports: list[dict],
     proof = tree.getroot()
     if proof.tag != 'HarvesterDeutschInstallation':
         raise ValueError('Unbekanntes FIX2-Prüfnachweisformat')
-    if proof.attrib.get('video_untertitel_release') == 'HARVESTER_GOG_DEUTSCH_VIDEO_V1':
+    if proof.attrib.get('video_untertitel_release') == 'HARVESTER_GOG_DEUTSCH_VIDEO_11PX_V2':
         registered = {node.attrib.get('pfad','').replace('\\', '/').casefold(): node.attrib.get('sha256')
                       for node in proof.findall('Datei')}
         for item in generated:
@@ -293,17 +292,17 @@ def update_proof(target: Path, generated: list[Path], reports: list[dict],
         raise ValueError('Legacy-Starter nicht im FIX2-Prüfnachweis')
     generated.append(archived)
     qa_path = video_root / 'LOKALE_RENDER_QA.json'
-    qa_path.write_text(json.dumps({'release':'HARVESTER_GOG_DEUTSCH_VIDEO_V1',
+    qa_path.write_text(json.dumps({'release':'HARVESTER_GOG_DEUTSCH_VIDEO_11PX_V2',
                                    'date': datetime.now().isoformat(timespec='seconds'),
-                                   'films':66, 'variant_render_jobs':132,
-                                   'iso_fst_positions':196,
+                                   'films':66, 'variant_render_jobs':66,
+                                   'iso_fst_positions':98,
                                    'qa':reports}, ensure_ascii=False, indent=2), 'utf-8')
     generated.append(qa_path)
     for item in generated:
         e = ET.SubElement(proof,'Datei')
         e.set('pfad', str(item.relative_to(target)).replace('/', os.sep))
         e.set('sha256', precalculated_hashes[item] if precalculated_hashes and item in precalculated_hashes else hash_file(item))
-    proof.set('video_untertitel_release','HARVESTER_GOG_DEUTSCH_VIDEO_V1')
+    proof.set('video_untertitel_release','HARVESTER_GOG_DEUTSCH_VIDEO_11PX_V2')
     temp = proof_path.with_suffix('.xml.new')
     tree.write(temp, encoding='utf-8', xml_declaration=True)
     os.replace(temp, proof_path)
@@ -315,14 +314,12 @@ def launch_guide(target: Path) -> str:
             "==================================\n\n"
             "Installation abgeschlossen.\n\n"
             "Installierter Spielordner:\n" + str(target) + "\n\n"
-            "Zum Starten im Spielordner eine dieser drei CMD-Dateien doppelklicken:\n\n"
-            "  1. Harvester_Deutsch_ohne_Videountertitel.cmd\n"
-            "     Deutsche Spieltexte, keine Videountertitel.\n\n"
-            "  2. Harvester_Deutsch_mit_10px_Videountertiteln.cmd\n"
-            "     Deutsche Spieltexte und Videountertitel (10 Pixel).\n\n"
-            "  3. Harvester_Deutsch_mit_11px_Videountertiteln.cmd\n"
+            "Zum Starten im Spielordner eine dieser zwei CMD-Dateien doppelklicken:\n\n"
+            "  1. Harvester_Deutsch_mit_11px_Videountertiteln.cmd (Standard)\n"
             "     Deutsche Spieltexte und Videountertitel (11 Pixel).\n\n"
-            "Alle drei Varianten nutzen denselben cloud_saves-Spielstandordner.\n"
+            "  2. Harvester_Deutsch_ohne_Videountertitel.cmd\n"
+            "     Deutsche Spieltexte, keine Videountertitel.\n\n"
+            "Beide Varianten nutzen denselben cloud_saves-Spielstandordner.\n"
             "Vor dem Wechsel der Startvariante das Spiel ganz beenden.\n"
             "Die englische GOG-Originalinstallation bleibt unveraendert.\n")
 
@@ -340,9 +337,8 @@ def notify_success(target: Path) -> None:
             + "Spielordner:\n" + str(target) + "\n\n"
             + "Zum Spielen im Spielordner eine dieser CMD-Dateien starten:\n\n"
             + "Harvester_Deutsch_ohne_Videountertitel.cmd\n"
-            + "Harvester_Deutsch_mit_10px_Videountertiteln.cmd\n"
             + "Harvester_Deutsch_mit_11px_Videountertiteln.cmd\n\n"
-            + "Die drei Varianten verwenden gemeinsame Spielstaende.\n\n"
+            + "Beide Varianten verwenden gemeinsame Spielstaende.\n\n"
             + "Spielordner jetzt im Explorer oeffnen?")
     try:
         import tkinter as tk
@@ -480,12 +476,11 @@ def install(source: Path, target: Path, root: Path, records: list[dict],
         update_proof(target, created, all_reports, precalculated_hashes=checked_hashes)
         write_start_guide(target)
         marker.unlink()
-        log('PASS: Spielkopie, 132 eigene FST-Renderings, 6 ISO-Abbilder, 3 Spielstarter.')
+        log('PASS: Spielkopie, 66 eigene FST-Renderings, 3 ISO-Abbilder, 2 Spielstarter.')
         log('Installiert: ' + str(target))
         log('\n' + '=' * 66)
         log('SPIELSTART: Die folgenden CMD-Dateien liegen direkt im Spielordner:')
         for starter in ('Harvester_Deutsch_ohne_Videountertitel.cmd',
-                        'Harvester_Deutsch_mit_10px_Videountertiteln.cmd',
                         'Harvester_Deutsch_mit_11px_Videountertiteln.cmd'):
             log('  ' + starter)
         log('Spielordner: ' + str(target))

@@ -1,5 +1,5 @@
-HARVESTER – DEUTSCHE FANÜBERSETZUNG v1.1.1 (GOG/DOSBox)
-======================================================
+HARVESTER – DEUTSCHE FANÜBERSETZUNG U019a-Teststand (GOG/DOSBox)
+=================================================================
 
 Inoffizielle, kostenlose deutsche Fanübersetzung für Harvester (1996),
 erstellt für die unterstützte englische GOG-Version unter Windows.
@@ -7,14 +7,14 @@ erstellt für die unterstützte englische GOG-Version unter Windows.
 WAS IST ENTHALTEN?
 ------------------
 - Deutsche Spieltexte und Menüs sowie weitere übersetzte Spielinhalte.
-- Deutsche Untertitel für 66 Videosequenzen, wahlweise in 10 oder 11 Pixel.
-- Drei Startmöglichkeiten: ohne Videountertitel, mit 10 px oder mit 11 px.
+- Deutsche Untertitel für 66 Videosequenzen in 11 Pixel (Standard).
+- Zwei Startmöglichkeiten: mit 11-px-Videountertiteln oder ohne Videountertitel.
 - Ein eigenständiger Windows-Installer. Eine Python-Installation ist nicht nötig.
 
 VORAUSSETZUNGEN
 ---------------
 - Eine eigene, unterstützte englische GOG-Installation von Harvester.
-- Für v1.1.1 eine neue deutsche Spielkopie aus der englischen Installation
+- Für U019a eine neue deutsche Spielkopie aus der englischen Installation
   erstellen; nicht über eine ältere deutsche Version installieren.
 - Windows und ausreichend freier Speicherplatz für eine getrennte Spielkopie.
 - Die EXE und die GOG-Spieldateien müssen lokal zugänglich sein.
@@ -45,16 +45,13 @@ abgewiesen, nicht automatisch konvertiert.
 
 SPIEL STARTEN
 -------------
-Im Ordner „Harvester GOG Deutsch“ liegen drei Dateien:
+Im Ordner „Harvester GOG Deutsch“ liegen zwei Startdateien:
+
+Harvester_Deutsch_mit_11px_Videountertiteln.cmd (Standard)
+  Deutsche Spieltexte und deutsche Videountertitel in 11 Pixel.
 
 Harvester_Deutsch_ohne_Videountertitel.cmd
   Deutsche Spieltexte, englische Tonspur, keine deutschen Videountertitel.
-
-Harvester_Deutsch_mit_10px_Videountertiteln.cmd
-  Deutsche Spieltexte und deutsche Videountertitel in 10 Pixel.
-
-Harvester_Deutsch_mit_11px_Videountertiteln.cmd
-  Deutsche Spieltexte und deutsche Videountertitel in 11 Pixel.
 
 Vor dem Wechsel zwischen den Startmöglichkeiten das Spiel vollständig
 beenden. Bestehende Spielstände konnten in der getesteten GOG-Installation
@@ -62,11 +59,11 @@ weiter geladen werden.
 
 HINWEISE
 --------
-- Das öffentliche Setup wird in GitHub Actions aus den geprüften
-  G038b-Produktionsressourcen neu gebaut. Die EXE-Prüfsumme kann sich vom
-  lokal getesteten Kandidaten unterscheiden. Quellstand und Buildnachweis
-  sind beim GitHub-Release verlinkt.
-- Für ScummVM den passenden Konverter v1.1.1 mit GOG v1.1.1 verwenden.
+- U019a ist ein Entwicklungsstand auf Basis des veröffentlichten GOG-Patchers.
+  Die 11-px-Referenzen und die bisherige Übersetzung bleiben unverändert.
+  Vorhandene Installationen und alte 10-px-Dateien werden nicht gelöscht.
+  Eine öffentliche Freigabe erfordert einen neuen Windows-Test.
+- Der ScummVM-Konverter ist nicht Bestandteil dieses Teststands und bleibt unverändert.
 - C044 und OVERNITE wurden im G038b-Testpatch in GOG freigegeben.
 - Die gesprochene englische Originalvertonung bleibt erhalten.
 - Die Videountertitel geben die gesprochenen Worte wieder. Nicht sämtliche

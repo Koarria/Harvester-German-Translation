@@ -17,7 +17,7 @@ class FrozenShellTests(unittest.TestCase):
         capture=io.StringIO()
         with redirect_stdout(capture):
             result=onepass.packaged_preflight()
-        self.assertEqual(result["manifest_locations"],196)
+        self.assertEqual(result["manifest_locations"],98)
         self.assertEqual(result["film_count"],66)
         self.assertFalse(result["legal_clearance"])
         self.assertIn("Quellcode-Vorprüfung PASS",capture.getvalue())
@@ -42,7 +42,7 @@ class FrozenShellTests(unittest.TestCase):
             mock.patch.object(onepass.core,"hash_file",side_effect=hashed),
             mock.patch.object(onepass.core,"check_verified_core"),
             mock.patch.object(onepass.video,"validate_video_inputs",
-                return_value=[{"film_id":f"F{i%66:03d}"} for i in range(196)])
+                return_value=[{"film_id":f"F{i%66:03d}"} for i in range(98)])
         )
 
     def test_synthetic_frozen_payload_without_full_fix2_targets_passes(self):

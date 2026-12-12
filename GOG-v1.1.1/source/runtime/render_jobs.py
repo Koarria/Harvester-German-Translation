@@ -10,7 +10,7 @@ import os
 import struct
 import time
 
-from .dual_renderer import render_both, sha256_file, valid_cached, MODES
+from .g033_k010_renderer import MODES
 
 
 def available_memory() -> int | None:
@@ -44,7 +44,7 @@ def choose_workers(cpu: int | None, free_ram: int | None, largest_fst: int,
                    requested: int | None = None) -> int:
     """Bounded 1-4 worker policy: no machine needs a high-end CPU or much RAM.
 
-    Source, both outputs and intermediate frames coexist in one worker, so a
+    Source, output and intermediate frames coexist in one worker, so a
     job reserve scales with movie size. Always keep at least 1.5 GiB free for Windows + the foreground app.
     """
     if requested is not None and not 1 <= requested <= 4:
@@ -101,7 +101,7 @@ def render_all(sources: dict[str, Path], payload: Path, temp: Path,
         eta = f'ca. {remain//60}m {remain%60}s Restzeit' if processed else 'Restzeit unbekannt'
         status = 'aus Cache' if result['reused'] else 'neu gerendert und geprüft'
         log(f'Video {len(completed)}/{len(tasks)}: {result["film"]} '
-            f'(10/11 px, {status}; {result["seconds"]:.0f}s); {eta}')
+            f'(11 px, {status}; {result["seconds"]:.0f}s); {eta}')
     if workers == 1:
         for item in tasks:
             report(render_one_task(item))
@@ -128,6 +128,6 @@ def render_all(sources: dict[str, Path], payload: Path, temp: Path,
                             'frames': item['reports'][mode]['frames'],
                             'subtitle_cues': item['reports'][mode]['cues'],
                             'qa_verification': item['reports'][mode]['verification']})
-    log(f'RC3: 132 Varianten geprüft in {round(time.monotonic()-begin)} Sekunden '
-        f'({sum(x["reused"] for x in completed)} Film-Paare aus Cache).')
+    log(f'RC3: 66 Varianten geprüft in {round(time.monotonic()-begin)} Sekunden '
+        f'({sum(x["reused"] for x in completed)} Filme aus Cache).')
     return reports

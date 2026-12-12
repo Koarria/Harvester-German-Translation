@@ -39,11 +39,11 @@ class TestPrivateOnePass(unittest.TestCase):
             "source_gog_original_sha256_unchanged": True,
             "delta_core_base_sha256_unchanged": True,
             "video_original_sources": 66,
-            "subtitle_rendered_variants": 132,
-            "video_iso_image_count": 6,
-            "launcher_count": 3,
-            "launcher_config_count": 3,
-            "manifest_fst_locations": 196,
+            "subtitle_rendered_variants": 66,
+            "video_iso_image_count": 3,
+            "launcher_count": 2,
+            "launcher_config_count": 2,
+            "manifest_fst_locations": 98,
             "files_sha256": {p: "a"*64 for p in onepass.video.VIDEO_FILES},
             "sha256_equal_to_existing_rc3b": {},
             "patched_exe_sha256": "b"*64,
@@ -82,7 +82,7 @@ class TestPrivateOnePass(unittest.TestCase):
         output=onepass.make_report(self.base_report,self.fake_video,self.bundle_proof,False)
         self.assertEqual(output["bundle_variants_verified"],35)
         self.assertEqual(output["iso_xfile_uses_verified"],85)
-        self.assertEqual(output["video_result"]["subtitle_rendered_variants"],132)
+        self.assertEqual(output["video_result"]["subtitle_rendered_variants"],66)
         self.assertTrue(output["is_new_full_delta_installation_from_one_start"])
         self.assertFalse(output["is_python_free_player_installer"])
         self.assertNotIn("legal_clearance", output)
@@ -123,7 +123,7 @@ class TestPrivateOnePass(unittest.TestCase):
 
     def test_missing_or_unexpected_manifest_count_is_blocker(self):
         video=dict(self.fake_video)
-        video["subtitle_rendered_variants"]=131
+        video["subtitle_rendered_variants"]=65
         with self.assertRaisesRegex(onepass.OnePassError,"unvollständig"):
             onepass.make_report(self.base_report,video,self.bundle_proof,False)
 
@@ -280,11 +280,11 @@ class TestPrivateOnePass(unittest.TestCase):
         self.assertFalse(out["resumed_video_only"])
         self.assertFalse(onepass.video.video_marker(self.dest).exists())
 
-    def test_pinned_rc3b_video_manifest_66_132_196_still_passes(self):
+    def test_pinned_rc3b_video_manifest_66_66_98_still_passes(self):
         records=onepass.video.validate_video_inputs(onepass.audit.REPO)
-        self.assertEqual(len(records),196)
+        self.assertEqual(len(records),98)
         self.assertEqual(len({r["film_id"] for r in records}),66)
-        self.assertEqual(set(r["mode"] for r in records),{"10px","11px"})
+        self.assertEqual(set(r["mode"] for r in records),{"11px"})
 
 
 if __name__=="__main__":

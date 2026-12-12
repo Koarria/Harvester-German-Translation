@@ -174,11 +174,11 @@ def make_report(core_result: dict|None,video_result: dict,
     video_safe={k:video_result[k] for k in keys}
     if (not video_safe["real_video_addon_test"] or
         video_safe["video_original_sources"]!=66 or
-        video_safe["subtitle_rendered_variants"]!=132 or
-        video_safe["video_iso_image_count"]!=6 or
-        video_safe["launcher_count"]!=3 or
-        video_safe["launcher_config_count"]!=3 or
-        video_safe["manifest_fst_locations"]!=196 or
+        video_safe["subtitle_rendered_variants"]!=66 or
+        video_safe["video_iso_image_count"]!=3 or
+        video_safe["launcher_count"]!=2 or
+        video_safe["launcher_config_count"]!=2 or
+        video_safe["manifest_fst_locations"]!=98 or
         set(video_safe["files_sha256"])!=set(video.VIDEO_FILES) or
         not video_safe["source_gog_original_sha256_unchanged"] or
         not video_safe["delta_core_base_sha256_unchanged"] or
@@ -271,7 +271,7 @@ def perform(source:Path,bundle_path:Path,parent:Path,
             src,pack.read_bytes(),dest,audit.REPO/"payload"/core.CORE_EXE,ref)
     else:
         print("Unterbrochene Videobearbeitung wird sicher fortgesetzt ...",flush=True)
-    print("Erstelle deutsche Videountertitel für 66 Filme in zwei Schriftgrößen ...",flush=True)
+    print("Erstelle deutsche Videountertitel für 66 Filme in 11 px ...",flush=True)
     video_result=video.run_video_addon(src,dest,audit.REPO,records,ref,workers)
     result=make_report(core_result,video_result,proof,resume_video,continue_verified_core)
     folder=validate_report_location(src,dest,ref,report_dir)
@@ -296,7 +296,7 @@ def packaged_preflight() -> dict:
     """Read-only self-test, even on GitHub CI without any proprietary GOG ISO.
 
     Deliberately verifies ONLY the four narrowly required payload components:
-    original FIX2 rules, video manifest, native FIX2 patcher, and 132 SRT uses.
+    original FIX2 rules, video manifest, native FIX2 patcher, and 66 active 11px SRT variants.
     The 18 complete FIX2 .bin targets must never be packed into a frozen EXE.
     """
     payload=REPO_ROOT/"payload"
@@ -312,14 +312,14 @@ def packaged_preflight() -> dict:
         raise OnePassError("Bundled VideoManifest-SHA-256 stimmt nicht")
     core.check_verified_core(native)
     rows=video.validate_video_inputs(REPO_ROOT)
-    if len(rows)!=196 or len({r["film_id"] for r in rows})!=66:
-        raise OnePassError("Nicht 66 Filme/196 Positionen im Bundle vorhanden")
+    if len(rows)!=98 or len({r["film_id"] for r in rows})!=66:
+        raise OnePassError("Nicht 66 Filme/98 Positionen im Bundle vorhanden")
     embedded_pack = embedded.embedded_bundle_path(REPO_ROOT)
     if embedded_pack is not None:
         print("EIN-DATEI-BUNDLE-PREFLIGHT PASS: lokal eingebautes Delta mit SHA-256 und ZIP-Struktur geprüft.")
     if getattr(sys,"frozen",False) and (payload/"Daten").exists():
         raise OnePassError("UNZULÄSSIGE vollständige FIX2-Binärpayload in EXE")
-    print("EXE-/PAKET-PREFLIGHT: Originalregeln, VideoManifest, native EXE und 132 SRT PASS.")
+    print("EXE-/PAKET-PREFLIGHT: Originalregeln, VideoManifest, native EXE und 66 aktive 11-px-Varianten PASS.")
     if getattr(sys, "frozen", False):
         print("EXE-Paketprüfung PASS: Keine vollständigen FIX2-Zieldateien in der EXE.")
     else:
@@ -329,7 +329,7 @@ def packaged_preflight() -> dict:
         "rules_sha256":audit.EXPECTED_RULES_SHA256,
         "video_manifest_sha256":rc3.MANIFEST_HASH,
         "native_core_sha256":core.CORE_SHA256,
-        "manifest_locations":196,
+        "manifest_locations":98,
         "film_count":66,
         "full_FIX2_asset_files_bundled":False,
         "embedded_private_delta_verified":embedded_pack is not None,
@@ -369,9 +369,9 @@ def main() -> int:
             if len(sys.argv) != 2:
                 parser.error("--wizard-module-preflight nur ohne weitere Parameter verwenden")
             import delta_onepass_wizard as wizard
-            if len(wizard.STARTER_HELP.strip().splitlines()) != 3:
-                raise OnePassError("Wizard hat keine drei vollständigen Starterhinweise")
-            print("WIZARD-MODUL-PREFLIGHT PASS: Modul und drei Starterhinweise importiert; keine GUI oder GOG-Daten geöffnet.")
+            if len(wizard.STARTER_HELP.strip().splitlines()) != 2:
+                raise OnePassError("Wizard hat keine zwei vollständigen Starterhinweise")
+            print("WIZARD-MODUL-PREFLIGHT PASS: Modul und zwei Starterhinweise importiert; keine GUI oder GOG-Daten geöffnet.")
             return 0
         # Frozen EXE should open a user-friendly window on double click.
         # The source developer CLI keeps its mandatory explicit arguments.

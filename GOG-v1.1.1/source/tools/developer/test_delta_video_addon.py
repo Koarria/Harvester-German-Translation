@@ -76,22 +76,22 @@ class DeltaVideoAddonTests(unittest.TestCase):
 
     def test_installed_video_release_marker_matches_proof_and_is_not_candidate(self):
         self.assertEqual(video.core_proof.VIDEO_RELEASE,
-                         "HARVESTER_GOG_DEUTSCH_VIDEO_V1")
+                         "HARVESTER_GOG_DEUTSCH_VIDEO_11PX_V2")
         self.assertIn(video.core_proof.VIDEO_RELEASE,
                       video.rc3.update_proof.__code__.co_consts)
         self.assertNotIn("TESTKANDIDAT",
                          " ".join(str(x) for x in video.rc3.update_proof.__code__.co_consts))
 
-    def test_video_manifest_preflight_196_locations_66_films_132_srt(self):
+    def test_video_manifest_preflight_98_locations_66_films_66_srt(self):
         with mock.patch.object(
             video.audit,"read_replacement",side_effect=AssertionError(
                 "Full FIX2 payload/Daten must not be needed for Video-only preflight"
             )
         ):
             rows=video.validate_video_inputs(video.audit.REPO)
-        self.assertEqual(len(rows),196)
+        self.assertEqual(len(rows),98)
         self.assertEqual(
-            sorted(set(r["mode"] for r in rows)),["10px","11px"])
+            sorted(set(r["mode"] for r in rows)),["11px"])
         self.assertEqual(len({r["film_id"] for r in rows}),66)
 
     def test_wrong_video_manifest_hash_rejected(self):
@@ -168,8 +168,10 @@ class DeltaVideoAddonTests(unittest.TestCase):
 
     def test_original_create_launchers_reused_without_changing_saves(self):
         generated=video.rc3.create_launchers(self.target)
-        self.assertEqual(len(generated),6)
+        self.assertEqual(len(generated),4)
         self.assertTrue(all(p.is_file() for p in generated))
+        self.assertFalse((self.target / 'Harvester_Deutsch_mit_10px_Videountertiteln.cmd').exists())
+        self.assertFalse((self.target / 'dosbox_harvester_single_10px.conf').exists())
         for name in video.STARTERS:
             self.assertIn(b"DOSBox.exe",(self.target/name).read_bytes())
         for name in video.CONFIGS:
@@ -189,14 +191,14 @@ class DeltaVideoAddonTests(unittest.TestCase):
             new.write_bytes(data)
             old.write_bytes(data)
         matches=video.compare_video_reference(self.target,self.ref)
-        self.assertEqual(len(matches),12)
+        self.assertEqual(len(matches),7)
         self.assertTrue(all(matches.values()))
         (self.ref/video.STARTERS[0]).write_bytes(b"DIFFERENT")
         with self.assertRaisesRegex(video.DeltaVideoError,"unterscheiden"):
             video.compare_video_reference(self.target,self.ref)
 
     def test_entire_video_orchestration_reuses_rc3b_functions_with_mocked_rendering(self):
-        # No real DOS/FST video, 6 ISO render or CD patch: control-plane only.
+        # No real DOS/FST video, 3 ISO render or CD patch: control-plane only.
         names=[f"F{i:03d}" for i in range(66)]
         entries=[]
         for mode in video.MODES:
@@ -233,17 +235,18 @@ class DeltaVideoAddonTests(unittest.TestCase):
                 self.src,self.target,video.audit.REPO,entries,None,workers=1
             )
         self.assertEqual(result["video_original_sources"],66)
-        self.assertEqual(result["subtitle_rendered_variants"],132)
-        self.assertEqual(result["video_iso_image_count"],6)
-        self.assertEqual(result["launcher_count"],3)
-        self.assertEqual(result["manifest_fst_locations"],196)
+        self.assertEqual(result["subtitle_rendered_variants"],66)
+        self.assertEqual(result["video_iso_image_count"],3)
+        self.assertEqual(result["launcher_count"],2)
+        self.assertEqual(result["manifest_fst_locations"],98)
         self.assertFalse(result["is_new_full_delta_installer_from_scratch"])
         self.assertFalse(result["in_game_test_completed"])
         self.assertFalse(result["legal_clearance"])
-        self.assertEqual(len(result["files_sha256"]),12)
+        self.assertEqual(len(result["files_sha256"]),7)
         self.assertTrue(video.video_marker(self.target).exists(),
             "Successful rendering alone must not finalize before JSON proof is saved.")
-        self.assertEqual(patch_iso.call_count,6)
+        self.assertEqual(patch_iso.call_count,3)
+        self.assertFalse((self.target / "VideoUntertitel" / "10px").exists())
         self.assertEqual(render.call_count,1)
         self.assertEqual(proof_update.call_count,1)
         self.assertEqual(verify_source.call_count,2)

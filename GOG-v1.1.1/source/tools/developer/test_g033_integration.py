@@ -8,10 +8,11 @@ import delta_video_addon as video
 from runtime import g033_k010_renderer as k010
 
 class IntegrationTests(unittest.TestCase):
-    def test_pinned_payload_all_196_positions(self):
+    def test_pinned_payload_98_active_11px_positions(self):
         rows = k010.preflight(video.audit.REPO / "payload")
-        self.assertEqual(len(rows), 196)
-        self.assertEqual(len({(r["film_id"], r["mode"]) for r in rows}),132)
+        self.assertEqual(len(rows), 98)
+        self.assertEqual({r["mode"] for r in rows}, {"11px"})
+        self.assertEqual(len({(r["film_id"], r["mode"]) for r in rows}),66)
     def test_new_native_manifest_matrix_and_no_loose_idx(self):
         rules_path = video.audit.REPO / "payload/Regeln.xml"
         self.assertEqual(hashlib.sha256(rules_path.read_bytes()).hexdigest(), video.audit.EXPECTED_RULES_SHA256)

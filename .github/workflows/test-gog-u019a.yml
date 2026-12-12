@@ -1,0 +1,71 @@
+name: U019a GOG 11px - Windows test build only
+on:
+  push:
+    branches: ['dev/gog-11px-u019a']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gog-test:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          architecture: x64
+      - name: Install build dependencies
+        run: python -m pip install -r GOG-v1.1.1/source/requirements-build.txt
+      - name: Build and verify Windows setup
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & ./GOG-v1.1.1/build/Harvester_aus_Quellcode_bauen.ps1 -CI
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify unchanged payload and package test candidate
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          @'
+          import hashlib, json, os, pathlib, shutil, zipfile
+          from PyInstaller.archive.readers import CArchiveReader
+          root=pathlib.Path("GOG-v1.1.1")
+          stage=root/"G033_build_stage/source"
+          original=root/"GOG_v1.1.1_build_output/Harvester_GOG_Deutsch_v1.1.1.zip"
+          exe=stage/"private_release_dist/Harvester_GOG_Deutsch_Setup.exe"
+          native=stage/"payload/Harvester_Deutsch_Patcher.exe"
+          h=lambda b:hashlib.sha256(b).hexdigest()
+          reader=CArchiveReader(str(exe))
+          keys={k.replace(chr(92),"/"):k for k in reader.toc}
+          expected={str(p.relative_to(root/"source")).replace(chr(92),"/"):p for p in (root/"source/payload").rglob("*") if p.is_file()}
+          expected["payload/Harvester_Deutsch_Patcher.exe"]=native
+          assert set(k for k in keys if k.startswith("payload/"))==set(expected)
+          for n,p in expected.items(): assert h(reader.extract(keys[n]))==h(p.read_bytes()), n
+          delta=(root/"resources/delta/Harvester_G033_Delta_PRIVAT.zip").read_bytes()
+          assert reader.extract(keys["private_embedded/delta.bundle.zip"])==delta
+          assert reader.extract(keys["private_embedded/delta.bundle.sha256"]).decode().strip()==h(delta)
+          assert not any(k.startswith("payload/Daten/") for k in keys)
+          with zipfile.ZipFile(original) as z:
+              assert set(z.namelist())=={exe.name,"LIES_MICH.txt","SHA256SUMS.txt"}
+              assert z.testzip() is None
+              assert z.read(exe.name)==exe.read_bytes()
+              assert z.read("LIES_MICH.txt")== (root/"source/release/LIES_MICH.txt").read_bytes()
+              assert z.read("SHA256SUMS.txt").decode().split()[0]==h(exe.read_bytes())
+          out=pathlib.Path("U019a-output")
+          out.mkdir()
+          target=out/"Harvester_GOG_Deutsch_U019a_TEST.zip"
+          shutil.copyfile(original,target)
+          receipt={"source_commit":os.environ["GITHUB_SHA"],"baseline_commit":"878026c03c6b595cc3b4df6584dbab777b267c14","candidate":"U019a","setup_sha256":h(exe.read_bytes()),"package_sha256":h(target.read_bytes()),"payload_files_verified":len(expected),"windows_build_pass":True,"frozen_preflights_pass":True,"original_game_files_used":False,"ingame_test":False,"published":False}
+          (out/"U019a_CI_BUILD.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
+          print("PASS:",len(expected),"embedded payload files verified; TEST ONLY")
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Harvester-GOG-U019a-Windows-TEST
+          path: U019a-output/*
+          if-no-files-found: error
+          retention-days: 14

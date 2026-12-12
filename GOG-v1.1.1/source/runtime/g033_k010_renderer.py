@@ -7,7 +7,8 @@ import xml.etree.ElementTree as ET
 
 MANIFEST_SHA = "6228ad6bca1cd380acfd3943b37aea654b0cebdd10261570cf2998c293087dd1"
 RENDERER_SHA = "8584aa2d15f0055575283b1729e8a46b7f99c21516964b21407ebee17a6d185a"
-MODES = ("10px", "11px")
+REFERENCE_MODES = ("10px", "11px")
+MODES = ("11px",)
 ENDINGS = {"C002A", "C002B", "C003", "C004"}
 DISCS = ("HARVEST.DAT", "HARVEST3.DAT", "HARVEST4.DAT")
 
@@ -36,7 +37,7 @@ def records(payload):
     locations = set()
     for r in entries:
         film, mode, cd, path = (r[x] for x in ("film_id", "mode", "cd", "path"))
-        if (not re.fullmatch(r"[A-Z0-9_]+", film) or mode not in MODES
+        if (not re.fullmatch(r"[A-Z0-9_]+", film) or mode not in REFERENCE_MODES
                 or cd not in DISCS or not re.fullmatch(r"GRAPHIC/FST/[A-Z0-9]+\.FST", path)):
             raise ValueError("Bad G033 film assignment")
         loc = (mode, cd, path)
@@ -64,7 +65,10 @@ def preflight(payload):
     for (film, mode), ref in groups.items():
         for path, digest in zip(input_paths(payload, film, mode), ref[2:5]):
             exact(path, digest)
-    return entries
+    active = [r for r in entries if r["mode"] in MODES]
+    if len(active) != 98 or len({r["film_id"] for r in active}) != 66:
+        raise ValueError("Incomplete 11px installation matrix")
+    return active
 
 def render_k010_task(task):
     start = time.monotonic()
