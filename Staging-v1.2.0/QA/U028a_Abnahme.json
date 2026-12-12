@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-12",
+  "stage": "U028a",
+  "user_confirmation_verbatim": "hat funktioniert, gebe frei",
+  "scope": "Praktische Abnahme beider Installer; keine gesonderte Veroeffentlichungsfreigabe angenommen.",
+  "gog": {
+    "version": "1.2.0",
+    "candidate": "U027",
+    "commit": "a20b573e339595be39ac06f361c38166371e09a5",
+    "ci_run": 49032002333,
+    "ci": "PASS",
+    "user_practical": "PASS",
+    "utf8_log": "PASS"
+  },
+  "staging": {
+    "candidate": "U028",
+    "user_practical": "PASS",
+    "clipboard": "PASS (Nutzerbestaetigung)",
+    "backward_compatibility_gog_1_1_1": "PASS (U026 Nutzertest)",
+    "automated_tests_passed": 44
+  },
+  "protected": "U020-U025, P02/G029, Grafik-, Video-, Spielstand- und Patchlogik unveraendert.",
+  "packages": {
+    "Harvester_GOG_Deutsch_v1.2.0.zip": {
+      "archive_member": "17_GOG_U027/Harvester_GOG_U027_Windows_TEST.zip",
+      "sha256": "fac23a943580b601f0610d8185a523083be1ac2bd8d9508329556eb9d26653de",
+      "exe_sha256": "e6bf7ef2b583d95cd3b4fe1a89851ed8447895d92a8179cc71c07bf8596d0551"
+    },
+    "Harvester_Staging_Zusatzinstaller.zip": {
+      "archive_member": "18_Staging_U028/Harvester_Staging_U028_TEST.zip",
+      "sha256": "4ffff567813ad61ab737bd4aa07879eab7755b89d1ec32daa2d2bb4d61c74ee9",
+      "exe_sha256": "ab35af26dca7e9fa7c0d815050f5f196080dc4c399db34e30fd2a66ac6440843"
+    }
+  },
+  "limitations": "Keine neue Virenscannerfreigabe, keine erneute vollstaendige Spiel-QA. ScummVM-Konverter 1.1.2 weiterhin unveraendert, bisherige GOG-Struktur erforderlich.",
+  "published": false
+}

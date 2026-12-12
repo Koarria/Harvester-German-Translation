@@ -1,0 +1,65 @@
+HARVESTER – OPTIONALER DOSBOX-STAGING-ZUSATZINSTALLER
+====================================================
+
+VORAUSSETZUNGEN
+---------------
+- Eine unterstützte deutsche Harvester-GOG-Installation (v1.1.1 oder v1.2.0).
+- Windows x64. Keine Python-Installation oder zusätzliche Laufzeit nötig.
+- DOSBox Staging vorbereiten:
+  a) Windows-x64-ZIP von https://www.dosbox-staging.org/ herunterladen.
+  b) Die ZIP entpacken. Darin befindet sich normalerweise ein Ordner,
+     zum Beispiel dosbox-staging-v0.83.1.
+  c) Diesen vollständigen Ordner (mit allen Dateien und Unterordnern)
+     in den deutschen Harvester-Spielordner verschieben.
+  d) Den verschobenen Ordner in DOSBox-Staging umbenennen.
+     Mit „Ordnername kopieren“ im Installer lässt sich der Name direkt
+     kopieren und beim Umbenennen mit Strg+V einfügen.
+     Falls DOSBox-Staging bereits korrekt eingerichtet ist, diesen beibehalten.
+
+  Richtig: Harvester GOG Deutsch\DOSBox-Staging\dosbox.exe
+  Falsch:  Harvester GOG Deutsch\DOSBox-Staging\dosbox-staging-v0.83.1\dosbox.exe
+
+  dosbox.exe muss direkt in DOSBox-Staging liegen, nicht eine Ebene tiefer.
+  Getestet mit DOSBox Staging 0.83.1. Neuere Versionen sind möglich,
+  wurden aber nicht separat auf Kompatibilität geprüft.
+- Alle DOSBox-Instanzen beenden und Spielstände vorher extern sichern.
+- Eine deutsche Spielkopie ohne bereits installiertes Staging-Upgrade.
+
+INSTALLATION
+------------
+1. ZIP entpacken und Harvester_Staging_Setup.exe starten.
+2. Den bereits übersetzten deutschen Spielordner wählen. Die automatische
+   Suche prüft typische Spieleordner lokaler Laufwerke. Wenn kein eindeutiger
+   Treffer gefunden wird, den Ordner mit „Durchsuchen …“ manuell wählen.
+3. Mit Videountertiteln (empfohlen), ohne Videountertitel oder beide Varianten
+   auswählen. Beide benötigen entsprechend mehr Speicherplatz.
+4. Auf „Staging installieren“ klicken und mit „Ja“ bestätigen.
+5. Nach erfolgreicher Prüfung und Installation den Spielordner öffnen.
+
+SPIEL STARTEN
+-------------
+Die ausgewählten Startdateien liegen direkt im deutschen Spielordner:
+
+Harvester_Deutsch_Staging_mit_Videountertiteln.cmd
+Harvester_Deutsch_Staging_ohne_Videountertitel.cmd
+
+Die bisherigen GOG-Starter bleiben verwendbar. Beide Emulatoren verwenden
+cloud_saves. Vor dem Wechsel das Spiel vollständig beenden.
+
+HINWEISE
+--------
+- Die Menü- und Schriftkorrekturen sind auch bei älteren unterstützten
+  GOG-Installationen enthalten. Staging verwendet eine eigene Menüdatei
+  MNDE.INI; die GOG-Menüdateien bleiben erhalten.
+- Die alte und die neue GOG-Untertitelstruktur werden unterstützt.
+  Mehrdeutige oder unvollständige Eingabestrukturen werden abgewiesen.
+- Der Installer nimmt keine Änderungen an HARVEST.EXE, DIALOG.RSP, den
+  GOG-CD-Abbildern, der GOG-Konfiguration oder cloud_saves vor.
+- Ein bereits vorhandenes oder unvollständiges Staging-Upgrade wird nicht
+  überschrieben oder automatisch entfernt.
+- Der technische Prüfnachweis befindet sich unter StagingUpgrade/Pruefnachweis.json.
+- Bei einem Fehler das Protokoll sichern und keine Dateien manuell löschen.
+- DOSBox Staging und Originalspiel sind nicht in diesem Paket enthalten.
+
+Inoffizielles, nichtkommerzielles Fanprojekt. Das Originalspiel wird benötigt;
+Rechte am Spiel bleiben bei den Rechteinhabern. Keine Gewährleistung.

@@ -1,0 +1,8 @@
+1
+00:00:00,360 --> 00:00:02,250
+Hab sie gerade schlafen gelegt.
+
+2
+00:00:02,280 --> 00:00:05,050
+Wacht sie auf, will sie gleich
+wieder essen.

@@ -1,0 +1,169 @@
+name: Publish approved Harvester 1.2.0 packages without rebuilding
+on:
+  push:
+    branches: ['release/v1.2.0']
+    paths:
+      - '.github/workflows/publish-v120.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: harvester-release-v120
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'Koarria/Harvester-German-Translation' && github.ref == 'refs/heads/release/v1.2.0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GOG_COMMIT: a20b573e339595be39ac06f361c38166371e09a5
+      STAGE_TRANSFER: f57afc4de561a7a6f422e02ebb7e289c85e2c5d3
+      OLD_MAIN: 878026c03c6b595cc3b4df6584dbab777b267c14
+      TAG: v1.2.0
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify source snapshots and obtain the exact approved archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$OLD_MAIN"
+          git fetch origin "$GOG_COMMIT"
+          test "$(git rev-parse HEAD:GOG-v1.2.0)" = "$(git rev-parse "$GOG_COMMIT:GOG-v1.1.1")"
+          git diff --exit-code "$OLD_MAIN" HEAD -- GOG-v1.1.1 GOG-v1.1.0 ScummVM-CSharp-Candidate ScummVM-v1.1.2 ScummVM-v1.1.1 ScummVM-v1.1.0 source resources
+          python GOG-v1.2.0/build/audit_G033.py GOG-v1.2.0
+          mkdir -p "$RUNNER_TEMP/approved" "$RUNNER_TEMP/release-output"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49032002333" > "$RUNNER_TEMP/approved/gog-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16641307078/zip" > "$RUNNER_TEMP/release-output/Harvester_GOG_Deutsch_v1.2.0.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16641312016/zip" > "$RUNNER_TEMP/approved/gog-receipt.zip"
+          git fetch origin refs/heads/release-assets/v1.2.0
+          test "$(git rev-parse FETCH_HEAD)" = "$STAGE_TRANSFER"
+          git show "$STAGE_TRANSFER:Harvester_Staging_Zusatzinstaller.zip" > "$RUNNER_TEMP/release-output/Harvester_Staging_Zusatzinstaller.zip"
+          gh release download v1.1.2 --repo "$GITHUB_REPOSITORY" --pattern '*.zip' --dir "$RUNNER_TEMP/release-output"
+      - name: Verify every approved package and assemble full source archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, os, pathlib, zipfile
+          t=pathlib.Path(os.environ["RUNNER_TEMP"])
+          out=t/"release-output"
+          g=pathlib.Path("GOG-v1.2.0")
+          s=pathlib.Path("Staging-v1.2.0")
+          h=lambda b:hashlib.sha256(b).hexdigest()
+          qa=json.loads((s/"QA/U028a_Abnahme.json").read_text())
+          stage=json.loads((s/"QA/QA_U028.json").read_text())
+          assert stage["go_tests_passed"]==44 and stage["go_tests_skipped"]==0 and stage["user_acceptance_U028"]["result"]=="PASS"
+          assert len(stage["source_lock"])==15
+          for n,d in stage["source_lock"].items(): assert h((s/n).read_bytes())==d,n
+          run=json.loads((t/"approved/gog-run.json").read_text())
+          assert run["head_sha"]==os.environ["GOG_COMMIT"] and run["conclusion"]=="success"
+          with zipfile.ZipFile(t/"approved/gog-receipt.zip") as z:
+              assert z.testzip() is None and z.namelist()==["U027_CI_BUILD.json"]
+              receipt=json.loads(z.read("U027_CI_BUILD.json"))
+          assert receipt["source_commit"]==os.environ["GOG_COMMIT"]
+          assert receipt["windows_build_pass"] and receipt["frozen_preflights_pass"] and receipt["redirected_utf8_both_executables_pass"]
+          assert receipt["payload_files_verified"]==202 and receipt["historical_files_excluded"]==128
+          assert receipt["setup_sha256"]==qa["packages"]["Harvester_GOG_Deutsch_v1.2.0.zip"]["exe_sha256"]
+          old={
+              "Harvester_GOG_Deutsch_v1.1.1.zip":"63185efb94cd33a062ad5308ef994bf1c0fdfb97c6e5847a9b70dd465e2f7fef",
+              "Harvester_GOG_Deutsch_Source_v1.1.1.zip":"00ac864fa265f899d4a8bbf7eba051cc8f27a1c0ce6b61b03ae1ed927e4f1f72",
+              "Harvester_GOG_Deutsch_Resources_v1.1.1.zip":"3d46b31d04bdbbb98c628d9dddc9b75abecaf08609a3f437922416d33f58d11e",
+              "Harvester_ScummVM_Deutsch_Konverter_v1.1.2.zip":"1d7c714f8e168917f277f76e221860529e917bf7a666c214dbc1d6e6a18ab361",
+              "Harvester_ScummVM_Deutsch_Source_v1.1.2.zip":"221857768123f2fcfaa4c5b89be87de46d4b136798b29067df70ce991ccdc17c"}
+          expected=dict(old)
+          expected.update({n:v["sha256"] for n,v in qa["packages"].items()})
+          assert len(expected)==7 and set(expected)=={p.name for p in out.iterdir()}
+          for n,d in expected.items():
+              assert h((out/n).read_bytes())==d,("approved archive changed",n,h((out/n).read_bytes()))
+              with zipfile.ZipFile(out/n) as z: assert z.testzip() is None,n
+          for n,exe,guide in (
+              ("Harvester_GOG_Deutsch_v1.2.0.zip","Harvester_GOG_Deutsch_Setup.exe",g/"source/release/LIES_MICH.txt"),
+              ("Harvester_Staging_Zusatzinstaller.zip","Harvester_Staging_Setup.exe",s/"LIES_MICH.txt")):
+              with zipfile.ZipFile(out/n) as z:
+                  assert set(z.namelist())=={exe,"LIES_MICH.txt","SHA256SUMS.txt"}
+                  assert h(z.read(exe))==qa["packages"][n]["exe_sha256"]==z.read("SHA256SUMS.txt").decode().split()[0]
+                  assert z.read("LIES_MICH.txt")==guide.read_bytes()
+          with zipfile.ZipFile(out/"Harvester_ScummVM_Deutsch_Konverter_v1.1.2.zip") as z:
+              assert h(z.read("Harvester_ScummVM_Deutsch_Konverter.exe"))=="680e354c11f8f84ac7c796d3781689ef3cd95efa38f46186de233e24f9456e73"
+          with zipfile.ZipFile(out/"Harvester_GOG_Deutsch_v1.1.1.zip") as z:
+              assert h(z.read("Harvester_GOG_Deutsch_Setup.exe"))=="e4dd97a6a90fa15d136433eca6c4e49bfe434a50e294043a3e3e29af83275b34"
+          def files(root):
+              return sorted(p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file())
+          gn=files(g); sn=files(s)
+          assert len(gn)==386 and len(sn)==20,(len(gn),len(sn))
+          gr=[n for n in gn if n.startswith(("source/payload/","resources/delta/")) or n in {"README.md","RELEASE_NOTES_v1.1.1.md","build/RESOURCE_LOCKS_G033.json","source/tools/developer/menu_recipe.py"}]
+          assert len(gr)==334,len(gr)
+          for root,n,selected in (
+              (g,"Harvester_GOG_Deutsch_Source_v1.2.0.zip",gn),
+              (g,"Harvester_GOG_Deutsch_Resources_v1.2.0.zip",gr),
+              (s,"Harvester_Staging_Source_v1.2.0.zip",sn)):
+              with zipfile.ZipFile(out/n,"x",zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+                  for rel in selected: z.write(root/rel,rel)
+              with zipfile.ZipFile(out/n) as z:
+                  assert set(z.namelist())==set(selected) and z.testzip() is None
+                  assert all(z.read(rel)==(root/rel).read_bytes() for rel in selected)
+          result={"release":"v1.2.0","release_commit":os.environ["GITHUB_SHA"],
+                  "gog_original_ci":receipt,"gog_ci_run":49032002333,
+                  "gog_downloaded_archive_sha256":expected["Harvester_GOG_Deutsch_v1.2.0.zip"],
+                  "staging":stage,"practical_acceptance":qa,
+                  "gog_source_files":len(gn),"staging_source_files":len(sn),
+                  "legacy_assets_unchanged":old,"no_rebuild_for_publication":True,
+                  "no_new_antivirus_clearance":True}
+          (out/"Harvester_v1.2.0_Buildnachweis.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          checks={p.name:h(p.read_bytes()) for p in sorted(out.iterdir())}
+          (out/"SHA256SUMS.txt").write_text("".join(f"{d}  {n}\n" for n,d in sorted(checks.items())),encoding="utf-8")
+          all_checks={p.name:h(p.read_bytes()) for p in sorted(out.iterdir())}
+          assert len(all_checks)==12,len(all_checks)
+          (t/"approved/assets.json").write_text(json.dumps(all_checks,indent=2))
+          print("PASS: seven unchanged ZIPs, three new source/resource archives, receipt and checksums")
+          PY
+      - name: Upload draft, verify exact asset bytes, then publish
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/release-output"
+          snapshot() {
+            for v in v1.0.0 v1.1.0 v1.1.1 v1.1.2; do
+              gh api "repos/$GITHUB_REPOSITORY/releases/tags/$v" | jq -c '{id,tag_name,name,body,draft,prerelease,assets:([.assets[]|{id,name,size,digest,state}]|sort_by(.name))}'
+              git ls-remote origin "refs/tags/$v" "refs/tags/$v^{}"
+            done
+          }
+          snapshot > "$RUNNER_TEMP/history-before.txt"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$OLD_MAIN"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Refusing to overwrite an existing v1.2.0 release."
+            exit 1
+          fi
+          oldtag=$(git ls-remote origin "refs/tags/$TAG" | cut -f1)
+          if [ -z "$oldtag" ]; then
+            git push origin "$GITHUB_SHA:refs/tags/$TAG"
+          else
+            test "$oldtag" = "$GITHUB_SHA"
+          fi
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --draft --title "Harvester – Deutsche Fanübersetzung 1.2.0 (GOG, Staging und ScummVM)" --notes-file RELEASE_NOTES_v1.2.0.md "$out"/*
+          mkdir "$RUNNER_TEMP/release-readback"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*' --dir "$RUNNER_TEMP/release-readback"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.tag_name == "v1.2.0")' > "$RUNNER_TEMP/new-release.json"
+          python - <<'PY'
+          import hashlib,json,os,pathlib
+          t=pathlib.Path(os.environ["RUNNER_TEMP"])
+          checks=json.loads((t/"approved/assets.json").read_text())
+          out=t/"release-readback"
+          assert {p.name for p in out.iterdir()}==set(checks)
+          for n,d in checks.items(): assert hashlib.sha256((out/n).read_bytes()).hexdigest()==d,n
+          r=json.loads((t/"new-release.json").read_text())
+          assert r["draft"] and r["tag_name"]=="v1.2.0"
+          assert {a["name"]:a["digest"] for a in r["assets"]}=={n:"sha256:"+d for n,d in checks.items()}
+          print("PASS: all twelve uploaded assets byte-verified while release is still a draft")
+          PY
+          snapshot > "$RUNNER_TEMP/history-after.txt"
+          cmp "$RUNNER_TEMP/history-before.txt" "$RUNNER_TEMP/history-after.txt"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$OLD_MAIN"
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+          git push origin "$GITHUB_SHA:refs/heads/main"
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url,isDraft,tagName,assets

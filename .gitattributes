@@ -5,3 +5,5 @@
 /source/** -text
 /release/LIES_MICH.txt -text
 /build/RESOURCE_LOCKS_v1.0.0.json -text
+/GOG-v1.2.0/** -text
+/Staging-v1.2.0/** -text

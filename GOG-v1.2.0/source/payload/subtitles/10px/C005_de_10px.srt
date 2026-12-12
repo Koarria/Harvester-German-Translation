@@ -1,0 +1,25 @@
+1
+00:00:03,080 --> 00:00:05,133
+Hilfe! Kann mir jemand helfen?
+
+2
+00:00:07,740 --> 00:00:09,400
+Was wollt ihr von mir?
+
+3
+00:00:10,800 --> 00:00:14,000
+Dafür ist es zu spät, Junge. Nicht
+wahr, Sergeant?
+
+4
+00:00:15,180 --> 00:00:17,750
+In der Tat, Sheriff.
+
+5
+00:00:17,920 --> 00:00:21,900
+Antworten gibt es nur in der Lodge.
+
+6
+00:00:22,040 --> 00:00:25,540
+Und um sie zu finden,
+musst du leben.

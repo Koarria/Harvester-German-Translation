@@ -1,0 +1,52 @@
+{
+  "stage": "U028",
+  "baseline": "U027",
+  "user_acceptance_U027": {
+    "date": "2026-12-12",
+    "gog": "PASS (user confirmed installer now fits)",
+    "staging": "PASS (user screenshot shows successful installation and new instruction)",
+    "remaining_request": "Copy exact DOSBox-Staging folder name"
+  },
+  "source_changes": [
+    "BUILD.md",
+    "gui_windows.go"
+  ],
+  "source_lock": {
+    "gui_windows.go": "68b1e327c4b0a08ba518512f903b04f993d7c089d6e3e419bab2aa0baa373b39",
+    "integration_test.go": "87d05ad389aafff634b08e8e83acd05f5ffb1849a83285edb7afbe9685efc10e",
+    "BUILD.md": "421d4807f1bbd9b27cbea60aa8660b2332d3e79f0beba0a4178a31afb4188675",
+    "fixture_test.go": "1c385c0a5275ccdf060c6eb4d929de7a721044127e9edc0e79eb63f665f4e4c9",
+    "Build_Windows_x64.cmd": "a2bee845058166912c84c86967958e3493666faeb951f242dddeadee91c89c5d",
+    "installer_test.go": "22987c8ef4b4956f03ae834d853020e9d06d5af669486783c2225774eff80025",
+    "platform_linux.go": "681deb8bf645777863e45d0702480aae770fc97a024c8318863ecacf24fc5bfe",
+    "go.mod": "b138a7be97a81d0b9c65514314014987046ff4b9a0f4804d35d31cead39a57bf",
+    "main.go": "94ab8dcb01c833fe3c0924cd1fc5140dbfd2cfc356cc6352c3b43f61990727c8",
+    "bitmap.go": "a95bc0d28b375c7a9fdc099e06274ecb0f52093f999db38fc5a3e274a0297cf5",
+    "MenuPatch.json": "6923873b4029969743b11058776c50a8f415ddafc4f4d185ddb2b619dfc128c6",
+    "configs.json": "91d7248f10f088dd839faa85852122a7dfcc1ca27bda498adf6f204bf08f78aa",
+    "platform_windows.go": "8a8b7c590aa3171395c6f3ec25e12977811d260e636c2f5fc6316b44bce88308",
+    "U016_manifest.json": "4f97324b43e742009c5bad8d1344496e3b30842b23bd240752c27b3f127d96d5",
+    "menu_patch.go": "cb4053613ee726b37c338c040bd5ca764864a0c74e9ae2e2c0ebe87676c6fe86"
+  },
+  "patch_logic_unchanged": true,
+  "native_copy_button": {
+    "text": "DOSBox-Staging",
+    "control": "read-only Windows EDIT",
+    "action": "EM_SETSEL followed by WM_COPY",
+    "native_windows_clipboard_test": "PASS per user 12.12.2026"
+  },
+  "go_tests_passed": 44,
+  "go_tests_skipped": 0,
+  "go_vet_linux_windows": true,
+  "windows_crossbuild": true,
+  "reproducible_build": true,
+  "exe_sha256": "ab35af26dca7e9fa7c0d815050f5f196080dc4c399db34e30fd2a66ac6440843",
+  "package_sha256": "4ffff567813ad61ab737bd4aa07879eab7755b89d1ec32daa2d2bb4d61c74ee9",
+  "published": false,
+  "user_acceptance_U028": {
+    "date": "2026-12-12",
+    "result": "PASS",
+    "quote": "hat funktioniert, gebe frei",
+    "scope": "Clipboard button and practical acceptance"
+  }
+}

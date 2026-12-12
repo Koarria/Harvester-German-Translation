@@ -1,0 +1,5301 @@
+{
+  "version": 1,
+  "gog_exe": [
+    {
+      "size": 1173079,
+      "source_sha256": "7163eeedd9302a401f7dc3da291ca43dbed9fca11f815a4134058e7e9c6e19a5",
+      "target_sha256": "babf7460a8ea93849c6698378a6d394a52696234b12ce7d1e0df7d08ee2c4532",
+      "edits": [
+        {
+          "offset": 819415,
+          "old": "ea000000",
+          "new": "de000000",
+          "purpose": "Neues Spiel: Titel"
+        },
+        {
+          "offset": 819482,
+          "old": "ea000000",
+          "new": "d9000000",
+          "purpose": "Beenden: Titel"
+        },
+        {
+          "offset": 819582,
+          "old": "dc000000",
+          "new": "e9000000",
+          "purpose": "JA Text normal/Hover"
+        },
+        {
+          "offset": 819679,
+          "old": "7c010000",
+          "new": "7b010000",
+          "purpose": "NEIN Text normal/Hover"
+        },
+        {
+          "offset": 819958,
+          "old": "d2000000",
+          "new": "da000000",
+          "purpose": "JA Klick links"
+        },
+        {
+          "offset": 819970,
+          "old": "04010000",
+          "new": "0c010000",
+          "purpose": "JA Klick rechts"
+        },
+        {
+          "offset": 820083,
+          "old": "dc000000",
+          "new": "e9000000",
+          "purpose": "JA Text normal/Hover"
+        },
+        {
+          "offset": 820214,
+          "old": "7c010000",
+          "new": "7b010000",
+          "purpose": "NEIN Text normal/Hover"
+        },
+        {
+          "offset": 820344,
+          "old": "72010000",
+          "new": "74010000",
+          "purpose": "NEIN Klick links"
+        },
+        {
+          "offset": 820356,
+          "old": "9a010000",
+          "new": "a6010000",
+          "purpose": "NEIN Klick rechts"
+        },
+        {
+          "offset": 820473,
+          "old": "7c010000",
+          "new": "7b010000",
+          "purpose": "NEIN Text normal/Hover"
+        },
+        {
+          "offset": 820611,
+          "old": "dc000000",
+          "new": "e9000000",
+          "purpose": "JA Text normal/Hover"
+        },
+        {
+          "offset": 820805,
+          "old": "dc000000",
+          "new": "e9000000",
+          "purpose": "JA Text normal/Hover"
+        },
+        {
+          "offset": 820942,
+          "old": "7c010000",
+          "new": "7b010000",
+          "purpose": "NEIN Text normal/Hover"
+        },
+        {
+          "offset": 826665,
+          "old": "20010000",
+          "new": "19010000",
+          "purpose": "Quick Tips 1: toggle_on draw 1"
+        },
+        {
+          "offset": 826745,
+          "old": "20010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 1: toggle_off draw 1"
+        },
+        {
+          "offset": 827011,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 1: next draw 1"
+        },
+        {
+          "offset": 827132,
+          "old": "ed000000",
+          "new": "08010000",
+          "purpose": "Quick Tips 1: close check 1 x-max"
+        },
+        {
+          "offset": 827144,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 1: close check 1 y-min"
+        },
+        {
+          "offset": 827294,
+          "old": "ed000000",
+          "new": "08010000",
+          "purpose": "Quick Tips 1: close check 2 x-max"
+        },
+        {
+          "offset": 827306,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 1: close check 2 y-min"
+        },
+        {
+          "offset": 827468,
+          "old": "ed000000",
+          "new": "08010000",
+          "purpose": "Quick Tips 1: close check 3 x-max"
+        },
+        {
+          "offset": 827480,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 1: close check 3 y-min"
+        },
+        {
+          "offset": 827544,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 1: next check 1 x-min"
+        },
+        {
+          "offset": 827556,
+          "old": "eb010000",
+          "new": "ca010000",
+          "purpose": "Quick Tips 1: next check 1 x-max"
+        },
+        {
+          "offset": 827568,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 1: next check 1 y-min"
+        },
+        {
+          "offset": 827659,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 1: next draw 2"
+        },
+        {
+          "offset": 827707,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 1: next check 2 x-min"
+        },
+        {
+          "offset": 827719,
+          "old": "eb010000",
+          "new": "ca010000",
+          "purpose": "Quick Tips 1: next check 2 x-max"
+        },
+        {
+          "offset": 827731,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 1: next check 2 y-min"
+        },
+        {
+          "offset": 827823,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 1: next draw 3"
+        },
+        {
+          "offset": 827880,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 1: next check 3 x-min"
+        },
+        {
+          "offset": 827892,
+          "old": "eb010000",
+          "new": "ca010000",
+          "purpose": "Quick Tips 1: next check 3 x-max"
+        },
+        {
+          "offset": 827904,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 1: next check 3 y-min"
+        },
+        {
+          "offset": 827968,
+          "old": "02010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 1: toggle check 1 x-min"
+        },
+        {
+          "offset": 827980,
+          "old": "6d010000",
+          "new": "69010000",
+          "purpose": "Quick Tips 1: toggle check 1 x-max"
+        },
+        {
+          "offset": 827992,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 1: toggle check 1 y-min"
+        },
+        {
+          "offset": 828004,
+          "old": "22010000",
+          "new": "25010000",
+          "purpose": "Quick Tips 1: toggle check 1 y-max"
+        },
+        {
+          "offset": 828097,
+          "old": "20010000",
+          "new": "19010000",
+          "purpose": "Quick Tips 1: toggle_on draw 2"
+        },
+        {
+          "offset": 828148,
+          "old": "20010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 1: toggle_off draw 2"
+        },
+        {
+          "offset": 828197,
+          "old": "02010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 1: toggle check 2 x-min"
+        },
+        {
+          "offset": 828209,
+          "old": "6d010000",
+          "new": "69010000",
+          "purpose": "Quick Tips 1: toggle check 2 x-max"
+        },
+        {
+          "offset": 828221,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 1: toggle check 2 y-min"
+        },
+        {
+          "offset": 828233,
+          "old": "22010000",
+          "new": "25010000",
+          "purpose": "Quick Tips 1: toggle check 2 y-max"
+        },
+        {
+          "offset": 828327,
+          "old": "20010000",
+          "new": "19010000",
+          "purpose": "Quick Tips 1: toggle_on draw 3"
+        },
+        {
+          "offset": 828378,
+          "old": "20010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 1: toggle_off draw 3"
+        },
+        {
+          "offset": 828440,
+          "old": "02010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 1: toggle check 3 x-min"
+        },
+        {
+          "offset": 828452,
+          "old": "6d010000",
+          "new": "69010000",
+          "purpose": "Quick Tips 1: toggle check 3 x-max"
+        },
+        {
+          "offset": 828464,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 1: toggle check 3 y-min"
+        },
+        {
+          "offset": 828476,
+          "old": "22010000",
+          "new": "25010000",
+          "purpose": "Quick Tips 1: toggle check 3 y-max"
+        },
+        {
+          "offset": 828563,
+          "old": "20010000",
+          "new": "19010000",
+          "purpose": "Quick Tips 1: toggle_on draw 4"
+        },
+        {
+          "offset": 828614,
+          "old": "20010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 1: toggle_off draw 4"
+        },
+        {
+          "offset": 834607,
+          "old": "20010000",
+          "new": "19010000",
+          "purpose": "Quick Tips 2: toggle_on draw 1"
+        },
+        {
+          "offset": 834687,
+          "old": "20010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 2: toggle_off draw 1"
+        },
+        {
+          "offset": 834949,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 2: next draw 1"
+        },
+        {
+          "offset": 835070,
+          "old": "ed000000",
+          "new": "08010000",
+          "purpose": "Quick Tips 2: close check 1 x-max"
+        },
+        {
+          "offset": 835082,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 2: close check 1 y-min"
+        },
+        {
+          "offset": 835229,
+          "old": "ed000000",
+          "new": "08010000",
+          "purpose": "Quick Tips 2: close check 2 x-max"
+        },
+        {
+          "offset": 835241,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 2: close check 2 y-min"
+        },
+        {
+          "offset": 835402,
+          "old": "ed000000",
+          "new": "08010000",
+          "purpose": "Quick Tips 2: close check 3 x-max"
+        },
+        {
+          "offset": 835414,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 2: close check 3 y-min"
+        },
+        {
+          "offset": 835492,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 2: next check 1 x-min"
+        },
+        {
+          "offset": 835504,
+          "old": "eb010000",
+          "new": "ca010000",
+          "purpose": "Quick Tips 2: next check 1 x-max"
+        },
+        {
+          "offset": 835516,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 2: next check 1 y-min"
+        },
+        {
+          "offset": 835605,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 2: next draw 2"
+        },
+        {
+          "offset": 835653,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 2: next check 2 x-min"
+        },
+        {
+          "offset": 835665,
+          "old": "eb010000",
+          "new": "ca010000",
+          "purpose": "Quick Tips 2: next check 2 x-max"
+        },
+        {
+          "offset": 835677,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 2: next check 2 y-min"
+        },
+        {
+          "offset": 835769,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 2: next draw 3"
+        },
+        {
+          "offset": 835830,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 2: next check 3 x-min"
+        },
+        {
+          "offset": 835842,
+          "old": "eb010000",
+          "new": "ca010000",
+          "purpose": "Quick Tips 2: next check 3 x-max"
+        },
+        {
+          "offset": 835854,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 2: next check 3 y-min"
+        },
+        {
+          "offset": 835932,
+          "old": "02010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 2: toggle check 1 x-min"
+        },
+        {
+          "offset": 835944,
+          "old": "6d010000",
+          "new": "69010000",
+          "purpose": "Quick Tips 2: toggle check 1 x-max"
+        },
+        {
+          "offset": 835956,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 2: toggle check 1 y-min"
+        },
+        {
+          "offset": 835968,
+          "old": "22010000",
+          "new": "25010000",
+          "purpose": "Quick Tips 2: toggle check 1 y-max"
+        },
+        {
+          "offset": 836061,
+          "old": "20010000",
+          "new": "19010000",
+          "purpose": "Quick Tips 2: toggle_on draw 2"
+        },
+        {
+          "offset": 836112,
+          "old": "20010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 2: toggle_off draw 2"
+        },
+        {
+          "offset": 836161,
+          "old": "02010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 2: toggle check 2 x-min"
+        },
+        {
+          "offset": 836173,
+          "old": "6d010000",
+          "new": "69010000",
+          "purpose": "Quick Tips 2: toggle check 2 x-max"
+        },
+        {
+          "offset": 836185,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 2: toggle check 2 y-min"
+        },
+        {
+          "offset": 836197,
+          "old": "22010000",
+          "new": "25010000",
+          "purpose": "Quick Tips 2: toggle check 2 y-max"
+        },
+        {
+          "offset": 836291,
+          "old": "20010000",
+          "new": "19010000",
+          "purpose": "Quick Tips 2: toggle_on draw 3"
+        },
+        {
+          "offset": 836342,
+          "old": "20010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 2: toggle_off draw 3"
+        },
+        {
+          "offset": 836404,
+          "old": "02010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 2: toggle check 3 x-min"
+        },
+        {
+          "offset": 836416,
+          "old": "6d010000",
+          "new": "69010000",
+          "purpose": "Quick Tips 2: toggle check 3 x-max"
+        },
+        {
+          "offset": 836428,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 2: toggle check 3 y-min"
+        },
+        {
+          "offset": 836440,
+          "old": "22010000",
+          "new": "25010000",
+          "purpose": "Quick Tips 2: toggle check 3 y-max"
+        },
+        {
+          "offset": 836527,
+          "old": "20010000",
+          "new": "19010000",
+          "purpose": "Quick Tips 2: toggle_on draw 4"
+        },
+        {
+          "offset": 836578,
+          "old": "20010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 2: toggle_off draw 4"
+        },
+        {
+          "offset": 840666,
+          "old": "20010000",
+          "new": "19010000",
+          "purpose": "Quick Tips 3: toggle_on draw 1"
+        },
+        {
+          "offset": 840744,
+          "old": "20010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 3: toggle_off draw 1"
+        },
+        {
+          "offset": 841007,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 3: next draw 1"
+        },
+        {
+          "offset": 841127,
+          "old": "ed000000",
+          "new": "08010000",
+          "purpose": "Quick Tips 3: close check 1 x-max"
+        },
+        {
+          "offset": 841139,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 3: close check 1 y-min"
+        },
+        {
+          "offset": 841289,
+          "old": "ed000000",
+          "new": "08010000",
+          "purpose": "Quick Tips 3: close check 2 x-max"
+        },
+        {
+          "offset": 841301,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 3: close check 2 y-min"
+        },
+        {
+          "offset": 841467,
+          "old": "ed000000",
+          "new": "08010000",
+          "purpose": "Quick Tips 3: close check 3 x-max"
+        },
+        {
+          "offset": 841479,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 3: close check 3 y-min"
+        },
+        {
+          "offset": 841557,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 3: next check 1 x-min"
+        },
+        {
+          "offset": 841569,
+          "old": "eb010000",
+          "new": "ca010000",
+          "purpose": "Quick Tips 3: next check 1 x-max"
+        },
+        {
+          "offset": 841581,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 3: next check 1 y-min"
+        },
+        {
+          "offset": 841669,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 3: next draw 2"
+        },
+        {
+          "offset": 841716,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 3: next check 2 x-min"
+        },
+        {
+          "offset": 841728,
+          "old": "eb010000",
+          "new": "ca010000",
+          "purpose": "Quick Tips 3: next check 2 x-max"
+        },
+        {
+          "offset": 841740,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 3: next check 2 y-min"
+        },
+        {
+          "offset": 841829,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 3: next draw 3"
+        },
+        {
+          "offset": 841889,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 3: next check 3 x-min"
+        },
+        {
+          "offset": 841901,
+          "old": "eb010000",
+          "new": "ca010000",
+          "purpose": "Quick Tips 3: next check 3 x-max"
+        },
+        {
+          "offset": 841913,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 3: next check 3 y-min"
+        },
+        {
+          "offset": 841991,
+          "old": "02010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 3: toggle check 1 x-min"
+        },
+        {
+          "offset": 842003,
+          "old": "6d010000",
+          "new": "69010000",
+          "purpose": "Quick Tips 3: toggle check 1 x-max"
+        },
+        {
+          "offset": 842015,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 3: toggle check 1 y-min"
+        },
+        {
+          "offset": 842027,
+          "old": "22010000",
+          "new": "25010000",
+          "purpose": "Quick Tips 3: toggle check 1 y-max"
+        },
+        {
+          "offset": 842120,
+          "old": "20010000",
+          "new": "19010000",
+          "purpose": "Quick Tips 3: toggle_on draw 2"
+        },
+        {
+          "offset": 842171,
+          "old": "20010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 3: toggle_off draw 2"
+        },
+        {
+          "offset": 842220,
+          "old": "02010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 3: toggle check 2 x-min"
+        },
+        {
+          "offset": 842232,
+          "old": "6d010000",
+          "new": "69010000",
+          "purpose": "Quick Tips 3: toggle check 2 x-max"
+        },
+        {
+          "offset": 842244,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 3: toggle check 2 y-min"
+        },
+        {
+          "offset": 842256,
+          "old": "22010000",
+          "new": "25010000",
+          "purpose": "Quick Tips 3: toggle check 2 y-max"
+        },
+        {
+          "offset": 842350,
+          "old": "20010000",
+          "new": "19010000",
+          "purpose": "Quick Tips 3: toggle_on draw 3"
+        },
+        {
+          "offset": 842401,
+          "old": "20010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 3: toggle_off draw 3"
+        },
+        {
+          "offset": 842463,
+          "old": "02010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 3: toggle check 3 x-min"
+        },
+        {
+          "offset": 842475,
+          "old": "6d010000",
+          "new": "69010000",
+          "purpose": "Quick Tips 3: toggle check 3 x-max"
+        },
+        {
+          "offset": 842487,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 3: toggle check 3 y-min"
+        },
+        {
+          "offset": 842499,
+          "old": "22010000",
+          "new": "25010000",
+          "purpose": "Quick Tips 3: toggle check 3 y-max"
+        },
+        {
+          "offset": 842586,
+          "old": "20010000",
+          "new": "19010000",
+          "purpose": "Quick Tips 3: toggle_on draw 4"
+        },
+        {
+          "offset": 842637,
+          "old": "20010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 3: toggle_off draw 4"
+        },
+        {
+          "offset": 842987,
+          "old": "20010000",
+          "new": "19010000",
+          "purpose": "Quick Tips 4: toggle_on draw 1"
+        },
+        {
+          "offset": 843067,
+          "old": "20010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 4: toggle_off draw 1"
+        },
+        {
+          "offset": 843329,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 4: next draw 1"
+        },
+        {
+          "offset": 843449,
+          "old": "ed000000",
+          "new": "08010000",
+          "purpose": "Quick Tips 4: close check 1 x-max"
+        },
+        {
+          "offset": 843461,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 4: close check 1 y-min"
+        },
+        {
+          "offset": 843610,
+          "old": "ed000000",
+          "new": "08010000",
+          "purpose": "Quick Tips 4: close check 2 x-max"
+        },
+        {
+          "offset": 843622,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 4: close check 2 y-min"
+        },
+        {
+          "offset": 843785,
+          "old": "ed000000",
+          "new": "08010000",
+          "purpose": "Quick Tips 4: close check 3 x-max"
+        },
+        {
+          "offset": 843797,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 4: close check 3 y-min"
+        },
+        {
+          "offset": 843875,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 4: next check 1 x-min"
+        },
+        {
+          "offset": 843887,
+          "old": "eb010000",
+          "new": "ca010000",
+          "purpose": "Quick Tips 4: next check 1 x-max"
+        },
+        {
+          "offset": 843899,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 4: next check 1 y-min"
+        },
+        {
+          "offset": 843989,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 4: next draw 2"
+        },
+        {
+          "offset": 844036,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 4: next check 2 x-min"
+        },
+        {
+          "offset": 844048,
+          "old": "eb010000",
+          "new": "ca010000",
+          "purpose": "Quick Tips 4: next check 2 x-max"
+        },
+        {
+          "offset": 844060,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 4: next check 2 y-min"
+        },
+        {
+          "offset": 844151,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 4: next draw 3"
+        },
+        {
+          "offset": 844211,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 4: next check 3 x-min"
+        },
+        {
+          "offset": 844223,
+          "old": "eb010000",
+          "new": "ca010000",
+          "purpose": "Quick Tips 4: next check 3 x-max"
+        },
+        {
+          "offset": 844235,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 4: next check 3 y-min"
+        },
+        {
+          "offset": 844313,
+          "old": "02010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 4: toggle check 1 x-min"
+        },
+        {
+          "offset": 844325,
+          "old": "6d010000",
+          "new": "69010000",
+          "purpose": "Quick Tips 4: toggle check 1 x-max"
+        },
+        {
+          "offset": 844337,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 4: toggle check 1 y-min"
+        },
+        {
+          "offset": 844349,
+          "old": "22010000",
+          "new": "25010000",
+          "purpose": "Quick Tips 4: toggle check 1 y-max"
+        },
+        {
+          "offset": 844444,
+          "old": "20010000",
+          "new": "19010000",
+          "purpose": "Quick Tips 4: toggle_on draw 2"
+        },
+        {
+          "offset": 844495,
+          "old": "20010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 4: toggle_off draw 2"
+        },
+        {
+          "offset": 844544,
+          "old": "02010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 4: toggle check 2 x-min"
+        },
+        {
+          "offset": 844556,
+          "old": "6d010000",
+          "new": "69010000",
+          "purpose": "Quick Tips 4: toggle check 2 x-max"
+        },
+        {
+          "offset": 844568,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 4: toggle check 2 y-min"
+        },
+        {
+          "offset": 844580,
+          "old": "22010000",
+          "new": "25010000",
+          "purpose": "Quick Tips 4: toggle check 2 y-max"
+        },
+        {
+          "offset": 844676,
+          "old": "20010000",
+          "new": "19010000",
+          "purpose": "Quick Tips 4: toggle_on draw 3"
+        },
+        {
+          "offset": 844727,
+          "old": "20010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 4: toggle_off draw 3"
+        },
+        {
+          "offset": 844789,
+          "old": "02010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 4: toggle check 3 x-min"
+        },
+        {
+          "offset": 844801,
+          "old": "6d010000",
+          "new": "69010000",
+          "purpose": "Quick Tips 4: toggle check 3 x-max"
+        },
+        {
+          "offset": 844813,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 4: toggle check 3 y-min"
+        },
+        {
+          "offset": 844825,
+          "old": "22010000",
+          "new": "25010000",
+          "purpose": "Quick Tips 4: toggle check 3 y-max"
+        },
+        {
+          "offset": 844912,
+          "old": "20010000",
+          "new": "19010000",
+          "purpose": "Quick Tips 4: toggle_on draw 4"
+        },
+        {
+          "offset": 844963,
+          "old": "20010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 4: toggle_off draw 4"
+        }
+      ]
+    },
+    {
+      "size": 1173079,
+      "source_sha256": "babf7460a8ea93849c6698378a6d394a52696234b12ce7d1e0df7d08ee2c4532",
+      "target_sha256": "1a971cad459c318d6446a132a1476f8ce84cfe55f6f0c75709d0d9404c1cd676",
+      "edits": [
+        {
+          "offset": 459000,
+          "old": "abd0",
+          "new": "bb99",
+          "purpose": "LE relocation target slot 25"
+        },
+        {
+          "offset": 459007,
+          "old": "a3d0",
+          "new": "fa98",
+          "purpose": "LE relocation target slot 24"
+        },
+        {
+          "offset": 459014,
+          "old": "9bd0",
+          "new": "9e98",
+          "purpose": "LE relocation target slot 23"
+        },
+        {
+          "offset": 459021,
+          "old": "93d0",
+          "new": "a8d0",
+          "purpose": "LE relocation target slot 22"
+        },
+        {
+          "offset": 459028,
+          "old": "8bd0",
+          "new": "9fd0",
+          "purpose": "LE relocation target slot 21"
+        },
+        {
+          "offset": 459035,
+          "old": "83d0",
+          "new": "96d0",
+          "purpose": "LE relocation target slot 20"
+        },
+        {
+          "offset": 459042,
+          "old": "7bd0",
+          "new": "8dd0",
+          "purpose": "LE relocation target slot 19"
+        },
+        {
+          "offset": 459049,
+          "old": "73d0",
+          "new": "84d0",
+          "purpose": "LE relocation target slot 18"
+        },
+        {
+          "offset": 459056,
+          "old": "6bd0",
+          "new": "7bd0",
+          "purpose": "LE relocation target slot 17"
+        },
+        {
+          "offset": 459063,
+          "old": "63d0",
+          "new": "72d0",
+          "purpose": "LE relocation target slot 16"
+        },
+        {
+          "offset": 459070,
+          "old": "5bd0",
+          "new": "69d0",
+          "purpose": "LE relocation target slot 15"
+        },
+        {
+          "offset": 459077,
+          "old": "53d0",
+          "new": "60d0",
+          "purpose": "LE relocation target slot 14"
+        },
+        {
+          "offset": 459084,
+          "old": "4bd0",
+          "new": "57d0",
+          "purpose": "LE relocation target slot 13"
+        },
+        {
+          "offset": 459091,
+          "old": "43d0",
+          "new": "4ed0",
+          "purpose": "LE relocation target slot 12"
+        },
+        {
+          "offset": 459098,
+          "old": "3bd0",
+          "new": "45d0",
+          "purpose": "LE relocation target slot 11"
+        },
+        {
+          "offset": 459105,
+          "old": "33d0",
+          "new": "3cd0",
+          "purpose": "LE relocation target slot 10"
+        },
+        {
+          "offset": 459112,
+          "old": "2bd0",
+          "new": "33d0",
+          "purpose": "LE relocation target slot 9"
+        },
+        {
+          "offset": 459119,
+          "old": "23d0",
+          "new": "2ad0",
+          "purpose": "LE relocation target slot 8"
+        },
+        {
+          "offset": 459126,
+          "old": "1bd0",
+          "new": "21d0",
+          "purpose": "LE relocation target slot 7"
+        },
+        {
+          "offset": 459133,
+          "old": "13d0",
+          "new": "18d0",
+          "purpose": "LE relocation target slot 6"
+        },
+        {
+          "offset": 459140,
+          "old": "0bd0",
+          "new": "0fd0",
+          "purpose": "LE relocation target slot 5"
+        },
+        {
+          "offset": 459147,
+          "old": "03d0",
+          "new": "06d0",
+          "purpose": "LE relocation target slot 4"
+        },
+        {
+          "offset": 459154,
+          "old": "fbcf",
+          "new": "fdcf",
+          "purpose": "LE relocation target slot 3"
+        },
+        {
+          "offset": 459161,
+          "old": "f3cf",
+          "new": "f4cf",
+          "purpose": "LE relocation target slot 2"
+        },
+        {
+          "offset": 827132,
+          "old": "08010000",
+          "new": "02010000",
+          "purpose": "close hover/click for Eszett"
+        },
+        {
+          "offset": 827156,
+          "old": "22010000",
+          "new": "24010000",
+          "purpose": "close hover/click for Eszett"
+        },
+        {
+          "offset": 827294,
+          "old": "08010000",
+          "new": "02010000",
+          "purpose": "close hover/click for Eszett"
+        },
+        {
+          "offset": 827318,
+          "old": "22010000",
+          "new": "24010000",
+          "purpose": "close hover/click for Eszett"
+        },
+        {
+          "offset": 827468,
+          "old": "08010000",
+          "new": "02010000",
+          "purpose": "close hover/click for Eszett"
+        },
+        {
+          "offset": 827492,
+          "old": "22010000",
+          "new": "24010000",
+          "purpose": "close hover/click for Eszett"
+        },
+        {
+          "offset": 835070,
+          "old": "08010000",
+          "new": "02010000",
+          "purpose": "close hover/click for Eszett"
+        },
+        {
+          "offset": 835094,
+          "old": "22010000",
+          "new": "24010000",
+          "purpose": "close hover/click for Eszett"
+        },
+        {
+          "offset": 835229,
+          "old": "08010000",
+          "new": "02010000",
+          "purpose": "close hover/click for Eszett"
+        },
+        {
+          "offset": 835253,
+          "old": "22010000",
+          "new": "24010000",
+          "purpose": "close hover/click for Eszett"
+        },
+        {
+          "offset": 835402,
+          "old": "08010000",
+          "new": "02010000",
+          "purpose": "close hover/click for Eszett"
+        },
+        {
+          "offset": 835426,
+          "old": "22010000",
+          "new": "24010000",
+          "purpose": "close hover/click for Eszett"
+        },
+        {
+          "offset": 841127,
+          "old": "08010000",
+          "new": "02010000",
+          "purpose": "close hover/click for Eszett"
+        },
+        {
+          "offset": 841151,
+          "old": "22010000",
+          "new": "24010000",
+          "purpose": "close hover/click for Eszett"
+        },
+        {
+          "offset": 841289,
+          "old": "08010000",
+          "new": "02010000",
+          "purpose": "close hover/click for Eszett"
+        },
+        {
+          "offset": 841313,
+          "old": "22010000",
+          "new": "24010000",
+          "purpose": "close hover/click for Eszett"
+        },
+        {
+          "offset": 841467,
+          "old": "08010000",
+          "new": "02010000",
+          "purpose": "close hover/click for Eszett"
+        },
+        {
+          "offset": 841491,
+          "old": "22010000",
+          "new": "24010000",
+          "purpose": "close hover/click for Eszett"
+        },
+        {
+          "offset": 843449,
+          "old": "08010000",
+          "new": "02010000",
+          "purpose": "close hover/click for Eszett"
+        },
+        {
+          "offset": 843473,
+          "old": "22010000",
+          "new": "24010000",
+          "purpose": "close hover/click for Eszett"
+        },
+        {
+          "offset": 843610,
+          "old": "08010000",
+          "new": "02010000",
+          "purpose": "close hover/click for Eszett"
+        },
+        {
+          "offset": 843634,
+          "old": "22010000",
+          "new": "24010000",
+          "purpose": "close hover/click for Eszett"
+        },
+        {
+          "offset": 843785,
+          "old": "08010000",
+          "new": "02010000",
+          "purpose": "close hover/click for Eszett"
+        },
+        {
+          "offset": 843809,
+          "old": "22010000",
+          "new": "24010000",
+          "purpose": "close hover/click for Eszett"
+        },
+        {
+          "offset": 1032658,
+          "old": "000000000000000000",
+          "new": "535049454c20323300",
+          "purpose": "slot 23, literal tail padding"
+        },
+        {
+          "offset": 1032750,
+          "old": "000000000000000000",
+          "new": "535049454c20323400",
+          "purpose": "slot 24, literal tail padding"
+        },
+        {
+          "offset": 1032823,
+          "old": "5468656d6100",
+          "new": "4f6465723a00",
+          "purpose": "dialog alternate input label"
+        },
+        {
+          "offset": 1032847,
+          "old": "5363686c69657373656e",
+          "new": "5363686c6965df656e00",
+          "purpose": "unified close fallback"
+        },
+        {
+          "offset": 1032943,
+          "old": "000000000000000000",
+          "new": "535049454c20323500",
+          "purpose": "slot 25, literal tail padding"
+        },
+        {
+          "offset": 1046815,
+          "old": "47414d452030310047414d452030320047414d452030330047414d452030340047414d452030350047414d452030360047414d452030370047414d452030380047414d452030390047414d452031300047414d452031310047414d452031320047414d452031330047414d452031340047414d452031350047414d452031360047414d452031370047414d452031380047414d452031390047414d452032300047414d452032310047414d452032320047414d452032330047414d452032340047414d4520323500",
+          "new": "535049454c20303100535049454c20303200535049454c20303300535049454c20303400535049454c20303500535049454c20303600535049454c20303700535049454c20303800535049454c20303900535049454c20313000535049454c20313100535049454c20313200535049454c20313300535049454c20313400535049454c20313500535049454c20313600535049454c20313700535049454c20313800535049454c20313900535049454c20323000535049454c20323100535049454c203232000000",
+          "purpose": "22 slot labels"
+        },
+        {
+          "offset": 1074520,
+          "old": "f3cf0000",
+          "new": "f4cf0000",
+          "purpose": "initialized pointer slot 2"
+        },
+        {
+          "offset": 1074524,
+          "old": "fbcf0000",
+          "new": "fdcf0000",
+          "purpose": "initialized pointer slot 3"
+        },
+        {
+          "offset": 1074528,
+          "old": "03d00000",
+          "new": "06d00000",
+          "purpose": "initialized pointer slot 4"
+        },
+        {
+          "offset": 1074532,
+          "old": "0bd00000",
+          "new": "0fd00000",
+          "purpose": "initialized pointer slot 5"
+        },
+        {
+          "offset": 1074536,
+          "old": "13d00000",
+          "new": "18d00000",
+          "purpose": "initialized pointer slot 6"
+        },
+        {
+          "offset": 1074540,
+          "old": "1bd00000",
+          "new": "21d00000",
+          "purpose": "initialized pointer slot 7"
+        },
+        {
+          "offset": 1074544,
+          "old": "23d00000",
+          "new": "2ad00000",
+          "purpose": "initialized pointer slot 8"
+        },
+        {
+          "offset": 1074548,
+          "old": "2bd00000",
+          "new": "33d00000",
+          "purpose": "initialized pointer slot 9"
+        },
+        {
+          "offset": 1074552,
+          "old": "33d00000",
+          "new": "3cd00000",
+          "purpose": "initialized pointer slot 10"
+        },
+        {
+          "offset": 1074556,
+          "old": "3bd00000",
+          "new": "45d00000",
+          "purpose": "initialized pointer slot 11"
+        },
+        {
+          "offset": 1074560,
+          "old": "43d00000",
+          "new": "4ed00000",
+          "purpose": "initialized pointer slot 12"
+        },
+        {
+          "offset": 1074564,
+          "old": "4bd00000",
+          "new": "57d00000",
+          "purpose": "initialized pointer slot 13"
+        },
+        {
+          "offset": 1074568,
+          "old": "53d00000",
+          "new": "60d00000",
+          "purpose": "initialized pointer slot 14"
+        },
+        {
+          "offset": 1074572,
+          "old": "5bd00000",
+          "new": "69d00000",
+          "purpose": "initialized pointer slot 15"
+        },
+        {
+          "offset": 1074576,
+          "old": "63d00000",
+          "new": "72d00000",
+          "purpose": "initialized pointer slot 16"
+        },
+        {
+          "offset": 1074580,
+          "old": "6bd00000",
+          "new": "7bd00000",
+          "purpose": "initialized pointer slot 17"
+        },
+        {
+          "offset": 1074584,
+          "old": "73d00000",
+          "new": "84d00000",
+          "purpose": "initialized pointer slot 18"
+        },
+        {
+          "offset": 1074588,
+          "old": "7bd00000",
+          "new": "8dd00000",
+          "purpose": "initialized pointer slot 19"
+        },
+        {
+          "offset": 1074592,
+          "old": "83d00000",
+          "new": "96d00000",
+          "purpose": "initialized pointer slot 20"
+        },
+        {
+          "offset": 1074596,
+          "old": "8bd00000",
+          "new": "9fd00000",
+          "purpose": "initialized pointer slot 21"
+        },
+        {
+          "offset": 1074600,
+          "old": "93d00000",
+          "new": "a8d00000",
+          "purpose": "initialized pointer slot 22"
+        },
+        {
+          "offset": 1074604,
+          "old": "9bd00000",
+          "new": "9e980000",
+          "purpose": "initialized pointer slot 23"
+        },
+        {
+          "offset": 1074608,
+          "old": "a3d00000",
+          "new": "fa980000",
+          "purpose": "initialized pointer slot 24"
+        },
+        {
+          "offset": 1074612,
+          "old": "abd00000",
+          "new": "bb990000",
+          "purpose": "initialized pointer slot 25"
+        }
+      ]
+    }
+  ],
+  "staging_exe": [
+    {
+      "size": 1173079,
+      "source_sha256": "33f390c66eb16ecf1f93d53e175775ba675eaa66f692c65a2d1ea1185cdadca2",
+      "target_sha256": "8b6ba63d9afedcf6f50e6412d40ed823509f203dcb4542dc52e0af45aa7dcb68",
+      "edits": [
+        {
+          "offset": 819415,
+          "old": "ea000000",
+          "new": "de000000",
+          "purpose": "Neues Spiel: Titel"
+        },
+        {
+          "offset": 819482,
+          "old": "ea000000",
+          "new": "d9000000",
+          "purpose": "Beenden: Titel"
+        },
+        {
+          "offset": 819582,
+          "old": "dc000000",
+          "new": "e9000000",
+          "purpose": "JA Text normal/Hover"
+        },
+        {
+          "offset": 819679,
+          "old": "7c010000",
+          "new": "7b010000",
+          "purpose": "NEIN Text normal/Hover"
+        },
+        {
+          "offset": 819958,
+          "old": "d2000000",
+          "new": "da000000",
+          "purpose": "JA Klick links"
+        },
+        {
+          "offset": 819970,
+          "old": "04010000",
+          "new": "0c010000",
+          "purpose": "JA Klick rechts"
+        },
+        {
+          "offset": 820083,
+          "old": "dc000000",
+          "new": "e9000000",
+          "purpose": "JA Text normal/Hover"
+        },
+        {
+          "offset": 820214,
+          "old": "7c010000",
+          "new": "7b010000",
+          "purpose": "NEIN Text normal/Hover"
+        },
+        {
+          "offset": 820344,
+          "old": "72010000",
+          "new": "74010000",
+          "purpose": "NEIN Klick links"
+        },
+        {
+          "offset": 820356,
+          "old": "9a010000",
+          "new": "a6010000",
+          "purpose": "NEIN Klick rechts"
+        },
+        {
+          "offset": 820473,
+          "old": "7c010000",
+          "new": "7b010000",
+          "purpose": "NEIN Text normal/Hover"
+        },
+        {
+          "offset": 820611,
+          "old": "dc000000",
+          "new": "e9000000",
+          "purpose": "JA Text normal/Hover"
+        },
+        {
+          "offset": 820805,
+          "old": "dc000000",
+          "new": "e9000000",
+          "purpose": "JA Text normal/Hover"
+        },
+        {
+          "offset": 820942,
+          "old": "7c010000",
+          "new": "7b010000",
+          "purpose": "NEIN Text normal/Hover"
+        },
+        {
+          "offset": 826665,
+          "old": "20010000",
+          "new": "19010000",
+          "purpose": "Quick Tips 1: toggle_on draw 1"
+        },
+        {
+          "offset": 826745,
+          "old": "20010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 1: toggle_off draw 1"
+        },
+        {
+          "offset": 827132,
+          "old": "ed000000",
+          "new": "02010000",
+          "purpose": "Quick Tips 1: close check 1 x-max"
+        },
+        {
+          "offset": 827144,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 1: close check 1 y-min"
+        },
+        {
+          "offset": 827156,
+          "old": "22010000",
+          "new": "24010000",
+          "purpose": "Quick Tips 1: close check 1 y-max"
+        },
+        {
+          "offset": 827294,
+          "old": "ed000000",
+          "new": "02010000",
+          "purpose": "Quick Tips 1: close check 2 x-max"
+        },
+        {
+          "offset": 827306,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 1: close check 2 y-min"
+        },
+        {
+          "offset": 827318,
+          "old": "22010000",
+          "new": "24010000",
+          "purpose": "Quick Tips 1: close check 2 y-max"
+        },
+        {
+          "offset": 827468,
+          "old": "ed000000",
+          "new": "02010000",
+          "purpose": "Quick Tips 1: close check 3 x-max"
+        },
+        {
+          "offset": 827480,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 1: close check 3 y-min"
+        },
+        {
+          "offset": 827492,
+          "old": "22010000",
+          "new": "24010000",
+          "purpose": "Quick Tips 1: close check 3 y-max"
+        },
+        {
+          "offset": 827544,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 1: next check 1 x-min"
+        },
+        {
+          "offset": 827556,
+          "old": "eb010000",
+          "new": "ca010000",
+          "purpose": "Quick Tips 1: next check 1 x-max"
+        },
+        {
+          "offset": 827568,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 1: next check 1 y-min"
+        },
+        {
+          "offset": 827707,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 1: next check 2 x-min"
+        },
+        {
+          "offset": 827719,
+          "old": "eb010000",
+          "new": "ca010000",
+          "purpose": "Quick Tips 1: next check 2 x-max"
+        },
+        {
+          "offset": 827731,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 1: next check 2 y-min"
+        },
+        {
+          "offset": 827880,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 1: next check 3 x-min"
+        },
+        {
+          "offset": 827892,
+          "old": "eb010000",
+          "new": "ca010000",
+          "purpose": "Quick Tips 1: next check 3 x-max"
+        },
+        {
+          "offset": 827904,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 1: next check 3 y-min"
+        },
+        {
+          "offset": 827968,
+          "old": "02010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 1: toggle check 1 x-min"
+        },
+        {
+          "offset": 827980,
+          "old": "6d010000",
+          "new": "69010000",
+          "purpose": "Quick Tips 1: toggle check 1 x-max"
+        },
+        {
+          "offset": 827992,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 1: toggle check 1 y-min"
+        },
+        {
+          "offset": 828004,
+          "old": "22010000",
+          "new": "25010000",
+          "purpose": "Quick Tips 1: toggle check 1 y-max"
+        },
+        {
+          "offset": 828097,
+          "old": "20010000",
+          "new": "19010000",
+          "purpose": "Quick Tips 1: toggle_on draw 2"
+        },
+        {
+          "offset": 828148,
+          "old": "20010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 1: toggle_off draw 2"
+        },
+        {
+          "offset": 828197,
+          "old": "02010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 1: toggle check 2 x-min"
+        },
+        {
+          "offset": 828209,
+          "old": "6d010000",
+          "new": "69010000",
+          "purpose": "Quick Tips 1: toggle check 2 x-max"
+        },
+        {
+          "offset": 828221,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 1: toggle check 2 y-min"
+        },
+        {
+          "offset": 828233,
+          "old": "22010000",
+          "new": "25010000",
+          "purpose": "Quick Tips 1: toggle check 2 y-max"
+        },
+        {
+          "offset": 828327,
+          "old": "20010000",
+          "new": "19010000",
+          "purpose": "Quick Tips 1: toggle_on draw 3"
+        },
+        {
+          "offset": 828378,
+          "old": "20010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 1: toggle_off draw 3"
+        },
+        {
+          "offset": 828440,
+          "old": "02010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 1: toggle check 3 x-min"
+        },
+        {
+          "offset": 828452,
+          "old": "6d010000",
+          "new": "69010000",
+          "purpose": "Quick Tips 1: toggle check 3 x-max"
+        },
+        {
+          "offset": 828464,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 1: toggle check 3 y-min"
+        },
+        {
+          "offset": 828476,
+          "old": "22010000",
+          "new": "25010000",
+          "purpose": "Quick Tips 1: toggle check 3 y-max"
+        },
+        {
+          "offset": 828563,
+          "old": "20010000",
+          "new": "19010000",
+          "purpose": "Quick Tips 1: toggle_on draw 4"
+        },
+        {
+          "offset": 828614,
+          "old": "20010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 1: toggle_off draw 4"
+        },
+        {
+          "offset": 834607,
+          "old": "20010000",
+          "new": "19010000",
+          "purpose": "Quick Tips 2: toggle_on draw 1"
+        },
+        {
+          "offset": 834687,
+          "old": "20010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 2: toggle_off draw 1"
+        },
+        {
+          "offset": 835070,
+          "old": "ed000000",
+          "new": "02010000",
+          "purpose": "Quick Tips 2: close check 1 x-max"
+        },
+        {
+          "offset": 835082,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 2: close check 1 y-min"
+        },
+        {
+          "offset": 835094,
+          "old": "22010000",
+          "new": "24010000",
+          "purpose": "Quick Tips 2: close check 1 y-max"
+        },
+        {
+          "offset": 835229,
+          "old": "ed000000",
+          "new": "02010000",
+          "purpose": "Quick Tips 2: close check 2 x-max"
+        },
+        {
+          "offset": 835241,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 2: close check 2 y-min"
+        },
+        {
+          "offset": 835253,
+          "old": "22010000",
+          "new": "24010000",
+          "purpose": "Quick Tips 2: close check 2 y-max"
+        },
+        {
+          "offset": 835402,
+          "old": "ed000000",
+          "new": "02010000",
+          "purpose": "Quick Tips 2: close check 3 x-max"
+        },
+        {
+          "offset": 835414,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 2: close check 3 y-min"
+        },
+        {
+          "offset": 835426,
+          "old": "22010000",
+          "new": "24010000",
+          "purpose": "Quick Tips 2: close check 3 y-max"
+        },
+        {
+          "offset": 835492,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 2: next check 1 x-min"
+        },
+        {
+          "offset": 835504,
+          "old": "eb010000",
+          "new": "ca010000",
+          "purpose": "Quick Tips 2: next check 1 x-max"
+        },
+        {
+          "offset": 835516,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 2: next check 1 y-min"
+        },
+        {
+          "offset": 835653,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 2: next check 2 x-min"
+        },
+        {
+          "offset": 835665,
+          "old": "eb010000",
+          "new": "ca010000",
+          "purpose": "Quick Tips 2: next check 2 x-max"
+        },
+        {
+          "offset": 835677,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 2: next check 2 y-min"
+        },
+        {
+          "offset": 835830,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 2: next check 3 x-min"
+        },
+        {
+          "offset": 835842,
+          "old": "eb010000",
+          "new": "ca010000",
+          "purpose": "Quick Tips 2: next check 3 x-max"
+        },
+        {
+          "offset": 835854,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 2: next check 3 y-min"
+        },
+        {
+          "offset": 835932,
+          "old": "02010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 2: toggle check 1 x-min"
+        },
+        {
+          "offset": 835944,
+          "old": "6d010000",
+          "new": "69010000",
+          "purpose": "Quick Tips 2: toggle check 1 x-max"
+        },
+        {
+          "offset": 835956,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 2: toggle check 1 y-min"
+        },
+        {
+          "offset": 835968,
+          "old": "22010000",
+          "new": "25010000",
+          "purpose": "Quick Tips 2: toggle check 1 y-max"
+        },
+        {
+          "offset": 836061,
+          "old": "20010000",
+          "new": "19010000",
+          "purpose": "Quick Tips 2: toggle_on draw 2"
+        },
+        {
+          "offset": 836112,
+          "old": "20010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 2: toggle_off draw 2"
+        },
+        {
+          "offset": 836161,
+          "old": "02010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 2: toggle check 2 x-min"
+        },
+        {
+          "offset": 836173,
+          "old": "6d010000",
+          "new": "69010000",
+          "purpose": "Quick Tips 2: toggle check 2 x-max"
+        },
+        {
+          "offset": 836185,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 2: toggle check 2 y-min"
+        },
+        {
+          "offset": 836197,
+          "old": "22010000",
+          "new": "25010000",
+          "purpose": "Quick Tips 2: toggle check 2 y-max"
+        },
+        {
+          "offset": 836291,
+          "old": "20010000",
+          "new": "19010000",
+          "purpose": "Quick Tips 2: toggle_on draw 3"
+        },
+        {
+          "offset": 836342,
+          "old": "20010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 2: toggle_off draw 3"
+        },
+        {
+          "offset": 836404,
+          "old": "02010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 2: toggle check 3 x-min"
+        },
+        {
+          "offset": 836416,
+          "old": "6d010000",
+          "new": "69010000",
+          "purpose": "Quick Tips 2: toggle check 3 x-max"
+        },
+        {
+          "offset": 836428,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 2: toggle check 3 y-min"
+        },
+        {
+          "offset": 836440,
+          "old": "22010000",
+          "new": "25010000",
+          "purpose": "Quick Tips 2: toggle check 3 y-max"
+        },
+        {
+          "offset": 836527,
+          "old": "20010000",
+          "new": "19010000",
+          "purpose": "Quick Tips 2: toggle_on draw 4"
+        },
+        {
+          "offset": 836578,
+          "old": "20010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 2: toggle_off draw 4"
+        },
+        {
+          "offset": 840666,
+          "old": "20010000",
+          "new": "19010000",
+          "purpose": "Quick Tips 3: toggle_on draw 1"
+        },
+        {
+          "offset": 840744,
+          "old": "20010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 3: toggle_off draw 1"
+        },
+        {
+          "offset": 841127,
+          "old": "ed000000",
+          "new": "02010000",
+          "purpose": "Quick Tips 3: close check 1 x-max"
+        },
+        {
+          "offset": 841139,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 3: close check 1 y-min"
+        },
+        {
+          "offset": 841151,
+          "old": "22010000",
+          "new": "24010000",
+          "purpose": "Quick Tips 3: close check 1 y-max"
+        },
+        {
+          "offset": 841289,
+          "old": "ed000000",
+          "new": "02010000",
+          "purpose": "Quick Tips 3: close check 2 x-max"
+        },
+        {
+          "offset": 841301,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 3: close check 2 y-min"
+        },
+        {
+          "offset": 841313,
+          "old": "22010000",
+          "new": "24010000",
+          "purpose": "Quick Tips 3: close check 2 y-max"
+        },
+        {
+          "offset": 841467,
+          "old": "ed000000",
+          "new": "02010000",
+          "purpose": "Quick Tips 3: close check 3 x-max"
+        },
+        {
+          "offset": 841479,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 3: close check 3 y-min"
+        },
+        {
+          "offset": 841491,
+          "old": "22010000",
+          "new": "24010000",
+          "purpose": "Quick Tips 3: close check 3 y-max"
+        },
+        {
+          "offset": 841557,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 3: next check 1 x-min"
+        },
+        {
+          "offset": 841569,
+          "old": "eb010000",
+          "new": "ca010000",
+          "purpose": "Quick Tips 3: next check 1 x-max"
+        },
+        {
+          "offset": 841581,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 3: next check 1 y-min"
+        },
+        {
+          "offset": 841716,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 3: next check 2 x-min"
+        },
+        {
+          "offset": 841728,
+          "old": "eb010000",
+          "new": "ca010000",
+          "purpose": "Quick Tips 3: next check 2 x-max"
+        },
+        {
+          "offset": 841740,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 3: next check 2 y-min"
+        },
+        {
+          "offset": 841889,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 3: next check 3 x-min"
+        },
+        {
+          "offset": 841901,
+          "old": "eb010000",
+          "new": "ca010000",
+          "purpose": "Quick Tips 3: next check 3 x-max"
+        },
+        {
+          "offset": 841913,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 3: next check 3 y-min"
+        },
+        {
+          "offset": 841991,
+          "old": "02010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 3: toggle check 1 x-min"
+        },
+        {
+          "offset": 842003,
+          "old": "6d010000",
+          "new": "69010000",
+          "purpose": "Quick Tips 3: toggle check 1 x-max"
+        },
+        {
+          "offset": 842015,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 3: toggle check 1 y-min"
+        },
+        {
+          "offset": 842027,
+          "old": "22010000",
+          "new": "25010000",
+          "purpose": "Quick Tips 3: toggle check 1 y-max"
+        },
+        {
+          "offset": 842120,
+          "old": "20010000",
+          "new": "19010000",
+          "purpose": "Quick Tips 3: toggle_on draw 2"
+        },
+        {
+          "offset": 842171,
+          "old": "20010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 3: toggle_off draw 2"
+        },
+        {
+          "offset": 842220,
+          "old": "02010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 3: toggle check 2 x-min"
+        },
+        {
+          "offset": 842232,
+          "old": "6d010000",
+          "new": "69010000",
+          "purpose": "Quick Tips 3: toggle check 2 x-max"
+        },
+        {
+          "offset": 842244,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 3: toggle check 2 y-min"
+        },
+        {
+          "offset": 842256,
+          "old": "22010000",
+          "new": "25010000",
+          "purpose": "Quick Tips 3: toggle check 2 y-max"
+        },
+        {
+          "offset": 842350,
+          "old": "20010000",
+          "new": "19010000",
+          "purpose": "Quick Tips 3: toggle_on draw 3"
+        },
+        {
+          "offset": 842401,
+          "old": "20010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 3: toggle_off draw 3"
+        },
+        {
+          "offset": 842463,
+          "old": "02010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 3: toggle check 3 x-min"
+        },
+        {
+          "offset": 842475,
+          "old": "6d010000",
+          "new": "69010000",
+          "purpose": "Quick Tips 3: toggle check 3 x-max"
+        },
+        {
+          "offset": 842487,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 3: toggle check 3 y-min"
+        },
+        {
+          "offset": 842499,
+          "old": "22010000",
+          "new": "25010000",
+          "purpose": "Quick Tips 3: toggle check 3 y-max"
+        },
+        {
+          "offset": 842586,
+          "old": "20010000",
+          "new": "19010000",
+          "purpose": "Quick Tips 3: toggle_on draw 4"
+        },
+        {
+          "offset": 842637,
+          "old": "20010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 3: toggle_off draw 4"
+        },
+        {
+          "offset": 842987,
+          "old": "20010000",
+          "new": "19010000",
+          "purpose": "Quick Tips 4: toggle_on draw 1"
+        },
+        {
+          "offset": 843067,
+          "old": "20010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 4: toggle_off draw 1"
+        },
+        {
+          "offset": 843449,
+          "old": "ed000000",
+          "new": "02010000",
+          "purpose": "Quick Tips 4: close check 1 x-max"
+        },
+        {
+          "offset": 843461,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 4: close check 1 y-min"
+        },
+        {
+          "offset": 843473,
+          "old": "22010000",
+          "new": "24010000",
+          "purpose": "Quick Tips 4: close check 1 y-max"
+        },
+        {
+          "offset": 843610,
+          "old": "ed000000",
+          "new": "02010000",
+          "purpose": "Quick Tips 4: close check 2 x-max"
+        },
+        {
+          "offset": 843622,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 4: close check 2 y-min"
+        },
+        {
+          "offset": 843634,
+          "old": "22010000",
+          "new": "24010000",
+          "purpose": "Quick Tips 4: close check 2 y-max"
+        },
+        {
+          "offset": 843785,
+          "old": "ed000000",
+          "new": "02010000",
+          "purpose": "Quick Tips 4: close check 3 x-max"
+        },
+        {
+          "offset": 843797,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 4: close check 3 y-min"
+        },
+        {
+          "offset": 843809,
+          "old": "22010000",
+          "new": "24010000",
+          "purpose": "Quick Tips 4: close check 3 y-max"
+        },
+        {
+          "offset": 843875,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 4: next check 1 x-min"
+        },
+        {
+          "offset": 843887,
+          "old": "eb010000",
+          "new": "ca010000",
+          "purpose": "Quick Tips 4: next check 1 x-max"
+        },
+        {
+          "offset": 843899,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 4: next check 1 y-min"
+        },
+        {
+          "offset": 844036,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 4: next check 2 x-min"
+        },
+        {
+          "offset": 844048,
+          "old": "eb010000",
+          "new": "ca010000",
+          "purpose": "Quick Tips 4: next check 2 x-max"
+        },
+        {
+          "offset": 844060,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 4: next check 2 y-min"
+        },
+        {
+          "offset": 844211,
+          "old": "a4010000",
+          "new": "96010000",
+          "purpose": "Quick Tips 4: next check 3 x-min"
+        },
+        {
+          "offset": 844223,
+          "old": "eb010000",
+          "new": "ca010000",
+          "purpose": "Quick Tips 4: next check 3 x-max"
+        },
+        {
+          "offset": 844235,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 4: next check 3 y-min"
+        },
+        {
+          "offset": 844313,
+          "old": "02010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 4: toggle check 1 x-min"
+        },
+        {
+          "offset": 844325,
+          "old": "6d010000",
+          "new": "69010000",
+          "purpose": "Quick Tips 4: toggle check 1 x-max"
+        },
+        {
+          "offset": 844337,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 4: toggle check 1 y-min"
+        },
+        {
+          "offset": 844349,
+          "old": "22010000",
+          "new": "25010000",
+          "purpose": "Quick Tips 4: toggle check 1 y-max"
+        },
+        {
+          "offset": 844444,
+          "old": "20010000",
+          "new": "19010000",
+          "purpose": "Quick Tips 4: toggle_on draw 2"
+        },
+        {
+          "offset": 844495,
+          "old": "20010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 4: toggle_off draw 2"
+        },
+        {
+          "offset": 844544,
+          "old": "02010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 4: toggle check 2 x-min"
+        },
+        {
+          "offset": 844556,
+          "old": "6d010000",
+          "new": "69010000",
+          "purpose": "Quick Tips 4: toggle check 2 x-max"
+        },
+        {
+          "offset": 844568,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 4: toggle check 2 y-min"
+        },
+        {
+          "offset": 844580,
+          "old": "22010000",
+          "new": "25010000",
+          "purpose": "Quick Tips 4: toggle check 2 y-max"
+        },
+        {
+          "offset": 844676,
+          "old": "20010000",
+          "new": "19010000",
+          "purpose": "Quick Tips 4: toggle_on draw 3"
+        },
+        {
+          "offset": 844727,
+          "old": "20010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 4: toggle_off draw 3"
+        },
+        {
+          "offset": 844789,
+          "old": "02010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 4: toggle check 3 x-min"
+        },
+        {
+          "offset": 844801,
+          "old": "6d010000",
+          "new": "69010000",
+          "purpose": "Quick Tips 4: toggle check 3 x-max"
+        },
+        {
+          "offset": 844813,
+          "old": "18010000",
+          "new": "17010000",
+          "purpose": "Quick Tips 4: toggle check 3 y-min"
+        },
+        {
+          "offset": 844825,
+          "old": "22010000",
+          "new": "25010000",
+          "purpose": "Quick Tips 4: toggle check 3 y-max"
+        },
+        {
+          "offset": 844912,
+          "old": "20010000",
+          "new": "19010000",
+          "purpose": "Quick Tips 4: toggle_on draw 4"
+        },
+        {
+          "offset": 844963,
+          "old": "20010000",
+          "new": "18010000",
+          "purpose": "Quick Tips 4: toggle_off draw 4"
+        }
+      ]
+    },
+    {
+      "size": 1173079,
+      "source_sha256": "8b6ba63d9afedcf6f50e6412d40ed823509f203dcb4542dc52e0af45aa7dcb68",
+      "target_sha256": "58f61df8f611194123f70dababccc1324d31149b3a6943c0f9067777b4df4077",
+      "edits": [
+        {
+          "offset": 459000,
+          "old": "abd0",
+          "new": "bb99",
+          "purpose": "LE relocation target slot 25"
+        },
+        {
+          "offset": 459007,
+          "old": "a3d0",
+          "new": "fa98",
+          "purpose": "LE relocation target slot 24"
+        },
+        {
+          "offset": 459014,
+          "old": "9bd0",
+          "new": "9e98",
+          "purpose": "LE relocation target slot 23"
+        },
+        {
+          "offset": 459021,
+          "old": "93d0",
+          "new": "a8d0",
+          "purpose": "LE relocation target slot 22"
+        },
+        {
+          "offset": 459028,
+          "old": "8bd0",
+          "new": "9fd0",
+          "purpose": "LE relocation target slot 21"
+        },
+        {
+          "offset": 459035,
+          "old": "83d0",
+          "new": "96d0",
+          "purpose": "LE relocation target slot 20"
+        },
+        {
+          "offset": 459042,
+          "old": "7bd0",
+          "new": "8dd0",
+          "purpose": "LE relocation target slot 19"
+        },
+        {
+          "offset": 459049,
+          "old": "73d0",
+          "new": "84d0",
+          "purpose": "LE relocation target slot 18"
+        },
+        {
+          "offset": 459056,
+          "old": "6bd0",
+          "new": "7bd0",
+          "purpose": "LE relocation target slot 17"
+        },
+        {
+          "offset": 459063,
+          "old": "63d0",
+          "new": "72d0",
+          "purpose": "LE relocation target slot 16"
+        },
+        {
+          "offset": 459070,
+          "old": "5bd0",
+          "new": "69d0",
+          "purpose": "LE relocation target slot 15"
+        },
+        {
+          "offset": 459077,
+          "old": "53d0",
+          "new": "60d0",
+          "purpose": "LE relocation target slot 14"
+        },
+        {
+          "offset": 459084,
+          "old": "4bd0",
+          "new": "57d0",
+          "purpose": "LE relocation target slot 13"
+        },
+        {
+          "offset": 459091,
+          "old": "43d0",
+          "new": "4ed0",
+          "purpose": "LE relocation target slot 12"
+        },
+        {
+          "offset": 459098,
+          "old": "3bd0",
+          "new": "45d0",
+          "purpose": "LE relocation target slot 11"
+        },
+        {
+          "offset": 459105,
+          "old": "33d0",
+          "new": "3cd0",
+          "purpose": "LE relocation target slot 10"
+        },
+        {
+          "offset": 459112,
+          "old": "2bd0",
+          "new": "33d0",
+          "purpose": "LE relocation target slot 9"
+        },
+        {
+          "offset": 459119,
+          "old": "23d0",
+          "new": "2ad0",
+          "purpose": "LE relocation target slot 8"
+        },
+        {
+          "offset": 459126,
+          "old": "1bd0",
+          "new": "21d0",
+          "purpose": "LE relocation target slot 7"
+        },
+        {
+          "offset": 459133,
+          "old": "13d0",
+          "new": "18d0",
+          "purpose": "LE relocation target slot 6"
+        },
+        {
+          "offset": 459140,
+          "old": "0bd0",
+          "new": "0fd0",
+          "purpose": "LE relocation target slot 5"
+        },
+        {
+          "offset": 459147,
+          "old": "03d0",
+          "new": "06d0",
+          "purpose": "LE relocation target slot 4"
+        },
+        {
+          "offset": 459154,
+          "old": "fbcf",
+          "new": "fdcf",
+          "purpose": "LE relocation target slot 3"
+        },
+        {
+          "offset": 459161,
+          "old": "f3cf",
+          "new": "f4cf",
+          "purpose": "LE relocation target slot 2"
+        },
+        {
+          "offset": 1032658,
+          "old": "000000000000000000",
+          "new": "535049454c20323300",
+          "purpose": "slot 23, literal tail padding"
+        },
+        {
+          "offset": 1032750,
+          "old": "000000000000000000",
+          "new": "535049454c20323400",
+          "purpose": "slot 24, literal tail padding"
+        },
+        {
+          "offset": 1032823,
+          "old": "5468656d6100",
+          "new": "4f6465723a00",
+          "purpose": "dialog alternate input label"
+        },
+        {
+          "offset": 1032943,
+          "old": "000000000000000000",
+          "new": "535049454c20323500",
+          "purpose": "slot 25, literal tail padding"
+        },
+        {
+          "offset": 1046815,
+          "old": "47414d452030310047414d452030320047414d452030330047414d452030340047414d452030350047414d452030360047414d452030370047414d452030380047414d452030390047414d452031300047414d452031310047414d452031320047414d452031330047414d452031340047414d452031350047414d452031360047414d452031370047414d452031380047414d452031390047414d452032300047414d452032310047414d452032320047414d452032330047414d452032340047414d4520323500",
+          "new": "535049454c20303100535049454c20303200535049454c20303300535049454c20303400535049454c20303500535049454c20303600535049454c20303700535049454c20303800535049454c20303900535049454c20313000535049454c20313100535049454c20313200535049454c20313300535049454c20313400535049454c20313500535049454c20313600535049454c20313700535049454c20313800535049454c20313900535049454c20323000535049454c20323100535049454c203232000000",
+          "purpose": "22 slot labels"
+        },
+        {
+          "offset": 1074520,
+          "old": "f3cf0000",
+          "new": "f4cf0000",
+          "purpose": "initialized pointer slot 2"
+        },
+        {
+          "offset": 1074524,
+          "old": "fbcf0000",
+          "new": "fdcf0000",
+          "purpose": "initialized pointer slot 3"
+        },
+        {
+          "offset": 1074528,
+          "old": "03d00000",
+          "new": "06d00000",
+          "purpose": "initialized pointer slot 4"
+        },
+        {
+          "offset": 1074532,
+          "old": "0bd00000",
+          "new": "0fd00000",
+          "purpose": "initialized pointer slot 5"
+        },
+        {
+          "offset": 1074536,
+          "old": "13d00000",
+          "new": "18d00000",
+          "purpose": "initialized pointer slot 6"
+        },
+        {
+          "offset": 1074540,
+          "old": "1bd00000",
+          "new": "21d00000",
+          "purpose": "initialized pointer slot 7"
+        },
+        {
+          "offset": 1074544,
+          "old": "23d00000",
+          "new": "2ad00000",
+          "purpose": "initialized pointer slot 8"
+        },
+        {
+          "offset": 1074548,
+          "old": "2bd00000",
+          "new": "33d00000",
+          "purpose": "initialized pointer slot 9"
+        },
+        {
+          "offset": 1074552,
+          "old": "33d00000",
+          "new": "3cd00000",
+          "purpose": "initialized pointer slot 10"
+        },
+        {
+          "offset": 1074556,
+          "old": "3bd00000",
+          "new": "45d00000",
+          "purpose": "initialized pointer slot 11"
+        },
+        {
+          "offset": 1074560,
+          "old": "43d00000",
+          "new": "4ed00000",
+          "purpose": "initialized pointer slot 12"
+        },
+        {
+          "offset": 1074564,
+          "old": "4bd00000",
+          "new": "57d00000",
+          "purpose": "initialized pointer slot 13"
+        },
+        {
+          "offset": 1074568,
+          "old": "53d00000",
+          "new": "60d00000",
+          "purpose": "initialized pointer slot 14"
+        },
+        {
+          "offset": 1074572,
+          "old": "5bd00000",
+          "new": "69d00000",
+          "purpose": "initialized pointer slot 15"
+        },
+        {
+          "offset": 1074576,
+          "old": "63d00000",
+          "new": "72d00000",
+          "purpose": "initialized pointer slot 16"
+        },
+        {
+          "offset": 1074580,
+          "old": "6bd00000",
+          "new": "7bd00000",
+          "purpose": "initialized pointer slot 17"
+        },
+        {
+          "offset": 1074584,
+          "old": "73d00000",
+          "new": "84d00000",
+          "purpose": "initialized pointer slot 18"
+        },
+        {
+          "offset": 1074588,
+          "old": "7bd00000",
+          "new": "8dd00000",
+          "purpose": "initialized pointer slot 19"
+        },
+        {
+          "offset": 1074592,
+          "old": "83d00000",
+          "new": "96d00000",
+          "purpose": "initialized pointer slot 20"
+        },
+        {
+          "offset": 1074596,
+          "old": "8bd00000",
+          "new": "9fd00000",
+          "purpose": "initialized pointer slot 21"
+        },
+        {
+          "offset": 1074600,
+          "old": "93d00000",
+          "new": "a8d00000",
+          "purpose": "initialized pointer slot 22"
+        },
+        {
+          "offset": 1074604,
+          "old": "9bd00000",
+          "new": "9e980000",
+          "purpose": "initialized pointer slot 23"
+        },
+        {
+          "offset": 1074608,
+          "old": "a3d00000",
+          "new": "fa980000",
+          "purpose": "initialized pointer slot 24"
+        },
+        {
+          "offset": 1074612,
+          "old": "abd00000",
+          "new": "bb990000",
+          "purpose": "initialized pointer slot 25"
+        }
+      ]
+    },
+    {
+      "size": 1173079,
+      "source_sha256": "58f61df8f611194123f70dababccc1324d31149b3a6943c0f9067777b4df4077",
+      "target_sha256": "54b32fb22778bf3fcb81b9c193e1f7d242124f9256877339be69e53df9a4aab5",
+      "edits": [
+        {
+          "offset": 1047596,
+          "old": "6d656e752e696e69",
+          "new": "6d6e64652e696e69"
+        }
+      ]
+    }
+  ],
+  "fonts": [
+    {
+      "path": "GRAPHIC/FONT/MEDFONT1.CFT",
+      "source_sha256": "625d49f3bfb4c9c08734813b93ec64c127a94043f2fa3f60864897b8253d20cd",
+      "staging_sha256": "7ef9b925b8b5d1e07ed4e4fd646eddf723d68bdb9f30d71c53b8a44a81ffbeb3",
+      "target_sha256": "e82c7ff7b11c0b191660a1a508a8b9c1ae5e54b1f9f7071f5dac767ecc912da6",
+      "source_size": 19846,
+      "target_size": 20026,
+      "glyph_hex": "00000000000000000000000000010101010000000000010f0f0f0f01000000010f0f01010f0f010000010f010000010f010000010f0100010f0f010000010f01010f0f01000000010f0100010f0f010000010f01000001010f0100010f01000000010f0100010f01000000010f0100010f01010101010f0100010f010f0f0f0f010000010f0101010101000000000100000000000000000000000000000000000000000000000000000000000000000000000000",
+      "edits": [
+        {
+          "offset": 3202,
+          "old": "01",
+          "new": "00"
+        },
+        {
+          "offset": 3207,
+          "old": "01",
+          "new": "00"
+        },
+        {
+          "offset": 4252,
+          "old": "01",
+          "new": "00"
+        },
+        {
+          "offset": 4259,
+          "old": "01",
+          "new": "00"
+        },
+        {
+          "offset": 6357,
+          "old": "0101",
+          "new": "0000"
+        },
+        {
+          "offset": 7408,
+          "old": "01",
+          "new": "00"
+        },
+        {
+          "offset": 8463,
+          "old": "01",
+          "new": "00"
+        },
+        {
+          "offset": 9510,
+          "old": "01",
+          "new": "00"
+        },
+        {
+          "offset": 9515,
+          "old": "01",
+          "new": "00"
+        },
+        {
+          "offset": 10562,
+          "old": "01",
+          "new": "00"
+        },
+        {
+          "offset": 10564,
+          "old": "0f",
+          "new": "01"
+        },
+        {
+          "offset": 11614,
+          "old": "01",
+          "new": "00"
+        },
+        {
+          "offset": 12665,
+          "old": "01",
+          "new": "00"
+        },
+        {
+          "offset": 13717,
+          "old": "0f",
+          "new": "01"
+        },
+        {
+          "offset": 14770,
+          "old": "01",
+          "new": "00"
+        },
+        {
+          "offset": 15820,
+          "old": "01",
+          "new": "00"
+        },
+        {
+          "offset": 16864,
+          "old": "01",
+          "new": "00"
+        },
+        {
+          "offset": 16866,
+          "old": "01",
+          "new": "00"
+        }
+      ]
+    },
+    {
+      "path": "GRAPHIC/FONT/MEDFONT2.CFT",
+      "source_sha256": "7c7138cb4e4ecdf4e040e469746231daf470aafdbc8756091a75a549ff9e050b",
+      "staging_sha256": "93a5f7540b7521a35947f75e9607fcd15e2cf48446ed6a3d7139d1432ef31f99",
+      "target_sha256": "9df92ee770eeea293321cace10032c865b107cbe95f514aa236ed6369249beb7",
+      "source_size": 19846,
+      "target_size": 20026,
+      "glyph_hex": "00000000000000000000000000010101010000000000014c4c4c4c01000000014c4c01014c4c010000014c010000014c010000014c0100014c4c010000014c01014c4c01000000014c0100014c4c010000014c01000001014c0100014c01000000014c0100014c01000000014c0100014c01010101014c0100014c014c4c4c4c010000014c0101010101000000000100000000000000000000000000000000000000000000000000000000000000000000000000",
+      "edits": [
+        {
+          "offset": 3202,
+          "old": "01",
+          "new": "00"
+        },
+        {
+          "offset": 3207,
+          "old": "01",
+          "new": "00"
+        },
+        {
+          "offset": 4252,
+          "old": "01",
+          "new": "00"
+        },
+        {
+          "offset": 4259,
+          "old": "01",
+          "new": "00"
+        },
+        {
+          "offset": 6357,
+          "old": "0101",
+          "new": "0000"
+        },
+        {
+          "offset": 7408,
+          "old": "01",
+          "new": "00"
+        },
+        {
+          "offset": 8463,
+          "old": "01",
+          "new": "00"
+        },
+        {
+          "offset": 9510,
+          "old": "01",
+          "new": "00"
+        },
+        {
+          "offset": 9515,
+          "old": "01",
+          "new": "00"
+        },
+        {
+          "offset": 10562,
+          "old": "01",
+          "new": "00"
+        },
+        {
+          "offset": 10564,
+          "old": "4c",
+          "new": "01"
+        },
+        {
+          "offset": 11614,
+          "old": "01",
+          "new": "00"
+        },
+        {
+          "offset": 12665,
+          "old": "01",
+          "new": "00"
+        },
+        {
+          "offset": 13717,
+          "old": "4c",
+          "new": "01"
+        },
+        {
+          "offset": 14770,
+          "old": "01",
+          "new": "00"
+        },
+        {
+          "offset": 15820,
+          "old": "01",
+          "new": "00"
+        },
+        {
+          "offset": 16864,
+          "old": "01",
+          "new": "00"
+        },
+        {
+          "offset": 16866,
+          "old": "01",
+          "new": "00"
+        }
+      ]
+    }
+  ],
+  "menu_sha256": "7208ede22c8d8a274d8f57ef21fcf57128d17ef6241054ecce1118cc95b06f95",
+  "save_bitmap": {
+    "path": "1:/GRAPHIC/OTHER/SAVEGAME.BM",
+    "source_sha256": "5cc7509b09e1e489ea12b75e012868b5e02b10d58d1becf27f8bf80d96de16ae",
+    "target_sha256": "028faac9bc073d1286872d32f29b0fd157298e8fe2b1dd0c020b3c0c102eb84c",
+    "size": 307212,
+    "edits": [
+      {
+        "offset": 295730,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 295734,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 295747,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 295817,
+        "old": "0f0f0f",
+        "new": "010101"
+      },
+      {
+        "offset": 295821,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 295823,
+        "old": "0f0f0f0f0f0f",
+        "new": "010101010101"
+      },
+      {
+        "offset": 295831,
+        "old": "0f0f0f0f0f0f0f",
+        "new": "01010101010101"
+      },
+      {
+        "offset": 295839,
+        "old": "0f0f0f0f0f",
+        "new": "0101010101"
+      },
+      {
+        "offset": 295847,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 295850,
+        "old": "010f010f0f0f",
+        "new": "0f010f010101"
+      },
+      {
+        "offset": 295858,
+        "old": "0f0f0f",
+        "new": "010101"
+      },
+      {
+        "offset": 295862,
+        "old": "0f0f0f0f0f0f0f",
+        "new": "01010101010101"
+      },
+      {
+        "offset": 295870,
+        "old": "0f0f0f",
+        "new": "010101"
+      },
+      {
+        "offset": 295874,
+        "old": "0f0f",
+        "new": "0101"
+      },
+      {
+        "offset": 295879,
+        "old": "0f0f0f",
+        "new": "010101"
+      },
+      {
+        "offset": 295884,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 295939,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 295942,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 295945,
+        "old": "0101",
+        "new": "0f0f"
+      },
+      {
+        "offset": 296369,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 296373,
+        "old": "0101",
+        "new": "0f0f"
+      },
+      {
+        "offset": 296387,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 296399,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 296413,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 296441,
+        "old": "0101",
+        "new": "0f0f"
+      },
+      {
+        "offset": 296456,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 296460,
+        "old": "0f0f",
+        "new": "0101"
+      },
+      {
+        "offset": 296464,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 296469,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 296472,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 296477,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 296481,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 296486,
+        "old": "0f01",
+        "new": "010f"
+      },
+      {
+        "offset": 296490,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 296492,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 296494,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 296499,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 296503,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 296508,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 296511,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 296513,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 296516,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 296520,
+        "old": "0f0f",
+        "new": "0101"
+      },
+      {
+        "offset": 296525,
+        "old": "0f01",
+        "new": "010f"
+      },
+      {
+        "offset": 296586,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 296594,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 297009,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 297014,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 297041,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 297053,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 297082,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 297096,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 297101,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 297104,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 297109,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 297112,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 297117,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 297121,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 297125,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 297127,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 297131,
+        "old": "0f01",
+        "new": "010f"
+      },
+      {
+        "offset": 297134,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 297139,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 297143,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 297148,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 297151,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 297156,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 297160,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 297162,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 297165,
+        "old": "0f01",
+        "new": "010f"
+      },
+      {
+        "offset": 297226,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 297236,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 297649,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 297656,
+        "old": "0101",
+        "new": "0f0f"
+      },
+      {
+        "offset": 297659,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 297665,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 297673,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 297681,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 297686,
+        "old": "01010101",
+        "new": "0f0f0f0f"
+      },
+      {
+        "offset": 297692,
+        "old": "0101010101",
+        "new": "0f0f0f0f0f"
+      },
+      {
+        "offset": 297700,
+        "old": "01010101",
+        "new": "0f0f0f0f"
+      },
+      {
+        "offset": 297707,
+        "old": "0101",
+        "new": "0f0f"
+      },
+      {
+        "offset": 297710,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 297718,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 297722,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 297733,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 297737,
+        "old": "0101",
+        "new": "0f0f"
+      },
+      {
+        "offset": 297740,
+        "old": "0101",
+        "new": "0f0f"
+      },
+      {
+        "offset": 297744,
+        "old": "0f0101",
+        "new": "010f0f"
+      },
+      {
+        "offset": 297751,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 297754,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 297761,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 297765,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 297767,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 297775,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 297777,
+        "old": "0101",
+        "new": "0f0f"
+      },
+      {
+        "offset": 297783,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 297785,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 297787,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 297792,
+        "old": "0101",
+        "new": "0f0f"
+      },
+      {
+        "offset": 297796,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 297799,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 297801,
+        "old": "010f01",
+        "new": "0f010f"
+      },
+      {
+        "offset": 297805,
+        "old": "0f01",
+        "new": "010f"
+      },
+      {
+        "offset": 297808,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 297816,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 297822,
+        "old": "0101",
+        "new": "0f0f"
+      },
+      {
+        "offset": 297825,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 297830,
+        "old": "0101",
+        "new": "0f0f"
+      },
+      {
+        "offset": 297833,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 297847,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 297853,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 297858,
+        "old": "01010101",
+        "new": "0f0f0f0f"
+      },
+      {
+        "offset": 297866,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 297868,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 297876,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 297882,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 297888,
+        "old": "0101",
+        "new": "0f0f"
+      },
+      {
+        "offset": 297891,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 298290,
+        "old": "0101",
+        "new": "0f0f"
+      },
+      {
+        "offset": 298297,
+        "old": "0101",
+        "new": "0f0f"
+      },
+      {
+        "offset": 298302,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298307,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298312,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298316,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298321,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298325,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298329,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298333,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298339,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298344,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298348,
+        "old": "0101",
+        "new": "0f0f"
+      },
+      {
+        "offset": 298353,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298357,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298361,
+        "old": "0101",
+        "new": "0f0f"
+      },
+      {
+        "offset": 298373,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298378,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 298381,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298384,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 298386,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298389,
+        "old": "0f01010f",
+        "new": "010f0f01"
+      },
+      {
+        "offset": 298395,
+        "old": "0f01",
+        "new": "010f"
+      },
+      {
+        "offset": 298401,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 298405,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 298408,
+        "old": "0101",
+        "new": "0f0f"
+      },
+      {
+        "offset": 298414,
+        "old": "0f0101",
+        "new": "010f0f"
+      },
+      {
+        "offset": 298419,
+        "old": "0f01",
+        "new": "010f"
+      },
+      {
+        "offset": 298423,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 298425,
+        "old": "0f0f",
+        "new": "0101"
+      },
+      {
+        "offset": 298428,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298431,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 298433,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298436,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 298438,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298440,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 298442,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298445,
+        "old": "0f0101",
+        "new": "010f0f"
+      },
+      {
+        "offset": 298451,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298455,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298459,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298463,
+        "old": "0101",
+        "new": "0f0f"
+      },
+      {
+        "offset": 298468,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298471,
+        "old": "0101",
+        "new": "0f0f"
+      },
+      {
+        "offset": 298476,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298488,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298494,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298497,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298502,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298506,
+        "old": "0101",
+        "new": "0f0f"
+      },
+      {
+        "offset": 298511,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298516,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298521,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298525,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298529,
+        "old": "0101",
+        "new": "0f0f"
+      },
+      {
+        "offset": 298534,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298932,
+        "old": "0101",
+        "new": "0f0f"
+      },
+      {
+        "offset": 298937,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298943,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298947,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298951,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298957,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298961,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298965,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298973,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298984,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298988,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298993,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 298996,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299002,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299016,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299019,
+        "old": "0f0f01",
+        "new": "01010f"
+      },
+      {
+        "offset": 299024,
+        "old": "0f0f",
+        "new": "0101"
+      },
+      {
+        "offset": 299027,
+        "old": "0f0f",
+        "new": "0101"
+      },
+      {
+        "offset": 299030,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299032,
+        "old": "0f01",
+        "new": "010f"
+      },
+      {
+        "offset": 299035,
+        "old": "0f01",
+        "new": "010f"
+      },
+      {
+        "offset": 299041,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 299045,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 299050,
+        "old": "0101",
+        "new": "0f0f"
+      },
+      {
+        "offset": 299054,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 299056,
+        "old": "0f0f0f0f",
+        "new": "01010101"
+      },
+      {
+        "offset": 299061,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299066,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 299069,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299071,
+        "old": "0f0f",
+        "new": "0101"
+      },
+      {
+        "offset": 299074,
+        "old": "0f0f",
+        "new": "0101"
+      },
+      {
+        "offset": 299077,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299080,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 299085,
+        "old": "0f01",
+        "new": "010f"
+      },
+      {
+        "offset": 299091,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299094,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299100,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299103,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299111,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299116,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299128,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299131,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299134,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299142,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299146,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299151,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299156,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299160,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299166,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299169,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299174,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299574,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299577,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299583,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299587,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299591,
+        "old": "01010101010101",
+        "new": "0f0f0f0f0f0f0f"
+      },
+      {
+        "offset": 299601,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299606,
+        "old": "01010101",
+        "new": "0f0f0f0f"
+      },
+      {
+        "offset": 299613,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299620,
+        "old": "0101010101",
+        "new": "0f0f0f0f0f"
+      },
+      {
+        "offset": 299628,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299633,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299636,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299642,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299655,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299664,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 299666,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299670,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299672,
+        "old": "0f01",
+        "new": "010f"
+      },
+      {
+        "offset": 299676,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299681,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 299685,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 299692,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299694,
+        "old": "0f01",
+        "new": "010f"
+      },
+      {
+        "offset": 299699,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 299701,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299704,
+        "old": "010101010101",
+        "new": "0f0f0f0f0f0f"
+      },
+      {
+        "offset": 299711,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 299713,
+        "old": "010f",
+        "new": "0f01"
+      },
+      {
+        "offset": 299717,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299720,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 299724,
+        "old": "0f0f01",
+        "new": "01010f"
+      },
+      {
+        "offset": 299731,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299734,
+        "old": "01010101010101",
+        "new": "0f0f0f0f0f0f0f"
+      },
+      {
+        "offset": 299743,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299751,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299756,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299768,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299771,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299774,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299778,
+        "old": "0101010101",
+        "new": "0f0f0f0f0f"
+      },
+      {
+        "offset": 299786,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299791,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299796,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299800,
+        "old": "01010101010101",
+        "new": "0f0f0f0f0f0f0f"
+      },
+      {
+        "offset": 299809,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 299814,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300209,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300214,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300217,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300223,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300227,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300231,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300241,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300250,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300253,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300259,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300264,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300268,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300273,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300276,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300282,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300294,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300296,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 300304,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 300306,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300310,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300312,
+        "old": "0f01",
+        "new": "010f"
+      },
+      {
+        "offset": 300316,
+        "old": "010f",
+        "new": "0f01"
+      },
+      {
+        "offset": 300321,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 300325,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 300327,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300332,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300334,
+        "old": "0f01",
+        "new": "010f"
+      },
+      {
+        "offset": 300339,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 300341,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300348,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 300351,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 300353,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300355,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 300357,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300360,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 300364,
+        "old": "0f0f01",
+        "new": "01010f"
+      },
+      {
+        "offset": 300371,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300374,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300383,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300391,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300396,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300409,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300411,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300413,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300417,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300422,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300426,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300431,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300436,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300440,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300449,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300454,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300849,
+        "old": "0101",
+        "new": "0f0f"
+      },
+      {
+        "offset": 300854,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300857,
+        "old": "0101",
+        "new": "0f0f"
+      },
+      {
+        "offset": 300862,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300867,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300872,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300877,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300881,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300885,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300890,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300893,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300897,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300899,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300904,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300908,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300913,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300917,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300921,
+        "old": "0101",
+        "new": "0f0f"
+      },
+      {
+        "offset": 300933,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300936,
+        "old": "0f0f01",
+        "new": "01010f"
+      },
+      {
+        "offset": 300944,
+        "old": "0f0101",
+        "new": "010f0f"
+      },
+      {
+        "offset": 300950,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300952,
+        "old": "0f01",
+        "new": "010f"
+      },
+      {
+        "offset": 300956,
+        "old": "010f",
+        "new": "0f01"
+      },
+      {
+        "offset": 300961,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 300966,
+        "old": "0f0101",
+        "new": "010f0f"
+      },
+      {
+        "offset": 300971,
+        "old": "0f01",
+        "new": "010f"
+      },
+      {
+        "offset": 300974,
+        "old": "0f0101",
+        "new": "010f0f"
+      },
+      {
+        "offset": 300979,
+        "old": "0f01",
+        "new": "010f"
+      },
+      {
+        "offset": 300983,
+        "old": "0f01",
+        "new": "010f"
+      },
+      {
+        "offset": 300988,
+        "old": "0f01",
+        "new": "010f"
+      },
+      {
+        "offset": 300991,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 300993,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 300996,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 300998,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 301000,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 301003,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 301005,
+        "old": "0f01",
+        "new": "010f"
+      },
+      {
+        "offset": 301011,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 301015,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 301020,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 301023,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 301031,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 301036,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 301049,
+        "old": "0101",
+        "new": "0f0f"
+      },
+      {
+        "offset": 301052,
+        "old": "0101",
+        "new": "0f0f"
+      },
+      {
+        "offset": 301057,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 301062,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 301066,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 301071,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 301076,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 301081,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 301086,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 301089,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 301094,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 301489,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 301491,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 301497,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 301499,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 301505,
+        "old": "0101010101",
+        "new": "0f0f0f0f0f"
+      },
+      {
+        "offset": 301513,
+        "old": "01010101",
+        "new": "0f0f0f0f"
+      },
+      {
+        "offset": 301519,
+        "old": "0101010101",
+        "new": "0f0f0f0f0f"
+      },
+      {
+        "offset": 301525,
+        "old": "0101010101",
+        "new": "0f0f0f0f0f"
+      },
+      {
+        "offset": 301534,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 301540,
+        "old": "01010101",
+        "new": "0f0f0f0f"
+      },
+      {
+        "offset": 301545,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 301547,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 301552,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 301558,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 301562,
+        "old": "0101",
+        "new": "0f0f"
+      },
+      {
+        "offset": 301573,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 301577,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 301579,
+        "old": "0f0f",
+        "new": "0101"
+      },
+      {
+        "offset": 301582,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 301585,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 301587,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 301589,
+        "old": "0101",
+        "new": "0f0f"
+      },
+      {
+        "offset": 301592,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 301595,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 301599,
+        "old": "0f0f0f0f0f",
+        "new": "0101010101"
+      },
+      {
+        "offset": 301608,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 301611,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 301613,
+        "old": "0f0f",
+        "new": "0101"
+      },
+      {
+        "offset": 301617,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 301620,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 301622,
+        "old": "0f0f0f",
+        "new": "010101"
+      },
+      {
+        "offset": 301630,
+        "old": "0f",
+        "new": "01"
+      },
+      {
+        "offset": 301633,
+        "old": "0101",
+        "new": "0f0f"
+      },
+      {
+        "offset": 301636,
+        "old": "0f0f",
+        "new": "0101"
+      },
+      {
+        "offset": 301642,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 301646,
+        "old": "0101",
+        "new": "0f0f"
+      },
+      {
+        "offset": 301650,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 301656,
+        "old": "01010101",
+        "new": "0f0f0f0f"
+      },
+      {
+        "offset": 301662,
+        "old": "01010101",
+        "new": "0f0f0f0f"
+      },
+      {
+        "offset": 301670,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 301675,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 301690,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 301692,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 301698,
+        "old": "01010101",
+        "new": "0f0f0f0f"
+      },
+      {
+        "offset": 301703,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 301705,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 301710,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 301714,
+        "old": "0101010101",
+        "new": "0f0f0f0f0f"
+      },
+      {
+        "offset": 301722,
+        "old": "01010101",
+        "new": "0f0f0f0f"
+      },
+      {
+        "offset": 301728,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 301733,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 302137,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 302255,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 302777,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 302895,
+        "old": "01",
+        "new": "0f"
+      },
+      {
+        "offset": 303416,
+        "old": "010101",
+        "new": "0f0f0f"
+      },
+      {
+        "offset": 303534,
+        "old": "010101",
+        "new": "0f0f0f"
+      }
+    ]
+  },
+  "dialog_font": {
+    "path": "GRAPHIC/FONT/TEXTFONT.CFT",
+    "gog_sha256": "6dd0fa216c67f6450c226313356d63911e680492bd88309bd8d0d6320ddfcbab",
+    "gog_size": 11284,
+    "source_sha256": "7e2c15ea48b818fbdbc825750d8d91c47ff0bf74b56ff87e33cb73495145258f",
+    "target_sha256": "12b345fe763a5532010181f4405bf6e63ec3aacc06ddaa44c72cf06ca6ae0781",
+    "size": 11380,
+    "edits": [
+      {
+        "offset": 1960,
+        "old": "0f",
+        "new": "7f"
+      },
+      {
+        "offset": 2813,
+        "old": "0f",
+        "new": "0e"
+      },
+      {
+        "offset": 2817,
+        "old": "0f",
+        "new": "0c"
+      },
+      {
+        "offset": 3669,
+        "old": "0f",
+        "new": "3f"
+      },
+      {
+        "offset": 4528,
+        "old": "0f",
+        "new": "7f"
+      },
+      {
+        "offset": 5383,
+        "old": "0f",
+        "new": "0e"
+      },
+      {
+        "offset": 5384,
+        "old": "0f",
+        "new": "6d"
+      },
+      {
+        "offset": 7093,
+        "old": "0f",
+        "new": "6c"
+      },
+      {
+        "offset": 7098,
+        "old": "0f",
+        "new": "7f"
+      },
+      {
+        "offset": 7949,
+        "old": "0f",
+        "new": "0e"
+      },
+      {
+        "offset": 7951,
+        "old": "0f",
+        "new": "6d"
+      },
+      {
+        "offset": 7952,
+        "old": "0f",
+        "new": "0c"
+      },
+      {
+        "offset": 8805,
+        "old": "0f",
+        "new": "0c"
+      }
+    ]
+  },
+  "protected_red_font": {
+    "path": "GRAPHIC/FONT/TEXTFNT2.CFT",
+    "gog_sha256": "d067372a91d0a004fd4fec03bc7fcf5548e42332e6458a02372a2e76b3b77b62",
+    "gog_size": 11284,
+    "staging_sha256": "bb906ff4580a4ceaa964f5b1f58fd4e0130853acf7d1d0b45616f548ca103d87",
+    "staging_size": 11380
+  },
+  "menu_alias": "MNDE.INI"
+}

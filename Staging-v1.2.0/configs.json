@@ -1,0 +1,13 @@
+{
+  "staging": "[sdl]\nfullscreen=on\noutput=opengl\nvsync=off\npresentation_mode=auto\n\n[render]\nshader=sharp\ninteger_scaling=off\nimage_adjustments=off\n\n[cpu]\ncycles=\ncore=auto\ncputype=auto\ncpu_cycles=35000\ncpu_cycles_protected=auto\ncpu_throttle=off\ncycleup=1000\ncycledown=1000\n\n[mixer]\nrate=48000\nblocksize=1024\nprebuffer=25\n",
+  "modes": {
+    "ohne": {
+      "conf": "[ipx]\nipx=false\n\n[autoexec]\n@echo off\nmount c \"..\"\nmount C \"..\\cloud_saves\" -t overlay\nimgmount d -t iso -fs iso \"..\\StagingUpgrade\\ohne\\HARVEST.DAT\" \"..\\StagingUpgrade\\ohne\\HARVEST3.DAT\" \"..\\StagingUpgrade\\ohne\\HARVEST4.DAT\"\n\nc:\ncls\nHARVSTDE.EXE\nexit\n",
+      "launcher": "@echo off\nif not exist \"%~dp0DOSBox-Staging\\dosbox.exe\" (\n  echo DOSBox Staging 0.83.1 Portable fehlt.\n  echo Offizielle Webseite: https://www.dosbox-staging.org/\n  pause\n  exit /b 1\n)\nif not exist \"%~dp0HARVSTDE.EXE\" exit /b 1\nif not exist \"%~dp0DIALDE.RSP\" exit /b 1\nif not exist \"%~dp0cloud_saves\\\" exit /b 1\nif exist \"%~dp0cloud_saves\\HARVSTDE.EXE\" exit /b 1\nif exist \"%~dp0cloud_saves\\DIALDE.RSP\" exit /b 1\ncd /d \"%~dp0DOSBox-Staging\" || exit /b 1\n\"dosbox.exe\" -conf \"..\\dosbox_harvester.conf\" -conf \"..\\StagingUpgrade\\harvester_ohne.conf\" -conf \"..\\StagingUpgrade\\dosbox_harvester_staging.conf\" --set \"keyboard_layout=de 850\"\n"
+    },
+    "11px": {
+      "conf": "[ipx]\nipx=false\n\n[autoexec]\n@echo off\nmount c \"..\"\nmount C \"..\\cloud_saves\" -t overlay\nimgmount d -t iso -fs iso \"..\\StagingUpgrade\\11px\\HARVEST.DAT\" \"..\\StagingUpgrade\\11px\\HARVEST3.DAT\" \"..\\StagingUpgrade\\11px\\HARVEST4.DAT\"\n\nc:\ncls\nHARVSTDE.EXE\nexit\n",
+      "launcher": "@echo off\nif not exist \"%~dp0DOSBox-Staging\\dosbox.exe\" (\n  echo DOSBox Staging 0.83.1 Portable fehlt.\n  echo Offizielle Webseite: https://www.dosbox-staging.org/\n  pause\n  exit /b 1\n)\nif not exist \"%~dp0HARVSTDE.EXE\" exit /b 1\nif not exist \"%~dp0DIALDE.RSP\" exit /b 1\nif not exist \"%~dp0cloud_saves\\\" exit /b 1\nif exist \"%~dp0cloud_saves\\HARVSTDE.EXE\" exit /b 1\nif exist \"%~dp0cloud_saves\\DIALDE.RSP\" exit /b 1\ncd /d \"%~dp0DOSBox-Staging\" || exit /b 1\n\"dosbox.exe\" -conf \"..\\dosbox_harvester.conf\" -conf \"..\\StagingUpgrade\\harvester_11px.conf\" -conf \"..\\StagingUpgrade\\dosbox_harvester_staging.conf\" --set \"keyboard_layout=de 850\"\n"
+    }
+  }
+}
