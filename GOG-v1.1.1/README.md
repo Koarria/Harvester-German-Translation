@@ -1,4 +1,4 @@
-# Harvester GOG Deutsch 1.2.0 – Teststand U019c – Quellcode und Ressourcen
+# Harvester GOG Deutsch 1.2.0 – Quellcode und Ressourcen
 
 U019c basiert auf U019b und dem veröffentlichten GOG-v1.1.1-Programmstand mit den
 freigegebenen G038b-Korrekturen für C044 und OVERNITE. Alle übrigen
@@ -31,7 +31,7 @@ mitgelieferte EXE bleibt daher Bestandteil des geprüften Bauprozesses.
 Die lokale Bauroutine kompiliert den C#-Patcher erneut und setzt dessen tatsächlichen
 SHA-256 im Staging. Der erneute Setup-Build ist funktional vorgesehen, nicht
 als byteidentisch mit der veröffentlichten EXE garantiert. Ausgabeverzeichnis:
-`GOG_v1.2.0_U019c_TEST_build_output/`. Die Abhängigkeiten stehen in `source/requirements-build.txt`.
+`GOG_v1.2.0_build_output/`. Die Abhängigkeiten stehen in `source/requirements-build.txt`.
 Kein Originalspiel für den Bau, nur für die spätere Installation erforderlich.
 
 ## Zuordnung zur geprüften EXE
@@ -44,13 +44,17 @@ Kein Originalspiel für den Bau, nur für die spätere Installation erforderlich
 - SHA-256 der eingebetteten Delta-ZIP:
   `b1d71b3ee63fd88e1919400b4579fccac8d1ac90bfc232f1e1ad9e713dd6d011`
 
-U019c ändert ausschließlich Installerpfade, Prüfzustände und das Laufzeitpaket.
+Die Entwicklungskandidaten U019c/U019d ändern ausschließlich Installerpfade,
+Prüfzustände, Oberfläche und Laufzeitpaket. In der Spieleroberfläche steht nur
+1.2.0; Bestätigung per Ja/Nein, Fortschrittsanzeige anhand geprüfter Filme/CDs.
+Der zusätzliche Berichtsexport ist standardmäßig deaktiviert. Lokale XML-/JSON-
+Prüfnachweise im Spielordner bleiben erhalten.
 Regeln, Delta, native Renderer, historische Videomanifeste und aktive
 Untertitel-/Masken-/Renderplan-Referenzen bleiben unverändert.
 Python bleibt in der selbstständigen Setup-EXE eingebettet.
 Zwei Starter nutzen weiterhin denselben cloud_saves-Ordner.
 Der separate Workflow `.github/workflows/test-gog-u019a.yml` baut und prüft
-den U019c-Teststand ohne Veröffentlichung. Erst die CI und ein gesonderter
+den aktuellen Teststand U019d ohne Veröffentlichung. Erst die CI und ein gesonderter
 Windows-/Ingame-Test erlauben eine praktische Freigabe.
 
 ## Historische Kennzeichen und Rechte
@@ -65,6 +69,6 @@ vollständigen Spielinstallationen oder Spielstände enthalten.
 Das Projekt ist inoffiziell und nichtkommerziell; eine allgemeine freie
 Softwarelizenz oder Rechtefreigabe ist nicht erklärt.
 
-Die früheren Releases bleiben unverändert erhalten. Der veröffentlichte ScummVM-Konverter v1.1.2 bleibt unverändert. U019c ist kein öffentlicher Release.
+Die früheren Releases bleiben unverändert erhalten. Der veröffentlichte ScummVM-Konverter v1.1.2 bleibt unverändert. U019d ist ein interner Freigabekandidat, noch kein öffentlicher Release.
 
 Siehe [Changelog](RELEASE_NOTES_v1.1.1.md).

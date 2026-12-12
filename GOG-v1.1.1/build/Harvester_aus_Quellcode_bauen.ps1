@@ -1,9 +1,9 @@
-# GOG 1.2.0-U019c-TEST rebuild; existing G033b1 GOG build path, no ScummVM package.
+# GOG 1.2.0 rebuild; existing G033b1 GOG build path, no ScummVM package.
 param([switch]$CI)
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $stage = Join-Path $root 'G033_build_stage'
-$output = Join-Path $root 'GOG_v1.2.0_U019c_TEST_build_output'
+$output = Join-Path $root 'GOG_v1.2.0_build_output'
 $delta = Join-Path $root 'resources/delta/Harvester_G033_Delta_PRIVAT.zip'
 function Check-Exit([string]$what) {
     if ($LASTEXITCODE -ne 0) { throw "$what failed (exit $LASTEXITCODE)" }
@@ -38,17 +38,17 @@ try {
     $gogZip = Join-Path $src 'private_release_output/Harvester_GOG_Deutsch_G033_INTERNAL.zip'
     if (-not (Test-Path -LiteralPath $gogZip -PathType Leaf)) { throw 'GOG ZIP missing' }
     New-Item -ItemType Directory -Path $output | Out-Null
-    $finalZip = Join-Path $output 'Harvester_GOG_Deutsch_v1.2.0_U019c_TEST.zip'
+    $finalZip = Join-Path $output 'Harvester_GOG_Deutsch_v1.2.0.zip'
     Copy-Item -LiteralPath $gogZip -Destination $finalZip
     $receipt = [ordered]@{
-        version='1.2.0-U019c-TEST'
+        version='1.2.0'
         native_sha256=$nativeSha
-        baseline_commit='ddb90de31bf837a34b96bb11ee1536738d02ff2b'
+        baseline_commit='67b27d73a9718ec0de1e2770f18a93e6b40e45d7'
         package_sha256=(Get-FileHash -Algorithm SHA256 -LiteralPath $finalZip).Hash.ToLowerInvariant()
         rebuild_not_original_tested_binary=$true
         published=$false
     }
-    $receipt | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $output 'GOG_v1.2.0_U019c_REBUILD.json') -Encoding UTF8
+    $receipt | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $output 'GOG_v1.2.0_REBUILD.json') -Encoding UTF8
     Write-Host ('GOG BUILD PASS: ' + $output) -ForegroundColor Green
     Write-Host 'No game installation, no GitHub upload, no public release.'
 } catch {

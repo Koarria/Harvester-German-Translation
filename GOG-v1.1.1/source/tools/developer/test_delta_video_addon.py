@@ -76,7 +76,7 @@ class DeltaVideoAddonTests(unittest.TestCase):
 
     def test_installed_video_release_marker_matches_proof_and_is_not_candidate(self):
         self.assertEqual(video.core_proof.VIDEO_RELEASE,
-                         "HARVESTER_GOG_DEUTSCH_VIDEO_U019C_V4")
+                         "HARVESTER_GOG_DEUTSCH_VIDEO_V4")
         self.assertIn(video.core_proof.VIDEO_RELEASE,
                       video.rc3.update_proof.__code__.co_consts)
         self.assertNotIn("TESTKANDIDAT",

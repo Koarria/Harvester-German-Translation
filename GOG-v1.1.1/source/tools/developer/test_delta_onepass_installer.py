@@ -186,6 +186,28 @@ class TestPrivateOnePass(unittest.TestCase):
         self.assertFalse(onepass.video.video_marker(self.dest).exists())
         self.assertFalse((self.dest/onepass.video.WORKDIR).exists())
 
+    def test_default_install_does_not_create_external_report(self):
+        with mock.patch.object(onepass,"preflight",side_effect=self.fake_preflight) as pre:
+            with mock.patch.object(onepass.core,"core_only_install",side_effect=self.new_core):
+                with mock.patch.object(onepass.video,"run_video_addon",side_effect=self.fake_render):
+                    with mock.patch.object(onepass,"validate_report_location",
+                                           side_effect=AssertionError("NO DEFAULT REPORT EXPORT")):
+                        result=onepass.perform(self.src,self.zip,self.parent,execute=True)
+        self.assertIsNone(pre.call_args.args[5])
+        self.assertTrue(result["is_new_full_delta_installation_from_one_start"])
+        self.assertFalse(self.report.exists())
+        self.assertFalse(onepass.video.video_marker(self.dest).exists())
+        self.assertFalse((self.dest/onepass.video.WORKDIR).exists())
+
+    def test_cli_default_report_dir_is_none(self):
+        args=["onepass", "--source", str(self.src), "--target-parent", str(self.parent),
+              "--execute-onepass"]
+        with mock.patch.object(onepass.sys, "argv", args):
+            with mock.patch.object(onepass, "choose_bundle_argument", return_value=self.zip):
+                with mock.patch.object(onepass, "perform") as perform:
+                    self.assertEqual(onepass.main(), 0)
+                    self.assertIsNone(perform.call_args.args[5])
+
     def test_video_failure_preserves_private_checkpoint_and_does_not_report_pass(self):
         def fail_video(*args,**kwargs):
             self.fake_render()

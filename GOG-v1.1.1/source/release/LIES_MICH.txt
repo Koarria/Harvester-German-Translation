@@ -1,4 +1,4 @@
-HARVESTER – DEUTSCHE FANÜBERSETZUNG 1.2.0 – Teststand U019c (GOG/DOSBox)
+HARVESTER – DEUTSCHE FANÜBERSETZUNG 1.2.0 (GOG/DOSBox)
 =================================================================
 
 Inoffizielle, kostenlose deutsche Fanübersetzung für Harvester (1996),
@@ -14,7 +14,7 @@ WAS IST ENTHALTEN?
 VORAUSSETZUNGEN
 ---------------
 - Eine eigene, unterstützte englische GOG-Installation von Harvester.
-- Für U019c eine neue deutsche Spielkopie aus der englischen Installation
+- Eine neue deutsche Spielkopie aus der englischen Installation
   erstellen; nicht über eine ältere deutsche Version installieren.
 - Windows und ausreichend freier Speicherplatz für eine getrennte Spielkopie.
 - Die EXE und die GOG-Spieldateien müssen lokal zugänglich sein.
@@ -26,11 +26,12 @@ INSTALLATION
    gefunden, den angezeigten Pfad überprüfen.
 3. Einen bereits existierenden übergeordneten Zielordner auswählen.
    Darin erstellt das Programm neu den Ordner „Harvester GOG Deutsch“.
-4. Auf „Deutsch installieren“ klicken und die Installation mit der
-   genauen Eingabe JA bestätigen.
+4. Auf „Deutsch installieren“ klicken und den Bestätigungsdialog mit „Ja“ bestätigen.
 5. Der Installer prüft jetzt automatisch die Originaldateien, die
    Übersetzungsdaten und den freien Speicherplatz. Erst bei vollständig
-   erfolgreicher SHA-256-Prüfung beginnt die Installation.
+   erfolgreicher SHA-256-Prüfung beginnt die Installation. Die Fortschrittsanzeige
+   zählt die geprüften Videosequenzen und fertigen Untertitel-CDs; die Vorprüfung
+   und die Basiserstellung werden durch eine laufende Anzeige dargestellt.
 6. Nach erfolgreicher Installation den neuen Spielordner öffnen.
 
 Optional: Unter „Erweiterte Optionen“ steht „Nur prüfen (SHA-256)“ für
@@ -59,13 +60,10 @@ weiter geladen werden.
 
 HINWEISE
 --------
-- U019c (1.2.0) ist ein Entwicklungsstand auf Basis des veröffentlichten GOG-Patchers.
-  Die freigegebenen Videountertitel und die bisherige Übersetzung bleiben unverändert.
-  Die Untertitel-CDs liegen direkt in VideoUntertitel. Bestehende Installationen
+- Die Untertitel-CDs liegen direkt in VideoUntertitel. Bestehende Installationen
   und alte Dateien werden nicht gelöscht oder umbenannt.
-  Eine öffentliche Freigabe erfordert einen neuen Windows-Test.
-- Der ScummVM-Konverter ist nicht Bestandteil dieses Teststands und bleibt unverändert.
-- C044 und OVERNITE wurden im G038b-Testpatch in GOG freigegeben.
+- Der bisherige ScummVM-Konverter v1.1.2 benötigt weiterhin die deutsche
+  GOG-Fassung v1.1.1; er ist nicht Bestandteil dieses Pakets.
 - Die gesprochene englische Originalvertonung bleibt erhalten.
 - Die Videountertitel geben die gesprochenen Worte wieder. Nicht sämtliche
   englischen Grafiken und Beschriftungen sind Teil der Übersetzung.
@@ -74,8 +72,8 @@ HINWEISE
 - Der Installer prüft unveränderliche Dateiinhalte per SHA-256. Der Gesamt-
   SHA eines erzeugten XML-Installationsnachweises ist absichtlich nicht über
   verschiedene Quell- und Zielpfade hinweg fest vorgegeben.
-- Der technische Installationsbericht wird getrennt im Dokumenteordner
-  „Harvester_Deutsch_Installationsberichte“ gespeichert.
+- Die Prüfnachweise bleiben im neu erstellten deutschen Spielordner.
+  Im Windows-Dokumenteordner wird kein zusätzlicher Installationsbericht angelegt.
 
 HAFTUNG UND HINWEIS ZUM FANPROJEKT
 ----------------------------------

@@ -1,4 +1,4 @@
-name: U019c GOG active subtitle payload - Windows test build only
+name: U019d GOG active subtitle payload - Windows test build only
 on:
   push:
     branches: ['dev/gog-11px-u019a']
@@ -34,7 +34,7 @@ jobs:
           from PyInstaller.archive.readers import CArchiveReader
           root=pathlib.Path("GOG-v1.1.1")
           stage=root/"G033_build_stage/source"
-          original=root/"GOG_v1.2.0_U019c_TEST_build_output/Harvester_GOG_Deutsch_v1.2.0_U019c_TEST.zip"
+          original=root/"GOG_v1.2.0_build_output/Harvester_GOG_Deutsch_v1.2.0.zip"
           exe=stage/"private_release_dist/Harvester_GOG_Deutsch_Setup.exe"
           native=stage/"payload/Harvester_Deutsch_Patcher.exe"
           h=lambda b:hashlib.sha256(b).hexdigest()
@@ -62,29 +62,29 @@ jobs:
               assert z.read(exe.name)==exe.read_bytes()
               assert z.read("LIES_MICH.txt")== (root/"source/release/LIES_MICH.txt").read_bytes()
               assert z.read("SHA256SUMS.txt").decode().split()[0]==h(exe.read_bytes())
-          out=pathlib.Path("U019c-output")
+          out=pathlib.Path("U019d-output")
           out.mkdir()
           target=original
           with zipfile.ZipFile(original) as z:
               for name in sorted(z.namelist()):
                   (out/name).write_bytes(z.read(name))
           assert set(p.name for p in out.iterdir())=={exe.name,"LIES_MICH.txt","SHA256SUMS.txt"}
-          receipt_dir=pathlib.Path("U019c-receipt")
+          receipt_dir=pathlib.Path("U019d-receipt")
           receipt_dir.mkdir()
-          receipt={"source_commit":os.environ["GITHUB_SHA"],"baseline_commit":"ddb90de31bf837a34b96bb11ee1536738d02ff2b","candidate":"U019c","setup_sha256":h(exe.read_bytes()),"package_sha256":h(target.read_bytes()),"payload_files_verified":len(expected),"historical_files_excluded":len(excluded),"historical_uncompressed_bytes_excluded":sum(v["bytes"] for v in excluded.values()),"setup_bytes":exe.stat().st_size,"windows_build_pass":True,"frozen_preflights_pass":True,"original_game_files_used":False,"ingame_test":False,"published":False}
-          (receipt_dir/"U019c_CI_BUILD.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
+          receipt={"source_commit":os.environ["GITHUB_SHA"],"baseline_commit":"67b27d73a9718ec0de1e2770f18a93e6b40e45d7","candidate":"U019d","setup_sha256":h(exe.read_bytes()),"package_sha256":h(target.read_bytes()),"payload_files_verified":len(expected),"historical_files_excluded":len(excluded),"historical_uncompressed_bytes_excluded":sum(v["bytes"] for v in excluded.values()),"setup_bytes":exe.stat().st_size,"windows_build_pass":True,"frozen_preflights_pass":True,"original_game_files_used":False,"ingame_test":False,"published":False}
+          (receipt_dir/"U019d_CI_BUILD.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
           print("PASS:",len(expected),"embedded payload files verified; TEST ONLY")
           '@ | python -
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@v4
         with:
-          name: Harvester-GOG-U019c-Windows-TEST
-          path: U019c-output/*
+          name: Harvester-GOG-U019d-Windows-TEST
+          path: U019d-output/*
           if-no-files-found: error
           retention-days: 14
       - uses: actions/upload-artifact@v4
         with:
-          name: Harvester-GOG-U019c-Buildnachweis
-          path: U019c-receipt/U019c_CI_BUILD.json
+          name: Harvester-GOG-U019d-Buildnachweis
+          path: U019d-receipt/U019d_CI_BUILD.json
           if-no-files-found: error
           retention-days: 14

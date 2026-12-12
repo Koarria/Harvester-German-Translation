@@ -38,6 +38,36 @@ class DeltaWizardSafetyTests(unittest.TestCase):
         finally:
             root.destroy()
 
+    def test_progress_counts_only_completed_work(self):
+        for line, step in (
+            ("Video 1/66: verified", 1),
+            ("Video 66/66: verified", 66),
+            ("Untertitel-CD 1/3 geprüft.", 67),
+            ("Untertitel-CD 3/3 geprüft.\r\n", 69),
+            ("Video 0/66: bad", None),
+            ("Video 67/66: bad", None),
+            ("Untertitel-CD 4/3 geprüft.", None),
+            ("Erstelle CD HARVEST.DAT ...", None),
+            ("VORPRÜFUNG PASS", None),
+            ("INSTALLATION ERFOLGREICH", None),
+        ):
+            with self.subTest(line=line):
+                self.assertEqual(wizard.progress_from_log(line), step)
+        self.assertEqual(wizard.PROGRESS_TOTAL, 70)
+
+    def test_progress_does_not_regress_or_finish_on_a_log_line(self):
+        from types import SimpleNamespace
+        gui=SimpleNamespace(progress_steps=None, progress=mock.Mock())
+        wizard.DeltaWizard.update_progress(gui, "Video 1/66: verified")
+        gui.progress.stop.assert_called_once()
+        self.assertEqual(gui.progress_steps, 1)
+        wizard.DeltaWizard.update_progress(gui, "Video 66/66: verified")
+        wizard.DeltaWizard.update_progress(gui, "Video 2/66: stale")
+        self.assertEqual(gui.progress_steps, 66)
+        wizard.DeltaWizard.update_progress(gui, "Untertitel-CD 3/3 geprüft.")
+        wizard.DeltaWizard.update_progress(gui, "INSTALLATION ERFOLGREICH")
+        self.assertEqual(gui.progress_steps, 69)
+
     def test_target_preview_uses_separate_fixed_test_folder(self):
         parent=str(Path("synthetic-parent"))
         label=wizard.planned_target_label(parent)
@@ -101,12 +131,14 @@ class DeltaWizardSafetyTests(unittest.TestCase):
             status=mock.Mock(), root=mock.Mock(),
             log_line=mock.Mock(), set_busy=mock.Mock(), run_child=mock.Mock()
         )
-        with mock.patch.object(wizard.simpledialog, "askstring", return_value="JA") as ask:
+        with mock.patch.object(wizard.messagebox, "askyesno", return_value=True) as ask:
             with mock.patch.object(wizard.threading, "Thread") as spawn:
                 wizard.DeltaWizard.start(fake, True)
         fake.snapshot.assert_called_once_with()
         fake._args.assert_called_once_with(cfg, True)
         self.assertIn("SHA-256-Sicherheitscheck", ask.call_args.args[1])
+        self.assertEqual(ask.call_args.kwargs["default"], "no")
+        self.assertNotIn("exakt JA", ask.call_args.args[1])
         self.assertIn(r"D:\Neues Ziel", ask.call_args.args[1])
         fake.set_busy.assert_called_once_with(True)
         self.assertIn("AUTOMATISCHE VORPRÜFUNG",
@@ -128,7 +160,7 @@ class DeltaWizardSafetyTests(unittest.TestCase):
             status=mock.Mock(), root=mock.Mock(),
             log_line=mock.Mock(), set_busy=mock.Mock(), run_child=mock.Mock(),
         )
-        with mock.patch.object(wizard.simpledialog, "askstring", return_value=None):
+        with mock.patch.object(wizard.messagebox, "askyesno", return_value=False):
             with mock.patch.object(wizard.threading, "Thread") as spawn:
                 wizard.DeltaWizard.start(fake, True)
         spawn.assert_not_called()
@@ -235,7 +267,7 @@ class DeltaWizardSafetyTests(unittest.TestCase):
             target.mkdir()
             names=(
                 "HARVEST.EXE", *wizard.rc3.DISCS, "Deutsch_Pruefnachweis.xml",
-                "LIES_MICH_SPIELSTART.txt",
+                "LIES_MICH_SPIELSTART.txt", "VideoUntertitel/LOKALE_RENDER_QA.json",
                 *onepass.video.STARTERS,*onepass.video.CONFIGS,*onepass.video.OUTPUT_CDS
             )
             for name in names:
